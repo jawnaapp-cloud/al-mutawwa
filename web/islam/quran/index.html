@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-own-theme>
+<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script>
+  <meta charset="utf-8">
+<script id="fawz-early-appearance"> 
+(function () {
+  'use strict';
+  var d = document.documentElement, raw = null, st;
+  try { st = localStorage; raw = JSON.parse(st.getItem('jawna.settings') || 'null'); } catch (_) {}
+  var a = raw && raw.appearance || {}, lang = raw && raw.ui && raw.ui.lang;
+  if (typeof lang !== 'string' || !/^[a-z]{2}$/.test(lang)) {
+    lang = 'ar';
+    if (!(raw && typeof raw === 'object')) try {
+      var l = (navigator.languages && navigator.languages[0] || navigator.language || '').toLowerCase();
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      lang = /^ar\b/.test(l) || /^(Asia\/(Dubai|Riyadh|Qatar|Bahrain|Kuwait|Muscat|Aden|Baghdad|Amman|Damascus|Beirut|Gaza|Hebron)|Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott|Mogadishu|Djibouti))$/.test(tz) ? 'ar' : 'en';
+    } catch (_) {}
+  }
+  d.lang = lang; d.dir = /^(ar|ur|fa|ps|ku|sd|ug|pa)$/.test(lang) ? 'rtl' : 'ltr';
+  try { var tl = st && st.getItem('jawna.tabs.look'); d.setAttribute('data-tablook', tl === 'both' || tl === 'words' ? tl : 'icons');   } catch (_) {}  
+   
+  try {
+    var P = ["auto","white","paper","sepia","mint","rose","lavender","night","black","navy","emerald","dusk"], DK = ["night","black","navy","emerald","dusk"], pal = P.indexOf(a.palette) >= 0 ? a.palette : null; if (pal === 'auto' && !(st && st.getItem('jawna.blackdef'))) pal = 'black';  
+    if (!pal) {
+      var q = st && st.getItem('jawna.quran.theme'); if (q === 'light') q = 'paper'; else if (q === 'dark') q = 'night'; if (P.indexOf(q) < 0) q = null;
+      var t0 = raw && raw.appearance && typeof raw.appearance.theme === 'string' ? a.theme : null, ap = t0 === 'dark' ? (a.black === true ? 'black' : 'night') : t0 === 'system' ? 'auto' : null;
+      if (q && q !== 'auto') pal = ap === 'black' && q === 'night' ? 'black' : (!ap || ap === 'auto' || (DK.indexOf(q) >= 0) === (DK.indexOf(ap) >= 0)) ? q : ap;
+      else pal = ap || 'black';  
+    }
+    var sysDark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (pal === 'black' || (pal === 'auto' && a.black === true && sysDark)) d.setAttribute('data-oled', '');
+    if (d.hasAttribute('data-own-theme')) { if (pal !== 'auto') d.setAttribute('data-qtheme', pal); }
+    else {
+      if (pal !== 'auto') { d.setAttribute('data-pal', pal); d.setAttribute('data-theme', DK.indexOf(pal) >= 0 ? 'dark' : 'light'); }
+      var tint = ['emerald', 'teal', 'blue', 'indigo', 'gold', 'rose'].indexOf(a.tint) >= 0 ? a.tint : 'gold';
+      if (tint !== 'emerald') d.setAttribute('data-tint', tint);
+    }
+  } catch (_) {}
+  if (lang !== 'ar') {    
+    d.setAttribute('data-i18n-wait', ''); try { var iw = document.createElement('style'); iw.textContent = 'html[data-i18n-wait] body>:not(#fawz-snap){visibility:hidden}'; document.head.appendChild(iw); } catch (_) {}
+    setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
+  }
+  if (lang === 'en') {
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
+    if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
+  }
+   
+  try {
+    var fzD = document.documentElement, fzS = localStorage, fzA = (JSON.parse(fzS.getItem('jawna.settings') || 'null') || {}).appearance || {};
+    if (fzA.palette === 'custom') { var fzC = JSON.parse(fzS.getItem('jawna.custompal') || 'null'); if (window.JawnaLab && JawnaLab.on('themeplus') && fzC && fzC.plus) fzC = fzC.plus; if (fzC && fzC.css) {
+      var fzE = document.createElement('style'); fzE.id = 'fawz-custompal'; fzE.textContent = fzC.css; document.head.appendChild(fzE); fzD.removeAttribute('data-oled');
+      if (fzD.hasAttribute('data-own-theme')) fzD.setAttribute('data-qtheme', 'custom'); else { fzD.setAttribute('data-pal', 'custom'); fzD.setAttribute('data-theme', fzC.dark ? 'dark' : 'light'); }
+    } }
+    var fzK = window.FawzFontPlus ? FawzFontPlus.resolve(parseFloat(fzS.getItem('jawna.textscale')) || 1) : Math.max(0.85, Math.min(1.4, parseFloat(fzS.getItem('jawna.textscale')) || 1));
+    if (Math.abs(fzK - 1) > 0.001) {
+      fzD.style.fontSize = (112.5 * fzK).toFixed(2) + '%'; fzD.style.setProperty('--fz', String(fzK)); fzD.setAttribute('data-fz', '');
+      window.fawzFz = window.fawzFz || (function () { var seen = typeof WeakSet === 'function' ? new WeakSet() : null, hooked = false;
+      function walk(rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i], s = r.style; if (s && !(seen && seen.has(r))) { if (seen) seen.add(r); var v = s.getPropertyValue('font-size'); if (v && /\dpx/.test(v) && !/var\(|em\b|%|v[wh]\b|vmin|vmax/.test(v)) s.setProperty('font-size', 'calc(' + v + ' * var(--fz, 1))', s.getPropertyPriority('font-size')); } if (r.cssRules) try { walk(r.cssRules); } catch (e) {} } }
+      return function fz() { var dd = document; if (!hooked) { hooked = true; dd.addEventListener('load', function (e) { var t = e.target; if (t && (t.tagName === 'LINK' || t.tagName === 'STYLE')) fz(); }, true); dd.addEventListener('DOMContentLoaded', fz); window.addEventListener('load', fz); }
+        for (var j = 0; j < dd.styleSheets.length; j++) { try { walk(dd.styleSheets[j].cssRules); } catch (e) {} } }; })();
+      window.fawzFz(); if (window.requestAnimationFrame) requestAnimationFrame(window.fawzFz);
+    }
+  } catch (_) {}
+})();
+</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script id="jawna-ipad-fit">(function(){try{var d=document,n=navigator,s=screen,m=d.querySelector('meta[name=viewport]');if(!m||d.getElementById('jawna-ipad-fit-on')|| 1)return;var base=m.getAttribute('content')||'';if(!/width=device-width/.test(base))return;if(!(n.maxTouchPoints>1&&/iPad|Macintosh|Android/.test(n.userAgent)&&Math.min(s.width,s.height)>=700))return;var t=d.createElement('meta');t.id='jawna-ipad-fit-on';d.head.appendChild(t);function fit(){var sw=Math.min(s.width,s.height),sh=Math.max(s.width,s.height),land=typeof orientation=='number'?Math.abs(orientation)==90:matchMedia('(orientation: landscape)').matches,tbl=d.documentElement.classList.contains('uno-open'),w=land?(tbl?Math.max(700,Math.round(sh/1.44)):1024):(tbl?Math.max(480,Math.round(sw/1.7)):Math.max(600,Math.round(sw/1.45))),dev=land?sh:sw;if(w>=dev){if(m.getAttribute('content')!==base)m.setAttribute('content',base);d.documentElement.removeAttribute('data-tablet-fit');return;}var c=base.replace(/width=device-width/,'width='+w).replace(/,?\s*initial-scale=[\d.]+/,'').replace(/,?\s*maximum-scale=[\d.]+/,'').replace(/^,/,'');if(m.getAttribute('content')!==c)m.setAttribute('content',c);var a=land?'land':'port';if(d.documentElement.getAttribute('data-tablet-fit')!==a)d.documentElement.setAttribute('data-tablet-fit',a);}fit();addEventListener('orientationchange',function(){setTimeout(fit,50);});var lastT=null;new MutationObserver(function(){var x=d.documentElement.classList.contains('uno-open');if(x!==lastT){lastT=x;fit();}}).observe(d.documentElement,{attributes:true,attributeFilter:['class']});var mq=matchMedia('(orientation: landscape)');mq.addListener&&mq.addListener(function(){setTimeout(fit,50);});}catch(e){}})();</script>
+  <meta name="theme-color" content="#f7f8f2">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="اقرأ القرآن الكريم كاملًا برسم المصحف، واستمع إلى تلاوات كبار القراء، مع التفسير والبحث في الآيات والعلامات وخطة الختمة، مجانًا في تطبيق المطوع.">
+  <link rel="canonical" href="https://jawna.app/islam/quran/">
+  <title>القرآن الكريم · المطوع</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jawna.app/islam/quran/">
+<meta property="og:site_name" content="المطوع">
+<meta property="og:title" content="القرآن الكريم مع التلاوة والتفسير والبحث | المطوع">
+<meta property="og:description" content="اقرأ القرآن الكريم كاملًا برسم المصحف، واستمع إلى تلاوات كبار القراء، مع التفسير والبحث في الآيات والعلامات وخطة الختمة، مجانًا في تطبيق المطوع.">
+<meta property="og:image" content="https://jawna.app/islam/icons/icon-512.png?v=12268ee51255">
+<meta property="og:image:alt" content="أيقونة تطبيق المطوع">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="القرآن الكريم مع التلاوة والتفسير والبحث | المطوع">
+<meta name="twitter:description" content="اقرأ القرآن الكريم كاملًا برسم المصحف، واستمع إلى تلاوات كبار القراء، مع التفسير والبحث في الآيات والعلامات وخطة الختمة، مجانًا في تطبيق المطوع.">
+<meta name="twitter:image" content="https://jawna.app/islam/icons/icon-512.png?v=12268ee51255">
+<meta name="twitter:image:alt" content="أيقونة تطبيق المطوع">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jawna.app/islam/quran/#page","name":"القرآن الكريم مع التلاوة والتفسير والبحث | المطوع","description":"اقرأ القرآن الكريم كاملًا برسم المصحف، واستمع إلى تلاوات كبار القراء، مع التفسير والبحث في الآيات والعلامات وخطة الختمة، مجانًا في تطبيق المطوع.","url":"https://jawna.app/islam/quran/","inLanguage":"ar","isPartOf":{"@id":"https://jawna.app/#website"},"publisher":{"@type":"Organization","@id":"https://jawna.app/#org","name":"JAWNA","url":"https://jawna.app/"},"about":{"@type":"WebApplication","@id":"https://jawna.app/islam/#app","url":"https://jawna.app/islam/","name":"المطوع","alternateName":["Al Mutawwa","فوز","Fawz"],"isAccessibleForFree":true,"applicationCategory":"LifestyleApplication"}}</script>
+
+  <link rel="icon" href="/islam/icons/favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="/quran/quran.css?v=1b4c69dd2eca">
+  <link id="hs2css" rel="stylesheet" data-href="/quran/hstyles.css?v=d462a2ac7dbb5326ff0c616c4ada8311f7e51565622b67bc9afba87c4e95d06e" media="print">
+  <script>   
+(function (root) {
+  var d = root.document; if (!d || !root.sessionStorage || (root.FawzQuick && root.FawzQuick.on())) return;
+  var SN = 'jawna.tabs.snap', CAP = 2500, BUSY = '[aria-busy="true"],[class*="skel"],[class*="shimmer"]';
+  function read() { try { var o = JSON.parse(root.sessionStorage.getItem(SN) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function look() { var h = d.documentElement; return [h.getAttribute('lang'), h.getAttribute('dir'), h.getAttribute('data-theme'), h.getAttribute('data-textsize'), Math.round(root.innerWidth)].join('|'); }
+  function seen(e) { var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < root.innerHeight && r.right > 0 && r.left < root.innerWidth; }
+  function busy(list) { for (var i = 0; i < list.length; i++) if (seen(list[i])) return true; return false; }
+  function key() { return root.location.pathname + root.location.search + root.location.hash; }
+  root.__fawzSnap = { SN: SN, BUSY: BUSY, read: read, look: look, busy: busy, key: key, on: false, hash: null };
+  root.addEventListener('hashchange', function () { if (root.__fawzSnap.hash) root.__fawzSnap.hash(); });  
+  var s, el = null, mo = null, mo2 = null, t0, fix = null;
+  try {
+    if (d.body) return;  
+    var nav = root.performance && root.performance.getEntriesByType ? root.performance.getEntriesByType('navigation')[0] : null;
+    if (nav && nav.type === 'reload') return;
+    s = read()[key()]; if (!s || !s.h || Date.now() - s.t > 6 * 3600e3) return;
+    if ((JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {})[key()]) return;  
+  } catch (e) { return; }
+  root.__fawzSnap.on = true; t0 = root.performance.now();
+  function inSnap(x) { return el && x && x.nodeType === 1 && el.contains(x); }
+  function shield() {  
+    var D = root.Document.prototype, E = root.Element.prototype, qs = D.querySelector, qa = D.querySelectorAll, gi = D.getElementById, eqs = E.querySelector, eqa = E.querySelectorAll;
+    function one(orig, all) { return function (sel) { var x = orig.call(this, sel); if (!inSnap(x)) return x; var l = all.call(this, sel); for (var i = 0; i < l.length; i++) if (!inSnap(l[i])) return l[i]; return null; }; }
+    function many(all) { return function (sel) { var l = all.call(this, sel), i; for (i = 0; i < l.length; i++) if (inSnap(l[i])) break; if (i === l.length) return l; return Array.prototype.filter.call(l, function (x) { return !inSnap(x); }); }; }
+    var dq = one(qs, qa), dqa = many(qa), q1 = one(eqs, eqa), qn = many(eqa);
+    D.querySelector = dq; D.querySelectorAll = dqa;
+    D.getElementById = function (id) { var x = gi.call(this, id); if (!inSnap(x)) return x; var l = qa.call(this, '[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === id && !inSnap(l[i])) return l[i]; return null; };
+    E.querySelector = function (sel) { return this === el || inSnap(this) ? eqs.call(this, sel) : q1.call(this, sel); };
+    E.querySelectorAll = function (sel) { return this === el || inSnap(this) ? eqa.call(this, sel) : qn.call(this, sel); };
+    fix = function () { D.querySelector = qs; D.querySelectorAll = qa; D.getElementById = gi; E.querySelector = eqs; E.querySelectorAll = eqa; };
+  }
+  function done() {
+    if (!root.__fawzSnap.on) return; root.__fawzSnap.on = false;
+    if (mo) mo.disconnect(); if (mo2) mo2.disconnect();
+    if (fix) fix(); if (el && el.parentNode) el.parentNode.removeChild(el); el = null;
+    d.removeEventListener('pointerdown', done, true);
+  }
+  function ready() {  
+    if (d.readyState === 'loading') return false;
+    if (busy(d.querySelectorAll(BUSY))) return false;
+    el.style.visibility = 'hidden'; var txt = d.body.innerText || ''; el.style.visibility = '';
+    if (txt.length < Math.min(s.n * 0.6, s.n - 40)) return false;
+    if (!s.dash && /-{1,2}:-{2}/.test(txt)) return false;
+    return true;
+  }
+  function fast() { try { var f = JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {}; f[key()] = 1; root.sessionStorage.setItem(SN + '.fast', JSON.stringify(f)); } catch (e) {} }
+  function watch() {
+    var holds = false, held = false, n = 0;
+    (function tick() {
+      if (!root.__fawzSnap.on) return;
+      if (root.performance.now() - t0 > CAP) return done();
+      if (!holds && d.readyState !== 'loading') { holds = true; var h = (root.fawzHolds || []).map(function (p) { return Promise.resolve(p).catch(function () {}); }); Promise.all(h).then(function () { held = true; }); }
+      if (held && (n++ % 2 === 0) && ready()) { if (n === 1 && !(root.fawzHolds || []).length) fast(); return root.requestAnimationFrame(function () { root.requestAnimationFrame(done); }); }
+      root.requestAnimationFrame(tick);
+    })();
+  }
+  function mount() {
+    if (el || !d.body || !root.__fawzSnap.on) return;
+    if (s.look !== look()) { done(); return; }
+    var old = !!nav && nav.type === 'back_forward', y0 = old ? s.y || 0 : 0;  
+    if (y0 !== (s.y || 0) && s.y > root.innerHeight * .4) { done(); return; }  
+    el = d.createElement('div'); el.id = 'fawz-snap'; el.setAttribute('aria-hidden', 'true'); el.setAttribute('inert', '');
+    var clear = function (v) { return !v || v === 'transparent' || /,\s*0\)$/.test(v); }, bg = root.getComputedStyle(d.body).backgroundColor;  
+    if (clear(bg)) bg = root.getComputedStyle(d.documentElement).backgroundColor; if (clear(bg)) bg = 'Canvas';
+    el.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:' + bg;
+    el.innerHTML = '<div style="position:relative;box-sizing:border-box;min-height:100%;margin-left:' + s.l + 'px;width:' + s.w + 'px;padding:' + s.pad + '">' + s.h + '</div>';
+    shield();
+    d.body.appendChild(el);
+    var place = function () { try { el.scrollTop = y0; (old && s.sc || []).forEach(function (a) { var l = el.querySelectorAll('[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === a[0]) { l[i].scrollTop = a[1]; l[i].scrollLeft = a[2]; break; } }); } catch (e) {} };
+    place();
+    var toEnd = function () { if (el && d.body && d.body.lastElementChild !== el) { d.body.appendChild(el); place(); } };  
+    mo2 = new MutationObserver(function () { if (d.readyState !== 'loading') toEnd(); });  
+    d.addEventListener('readystatechange', toEnd, { once: true });
+    mo2.observe(d.body, { childList: true });
+    d.addEventListener('pointerdown', done, true);
+    watch();
+  }
+  mo = new MutationObserver(function () { if (d.body) { mo.disconnect(); mount(); } });
+  mo.observe(d.documentElement, { childList: true });
+  root.addEventListener('pageshow', function (e) { if (e.persisted) done(); });
+})(window);
+</script>
+  <script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer fetchpriority="high"></script>
+  
+  <script src="/islam/quran-media/art.js?v=0d0348bec66e" defer fetchpriority="high"></script>
+  <script src="/islam/sync.js?v=f7c108048418" defer fetchpriority="high"></script>
+  <script src="/islam/ui/khatma.js?v=afe61a3a2ca7" defer fetchpriority="high"></script>
+  <script src="/quran/quran.js?v=e124c721d806" defer fetchpriority="high"></script><script src="/islam/quran-media/wordlight.js?v=2f6eeec185af" defer></script><link rel="stylesheet" href="/islam/qtools/qtools.css?v=1e6d06cf310c"><script src="/islam/qtools/qtools.js?v=f033f80778ed" defer></script>
+  <script src="/islam/hifzplus/quran-search.js?v=9e4f9da6ba32" defer></script> 
+  <script src="/islam/i18n/jawna-tr.js?v=cc1d93126218" defer></script>
+  <script src="/quran/muharrar.js?v=87cf19192c61" defer></script>
+  <script src="/quran/tafsir-extra.js?v=7643cb9041e9" defer></script>
+  <script src="/islam/learn/say.js?v=ada11f27ff72" defer></script><script src="/islam/learn/meaning.js?v=b436a49a911f" defer></script><script src="/islam/learn/study.js?v=4cb16357bedd" defer></script><script src="/islam/learn/similar.js?v=449bd04b345c" defer data-fawz-similar></script><script src="/islam/reminders/reminders-runtime.js?v=28de5caa27b1" defer></script>
+  <script src="/islam/today/streak.js?v=a0932e8f1a8e" defer></script>
+  <link rel="stylesheet" href="/islam/ui/ayah-notes.css?v=4d445b99e8d6"><script src="/islam/ui/ayah-notes.js?v=1c274445b935" defer></script>
+  <link rel="manifest" href="/islam/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/islam/icons/apple-touch-icon.png?v=86f634649e3b32ed1297569aa7bf03b66ea1b8f09a3c74765e8c9b25f4739ad7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="المطوع">
+  <script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
+
+<style id="jawna-nozoom-css">
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:where(body,body *){touch-action:pan-x pan-y} 
+:where(.uno,.uno *,.pc,.pc *,canvas):not(input,textarea,select,[contenteditable],[contenteditable] *){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+@media (pointer:coarse){input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=button],[type=submit]),select,textarea{font-size:max(16px,1em)!important}}
+</style>
+<script id="jawna-nozoom-js">document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script>
+
+  
+
+
+<link rel="stylesheet" href="/islam/quran-media/media.css?v=8e3f411c4f05c506ea67a3a8c59177465ac8299b4083750e25b0dc47a89f5f41" media="print" onload="this.media='all'">
+<script src="/islam/quran-media/share-image.js?v=2da0a2576d94" defer></script>
+<script src="/islam/quran-media/photos.js?v=9d81a3279233" defer></script>
+  <link rel="stylesheet" href="/islam/ui/fawz-defaults.css?v=908508b5f1ab" data-fawz-comfort-defaults><link rel="stylesheet" href="/islam/ui/fawz-ipad.css?v=ac515d5f55b9" media="(min-width:768px) and (min-height:600px)" data-fawz-ipad>
+<script id="fawz-reader-preload" data-fawz-reader-preload>
+ 
+(function () {
+  'use strict';
+   
+function resolveReaderTarget(hash, savedSurah, savedLast, count) {
+  var s = Number(savedSurah) || 1;
+  if (!Number.isInteger(s) || s < 1 || s > 114) s = 1;
+  var a = 0, m, fromSaved = false, explicit = false;
+  if (!hash || hash === '#' + s) {
+    if (savedLast && typeof savedLast.key === 'string' && /^\d{1,3}:\d{1,3}$/.test(savedLast.key || '') && Number(savedLast.key.split(':')[0]) === s) a = Number(savedLast.key.split(':')[1]);
+    fromSaved = a > 1;
+  } else {
+    m = /^#(\d{1,3})(?::(\d{1,3}))?$/.exec(hash);
+    if (m && Number(m[1]) >= 1 && Number(m[1]) <= 114) { s = Number(m[1]); a = Number(m[2]) || 0; explicit = true; }
+  }
+  var n = count && count(s);
+  if (!Number.isInteger(a) || a < 0 || (n && a > n)) { a = 0; fromSaved = false; }
+  return { surah: s, ayah: explicit ? a : a > 1 ? a : 0, fromSaved: fromSaved };
+}
+
+  var full = "/islam/quran-data/reader-v1.json?v=7f30c647331a61100ebf24a80507dc0fcdd9f2df97f1312b5b2dfcb982a7f326", source = "7f30c647331a61100ebf24a80507dc0fcdd9f2df97f1312b5b2dfcb982a7f326", href = full, mode = 'full';
+  try {
+    var st = window.localStorage, layout = st.getItem('jawna.quran.layout');
+     
+    if (layout === null) {
+      st.setItem('jawna.quran.layout', 'text');
+      if (st.getItem('jawna.quran.view') === null) st.setItem('jawna.quran.view', 'flow');
+      layout = 'text';
+    }
+    if (layout === 'text' && st.getItem('jawna.quran.scroll') !== 'h') {
+      var last = null;
+      try { last = JSON.parse(st.getItem('jawna.quran.lastRead')); } catch (_) {}
+      var target = resolveReaderTarget(window.location.hash, st.getItem('jawna.quran.surah'), last);
+      href = '/islam/quran-data/bootr-' + source.slice(0, 16) + '-' + ('00' + target.surah).slice(-3) + '.json';
+      mode = 'boot';
+    }
+  } catch (_) {   }
+})();
+</script>
+
+
+
+<style id="fawz-qtbox-css"> 
+.qtb-box{position:fixed;z-index:60;top:calc(env(safe-area-inset-top) + 58px);inset-inline-end:10px;width:min(250px,calc(100vw - 20px));padding:6px;box-sizing:border-box;border-radius:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:2px;transform-origin:top right;animation:qtb-in .16s ease-out}
+[dir=rtl] .qtb-box{transform-origin:top left}
+.qtb-box[hidden]{display:none}
+.qtb-box .qtb-row{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 10px;background:transparent;color:var(--ink);border-radius:11px;min-height:46px;box-sizing:border-box}
+.qtb-box .qtb-row:active{background:var(--chip);transform:none}
+.qtb-box .qtb-row>span{font-size:15px;font-weight:600;text-align:start;-webkit-line-clamp:1}
+#tools-go svg{fill:none;stroke:currentColor;stroke-width:1.8}
+#tools-go[aria-expanded="true"]{background:var(--chip)}
+@keyframes qtb-in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+
+
+ 
+.qtb-box{width:min(414px,calc(100vw - 20px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;max-height:70dvh;overflow-y:auto;top:calc(env(safe-area-inset-top) + var(--fawz-hud-h,58px))}
+.qtb-box .qtb-row{flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:12px 5px;min-height:100px;border:0;background:var(--chip);font:inherit}
+.qtb-box #qtb-settings{grid-column:span 2}
+.qtb-box .qtb-row>span{display:block;overflow:visible;white-space:normal;text-align:center;font-size:.8rem;line-height:1.4;-webkit-line-clamp:unset}
+.qtb-box .qtb-art{width:40px;height:40px;border-radius:10px;object-fit:cover}
+.qtb-box .qtb-row{justify-content:flex-start;padding-top:16px}.qtb-box .qz-ic{width:40px;height:40px;border-radius:10px}.qtb-box .qz-ic .ji{width:22px;height:22px}  
+html[data-text-large] .qtb-box .qtb-row>span{font-size:.75rem}
+</style>
+<style id="fawz-qtbone">#qtb-box a.qtb-row[href*="hifz=1&recite=1"],#qtb-box a.qtb-row[href*="hifz=1&amp;recite=1"]{display:none!important} body.qrec .kh-strip,body.qrec .hz-levels,body.qrec #hz-next,body.qrec #hz-all,body.qrec #player{display:none!important}body.qrec #hifz-bar{display:none!important}body.qrec .w.qerr,body.qrec .w.qerr *,body.qdone .w.qerr,body.qdone .w.qerr *{color:#d33!important}body.qrec .w.qerr::after,body.qdone .w.qerr::after{opacity:0!important}</style>
+
+
+<link rel="stylesheet" href="/islam/cards/card.css?v=25d1ee4acbe8">
+<script src="/islam/cards/card.js?v=6a36423f0935" defer></script>
+</head>
+<body>
+  <h1 class="sr">القرآن الكريم</h1>
+  
+  <div class="runhead" aria-hidden="true"><span id="run-surah"></span><span id="run-juz"></span></div>
+
+  <main id="reader">
+   <div id="pages" class="pages">
+    <header id="shead" class="shead" hidden></header>
+    <p id="bismillah" class="bismillah" hidden>بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>
+    <div id="skeleton" class="skel" aria-busy="true" aria-label="جارٍ تحميل القرآن">
+      <i class="sk-frame"></i><i class="sk-line sk-c"></i><i class="sk-line"></i><i class="sk-line"></i><i class="sk-line sk-s"></i><i class="sk-line"></i><i class="sk-line"></i><i class="sk-line sk-m"></i><i class="sk-line"></i><i class="sk-line sk-s"></i>
+      <p id="slow" class="sk-slow" role="status" hidden>يستغرق التحميل وقتًا أطول من المعتاد…</p>
+    </div>
+    <ol id="list" class="list"></ol>
+    <div id="flow" class="flow" hidden></div>
+    <div id="book" class="flow book" hidden></div>
+    <div id="error" class="state" role="alert" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 8.5a14 14 0 0 1 19 0"/><path d="M5.5 12a9.5 9.5 0 0 1 13 0"/><path d="M8.7 15.4a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19" r="1.2" class="fill"/><path d="M3 3l18 18"/></svg>
+      <b id="error-title">تعذّر فتح القرآن</b>
+      <p id="error-text">تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
+      <button id="error-retry" type="button">إعادة المحاولة</button>
+    </div>
+    <nav class="pager"><button id="prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>السورة السابقة</span></button><button id="next" type="button"><span>السورة التالية</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></nav>
+    <footer class="foot" id="credit"></footer>
+   </div>
+  </main>
+  <nav id="pageno" class="pageno" dir="rtl" aria-label="الصفحات" hidden><button id="pg-prev" type="button" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span id="pg-label" aria-live="polite"></span><button id="pg-next" type="button" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></nav>
+
+  
+  <header id="hud-top" class="hud hud-top" aria-hidden="true" inert>
+    <div class="hud-group">
+    <button id="contents-open" class="icon-btn" type="button" aria-label="الفهرس" title="الفهرس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.6" cy="6.5" r="1.25" class="fill"/><circle cx="4.6" cy="12" r="1.25" class="fill"/><circle cx="4.6" cy="17.5" r="1.25" class="fill"/></svg></button>
+    <button id="search-open" class="icon-btn" type="button" aria-label="بحث" title="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20.5 20.5"/></svg></button>
+    </div>
+    <div class="hud-mid"><b id="hud-title" class="hud-title"></b><small id="hud-sub" class="hud-sub"></small></div>
+    <div class="hud-group hud-end">
+    <button id="scroll-go" class="icon-btn" type="button" aria-label="تقليب أفقي" title="تقليب أفقي" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M8.5 7 12 3.5 15.5 7M8.5 17 12 20.5 15.5 17"/></svg></button>
+    <button id="tools-go" class="icon-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="qtb-box" aria-label="أدوات الحفظ" title="أدوات الحفظ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg></button>
+    <button id="bookmark-go" class="icon-btn" type="button" aria-label="العلامات" title="العلامات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1Z"/></svg></button>
+    </div>
+  </header>
+  <nav id="qtb-box" class="qtb-box" role="menu" aria-label="أدوات الحفظ" hidden><button class="qz-tool qtb-row" id="qtb-settings" type="button" role="menuitem"><i class="qz-ic" style="--ic:#5856d6"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-sliders"/></svg></i><span data-no-i18n data-reader-ar="إعدادات الصفحة" data-reader-en="Page settings">إعدادات الصفحة</span></button><a class="qz-tool qtb-row" id="qtb-hifz" data-qtool="hifz" role="menuitem" href="/islam/hifz/"><img class="qtb-art" src="/islam/home/tiles/dark/hifz.webp?v=a66a92538a9c" width="48" height="48" alt="" loading="lazy" decoding="async"><span data-reader-ar="الحفظ" data-reader-en="Hifz" data-no-i18n>الحفظ</span></a><a class="qz-tool qtb-row" id="qtb-tasmee" data-qtool="recite" role="menuitem" href="/islam/quran/?recite=1"><img class="qtb-art" src="/islam/home/tiles/dark/tasmee.webp?v=27cd3bdf23fc" width="48" height="48" alt="" loading="lazy" decoding="async"><span data-reader-ar="التسميع" data-reader-en="Tasmee" data-no-i18n>التسميع</span></a><a class="qz-tool qtb-row" role="menuitem" href="/islam/quran/?words=1"><i class="qz-ic" style="--ic:#a05bd5"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-waveform"/></svg></i><span>كلمة كلمة</span></a><a class="qz-tool qtb-row" role="menuitem" href="/islam/quran/?hifz=1"><i class="qz-ic" style="--ic:#34a853"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-eye-slash"/></svg></i><span>الحفظ بالإخفاء</span></a><a class="qz-tool qtb-row" role="menuitem" href="/islam/quran/?hifz=1&amp;recite=1"><i class="qz-ic" style="--ic:#f04438"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-headphones"/></svg></i><span>الحفظ بالتلاوة</span></a></nav>
+  <div id="hud-bottom" class="hud hud-bottom" aria-hidden="true" inert>
+    
+    <div id="player" class="player">
+      <div class="pl-head">
+        <span class="pl-side"></span>
+        <label class="reciter-pick"><span class="pl-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13v-1a9 9 0 0 1 18 0v1"/><rect x="3" y="13" width="4.5" height="7" rx="1.6"/><rect x="16.5" y="13" width="4.5" height="7" rx="1.6"/></svg></span><span id="reciter-name"></span><i class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></i><select id="reciter" aria-label="القارئ"></select></label>
+        <button id="toggle" class="pl-mini" type="button" aria-label="تشغيل"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l12-7.4c.6-.4.6-1.3 0-1.7l-12-7.4C7.9 3.3 7 3.8 7 4.6z"/><g class="i-pause"><rect x="6" y="4" width="4.4" height="16" rx="1.3"/><rect x="13.6" y="4" width="4.4" height="16" rx="1.3"/></g></svg></button>
+        <button id="close" class="pl-x" type="button" aria-label="إيقاف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+      </div>
+      <div class="pl-body">
+        <p id="now" class="now" aria-live="polite"></p>
+        <div class="pl-progress" dir="ltr"><span id="t-el">0:00</span><div class="pl-track"><i id="pl-fill"></i></div><span id="t-left">-0:00</span></div>
+        <div class="pl-ctrl" dir="ltr">
+          <button id="rate" type="button" aria-label="السرعة">1×</button>
+          <button id="back" type="button" aria-label="الآية السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6.3v11.4c0 .8-.9 1.3-1.6.8L1.9 13c-.6-.4-.6-1.3 0-1.7l7.5-5.5c.7-.5 1.6 0 1.6.8zM22 6.3v11.4c0 .8-.9 1.3-1.6.8L12.9 13c-.6-.4-.6-1.3 0-1.7l7.5-5.5c.7-.5 1.6 0 1.6.8z"/></svg></button>
+          <button id="toggle-big" class="pl-big" type="button" aria-label="تشغيل"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l12-7.4c.6-.4.6-1.3 0-1.7l-12-7.4C7.9 3.3 7 3.8 7 4.6z"/><g class="i-pause"><rect x="6" y="4" width="4.4" height="16" rx="1.3"/><rect x="13.6" y="4" width="4.4" height="16" rx="1.3"/></g></svg></button>
+          <button id="fwd" type="button" aria-label="الآية التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6.3v11.4c0 .8.9 1.3 1.6.8l7.5-5.5c.6-.4.6-1.3 0-1.7l-7.5-5.5c-.7-.5-1.6 0-1.6.8zM2 6.3v11.4c0 .8.9 1.3 1.6.8l7.5-5.5c.6-.4.6-1.3 0-1.7L3.6 5.8C2.9 5.3 2 5.8 2 6.6z"/></svg></button>
+          <button id="repeat" class="pl-stroke" type="button" aria-label="تكرار الآية" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V9.5A3.5 3.5 0 0 1 7.5 6H19"/><path d="M16 3l3 3-3 3"/><path d="M20 12v2.5a3.5 3.5 0 0 1-3.5 3.5H5"/><path d="M8 21l-3-3 3-3"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div id="hifz-bar" class="hifz-bar" hidden>
+      <button id="hz-off" class="hz-off" type="button" aria-label="إيقاف الإخفاء" title="إيقاف الإخفاء"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button id="hz-mic" class="hz-mic" type="button" aria-pressed="false" aria-label="التسميع بالصوت" title="التسميع بالصوت"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg></button>
+      <button id="hz-err" class="hz-err" type="button" hidden><b></b><span></span></button>
+      <div class="seg2 hz-levels" role="radiogroup" aria-label="مستوى الإخفاء">
+        <button type="button" role="radio" data-hz-level="all">كل الكلمات</button>
+        <button type="button" role="radio" data-hz-level="half">نصف الكلمات</button>
+        <button type="button" role="radio" data-hz-level="first">أوائل الكلمات</button>
+      </div>
+      <button id="hz-next" class="hz-next" type="button" aria-label="الكلمة التالية" title="الكلمة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.6"/></svg><span>الكلمة التالية</span></button>
+      <button id="hz-all" class="hz-all" type="button">إظهار الكل</button>
+    </div>
+    <div class="hud-bar">
+      <div id="scrub" class="scrub" role="slider" tabindex="0" aria-label="الانتقال إلى آية" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><i id="scrub-thumb" class="scrub-thumb"><span id="scrub-label">١</span></i></div>
+      <button id="as-hud" class="icon-btn as-btn as-ctl" type="button" aria-pressed="false" aria-label="تشغيل التمرير التلقائي" title="تمرير تلقائي"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="as-i-play"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 7.5v8M8.8 12.5 12 15.7l3.2-3.2"/></g><g class="as-i-pause"><path d="M9 6v12M15 6v12"/></g></svg></button>
+      <button id="settings-open" class="icon-btn set-btn" type="button" aria-label="إعدادات الصفحة" title="إعدادات الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8.2 5h1.6L15 19"/><path d="M4.9 14.2h8.2"/><path d="M15.5 19l3-8 3 8"/><path d="M16.4 16.6h4.2"/></svg></button>
+    </div>
+    
+    <nav class="app-tabs" aria-label="أقسام التطبيق" data-tn="6" data-tden="1" style="--tn:6" hidden>
+      <a href="/islam/quran/" aria-current="page"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/quran-v1.webp?v=fbaf014c9b01" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">القرآن</span></a>
+      <a href="/islam/prayer/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/prayer-v1.webp?v=f2e1395a0110" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الصلاة</span></a>
+      <a href="/islam/adhkar/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/adhkar-v1.webp?v=83cd09038ac3" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الأذكار</span></a>
+      <a href="/islam/hadith/"><span class="fz-tab-salawat" aria-hidden="true" data-no-i18n>ﷺ</span><span class="fz-tab-label">الحديث</span></a>
+      <a href="/islam/adhkar/#tasbih"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/tasbih-v1.webp?v=fb8c45ec78ff" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">السبحة</span></a>
+      <a href="/islam/settings/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/settings-v1.webp?v=fb2616b01cff" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الإعدادات</span></a>
+    </nav>
+  </div>
+
+  
+  <section id="contents" class="contents" role="dialog" aria-modal="true" aria-labelledby="contents-title" hidden>
+    <div class="contents-head"><h2 id="contents-title">الفهرس</h2><button id="contents-close" class="x-btn" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+    
+    <ol id="index" class="index"></ol>
+    <nav id="juz-rail" class="juz-rail" aria-label="الأجزاء"></nav>
+  </section>
+
+  
+  <section id="search" class="contents search" role="dialog" aria-modal="true" aria-label="البحث" hidden>
+    <div class="contents-head search-head">
+      <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20.5 20.5"/></svg><input id="search-q" class="search-q" type="search" placeholder="ابحث في القرآن أو اسم سورة" enterkeyhint="search" autocomplete="off" aria-label="ابحث في القرآن"></label>
+      <button id="search-close" class="text-btn" type="button">إلغاء</button>
+    </div>
+    <p id="search-count" class="search-count" aria-live="polite"></p>
+    <ol id="search-results" class="results"></ol>
+    <a id="search-all" class="search-all" hidden></a>
+    <div id="search-hint" class="state state-soft">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><circle cx="11.5" cy="10" r="3"/><path d="m13.7 12.2 2.3 2.3"/></svg>
+      <b>ابحث في القرآن الكريم</b>
+      <p>اكتب كلمة أو جزءًا من آية أو اسم سورة. لا حاجة إلى التشكيل.</p>
+    </div>
+  </section>
+
+  
+  <div id="settings-backdrop" class="backdrop" hidden></div>
+  <section id="settings" class="psheet ios-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="psheet-head"><span></span><h2 id="settings-title">إعدادات الصفحة</h2><button id="settings-close" class="x-btn" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+    <div class="ig">
+      <button id="layout-open" class="ig-row ig-nav" type="button" aria-haspopup="dialog"><i class="ic" style="--ic:#34c759"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/></svg></i><span class="ig-label">تخطيط المصحف</span><span id="layout-name" class="ig-val">نص القرآن</span><svg class="ig-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="ig-row"><i class="ic" style="--ic:#007aff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8 3.5 12 7 16M17 8l3.5 4-3.5 4M4 12h16"/></svg></i><span class="ig-label">التمرير</span><div class="seg2" role="radiogroup" aria-label="التمرير"><button type="button" role="radio" data-scroll="v">عمودي</button><button type="button" role="radio" data-scroll="h">أفقي</button></div></div>
+      <div class="ig-row"><i class="ic" style="--ic:#34c759"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M6 20h12M12 7v7M8.5 11 12 14.5 15.5 11"/></svg></i><span class="ig-label">نهاية السورة</span><div class="seg2" role="radiogroup" aria-label="نهاية السورة"><button type="button" role="radio" data-surah-end="stop">توقّف</button><button type="button" role="radio" data-surah-end="flow">متواصل</button><button type="button" role="radio" data-surah-end="juz">بالجزء</button></div></div>
+      <div class="ig-row as-row as-ctl"><i class="ic" style="--ic:#30b0c7"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 7.5v8M8.8 12.5 12 15.7l3.2-3.2"/></svg></i><span class="ig-label">تمرير تلقائي</span>
+        <div class="seg3 as-steps"><button id="as-slower" type="button" aria-label="أبطأ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span id="as-speed" class="as-speed">السرعة 3</span><button id="as-faster" type="button" aria-label="أسرع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div>
+        <button id="as-play" class="as-play" type="button" aria-pressed="false" aria-label="تشغيل التمرير التلقائي"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="as-i-play" d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/><g class="as-i-pause"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></g></svg></button>
+      </div>
+    </div>
+    <div class="ig">
+      <div class="ig-row q-font-row"><i class="ic" style="--ic:#ff9500"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></svg></i><span class="ig-label">الخط</span>
+        <div class="seg2 fonts" role="radiogroup" aria-label="الخط">
+          <button type="button" role="radio" data-font="amiri" class="f-amiri">أميري</button>
+          <button type="button" role="radio" data-font="sch" class="f-sch">شهرزاد</button>
+          <button type="button" role="radio" data-font="lateef" data-font-label-ar="لطيف" data-font-label-en="Lateef" aria-label="Lateef Regular">لطيف</button>
+          <button type="button" role="radio" data-font="noto" data-font-label-ar="نسخ نوتو" data-font-label-en="Noto Naskh" aria-label="Noto Naskh Arabic Regular">نسخ نوتو</button>
+
+        </div>
+          <button id="legend-open" class="q-btn" type="button" aria-label="دليل ألوان التجويد" title="دليل ألوان التجويد" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.8" r="1" class="fill"/></svg></button>
+      </div>
+      
+      <button id="fill-toggle" class="ig-row" type="button" role="switch" aria-checked="false"><span class="ig-label"><b data-font-label-ar="ملء فراغات الأسطر" data-font-label-en="Fill lines">ملء فراغات الأسطر</b><small data-font-label-ar="يمدّ الحروف والمسافات حتى يصل كل سطر إلى الطرفين" data-font-label-en="Extend letters and spaces to fill each line">يمدّ الحروف والمسافات حتى يصل كل سطر إلى الطرفين</small></span><span class="switch" aria-hidden="true"></span></button>
+      <button id="wl-toggle" class="ig-row" type="button" role="switch" aria-checked="true"><span class="ig-label"><b data-font-label-ar="إضاءة الكلمة مع التلاوة" data-font-label-en="Light each word">إضاءة الكلمة مع التلاوة</b><small data-font-label-ar="تُضاء كل كلمة حين ينطقها القارئ" data-font-label-en="Each word lights up as the reciter says it">تُضاء كل كلمة حين ينطقها القارئ</small></span><span class="switch" aria-hidden="true"></span></button>
+      <button id="tajweed-toggle" class="ig-row" type="button" role="switch" aria-checked="false"><span class="ig-label"><b>التجويد الملوّن</b><small id="tajweed-note">بنفس الخط وحجم النص</small></span><span class="switch" aria-hidden="true"></span></button>
+      <div class="ig-row q-font-row ms-row"><i class="ic" style="--ic:#0e7d57"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M8 9.5h1.5M14.5 9.5H16M8 13h1.5M14.5 13H16"/></svg></i><span class="ig-label" data-font-label-ar="المصحف والرواية" data-font-label-en="Mushaf &amp; riwaya">المصحف والرواية</span>
+        <div class="seg2 fonts ms-tiles" role="radiogroup" aria-label="المصحف والرواية">
+        </div>
+        <p id="ms-note" class="sp-note ms-note" hidden></p>
+      </div>
+      <button id="mem-toggle" class="ig-row" type="button" role="switch" aria-checked="false"><i class="ic" style="--ic:#34c759"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="m8.5 11.5 2.3 2.3 4.7-4.6"/></svg></i><span class="ig-label mem-label">إظهار المحفوظ</span><i class="switch"></i></button>
+    </div>
+    <div class="ig qs-style" data-stab="look">
+      <div class="ig-row"><i class="ic" style="--ic:#ff2d55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.8-.9 1.4-1.9-.5-1.1.2-2.3 1.4-2.3h1.9a3.8 3.8 0 0 0 3.8-3.8c0-5-3.8-9-8.5-9Z"/><circle cx="7.8" cy="11" r="1.2" class="fill"/><circle cx="10.5" cy="7.4" r="1.2" class="fill"/><circle cx="15" cy="7.8" r="1.2" class="fill"/></svg></i><span class="ig-label">لون الآيات</span>
+        <div class="dots" role="radiogroup" aria-label="لون الآيات">
+          <button type="button" role="radio" data-vcolor="ink" aria-label="الافتراضي" title="الافتراضي"><i class="vd vd-ink"></i></button>
+          <button type="button" role="radio" data-vcolor="theme" aria-label="حسب الثيم" title="حسب الثيم"><i class="vd vd-theme"></i></button>
+          <button type="button" role="radio" data-vcolor="green" aria-label="أخضر" title="أخضر"><i class="vd vd-green"></i></button>
+          <button type="button" role="radio" data-vcolor="blue" aria-label="أزرق" title="أزرق"><i class="vd vd-blue"></i></button>
+          <button type="button" role="radio" data-vcolor="brown" aria-label="بني" title="بني"><i class="vd vd-brown"></i></button>
+          <button type="button" role="radio" data-vcolor="red" aria-label="عنابي" title="عنابي"><i class="vd vd-red"></i></button>
+          <button type="button" role="radio" data-vcolor="purple" aria-label="بنفسجي" title="بنفسجي"><i class="vd vd-purple"></i></button>
+        </div>
+      </div>
+      <div class="ig-row ms-row"><i class="ic" style="--ic:#c69214"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h18v7H3zM7 8.5 5 12l2 3.5M17 8.5l2 3.5-2 3.5"/></svg></i><span>شكل عنوان السورة</span><div class="hs-pick" role="radiogroup" aria-label="شكل عنوان السورة"><button type="button" role="radio" data-hstyle-pick="qul" aria-label="مصحفي"><span class="hs-demo" data-hstyle="qul"><span class="sframe sf7" data-s="1"><b aria-hidden="true">سورة الفاتحة</b></span></span><small>مصحفي</small></button><button type="button" role="radio" data-hstyle-pick="gild" aria-label="مذهّب"><span class="hs-demo" data-hstyle="gild"><span class="sframe sf7" data-s="1"><b aria-hidden="true">سورة الفاتحة</b></span></span><small>مذهّب</small></button><button type="button" role="radio" data-hstyle-pick="arch" aria-label="محراب"><span class="hs-demo" data-hstyle="arch"><span class="sframe sf7" data-s="1"><b aria-hidden="true">سورة الفاتحة</b></span></span><small>محراب</small></button><button type="button" role="radio" data-hstyle-pick="vine" aria-label="توريق"><span class="hs-demo" data-hstyle="vine"><span class="sframe sf7" data-s="1"><b aria-hidden="true">سورة الفاتحة</b></span></span><small>توريق</small></button><button type="button" role="radio" data-hstyle-pick="geo" aria-label="هندسي"><span class="hs-demo" data-hstyle="geo"><span class="sframe sf7" data-s="1"><b aria-hidden="true">سورة الفاتحة</b></span></span><small>هندسي</small></button><button type="button" role="radio" data-hstyle-pick="line" aria-label="خط رفيع"><span class="hs-demo" data-hstyle="line"><span class="sframe sf7" data-s="1"><b aria-hidden="true">سورة الفاتحة</b></span></span><small>خط رفيع</small></button><button type="button" role="radio" data-hstyle-pick="cairo" aria-label="قاهري"><span class="hs-demo" data-hstyle="cairo"><span class="sframe sf7" data-s="1"><b aria-hidden="true">سورة الفاتحة</b></span></span><small>قاهري</small></button><button type="button" role="radio" data-hstyle-pick="rumi" aria-label="رومي"><span class="hs-demo" data-hstyle="rumi"><span class="sframe sf7" data-s="1"><b aria-hidden="true">سورة الفاتحة</b></span></span><small>رومي</small></button><button type="button" role="radio" data-hstyle-pick="naqsh" aria-label="نقش"><span class="hs-demo" data-hstyle="naqsh"><span class="sframe sf7" data-s="1"><b aria-hidden="true">سورة الفاتحة</b></span></span><small>نقش</small></button><button type="button" role="radio" data-hstyle-pick="andalus" aria-label="أندلسي"><span class="hs-demo" data-hstyle="andalus"><span class="sframe sf7" data-s="1"><b aria-hidden="true">سورة الفاتحة</b></span></span><small>أندلسي</small></button><button type="button" role="radio" data-hstyle-pick="panel" aria-label="لوزة"><span class="hs-demo" data-hstyle="panel"><span class="sframe sf7" data-s="1"><b aria-hidden="true">سورة الفاتحة</b></span></span><small>لوزة</small></button></div></div>
+      <div class="ig-row ms-row"><i class="ic" style="--ic:#af52de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 2.4 3.5-.3.3 3.5L21 12l-2.6 2.4-.3 3.5-3.5-.3L12 21l-2.6-2.4-3.5.3-.3-3.5L3 12l2.6-2.4.3-3.5 3.5.3z"/></svg></i><span>شكل رقم الآية</span><div class="ms-pick" role="radiogroup" aria-label="شكل رقم الآية"><button type="button" role="radio" data-mstyle-pick="star" aria-label="نجمة"><span class="ms-demo" data-keep-digits data-mstyle="star"><span class="mark"><span>١٤</span></span></span><small>نجمة</small></button><button type="button" role="radio" data-mstyle-pick="rosette" aria-label="وردة"><span class="ms-demo" data-keep-digits data-mstyle="rosette"><span class="mark"><span>١٤</span></span></span><small>وردة</small></button><button type="button" role="radio" data-mstyle-pick="circle" aria-label="دائرة"><span class="ms-demo" data-keep-digits data-mstyle="circle"><span class="mark"><span>١٤</span></span></span><small>دائرة</small></button><button type="button" role="radio" data-mstyle-pick="octagon" aria-label="مثمّن"><span class="ms-demo" data-keep-digits data-mstyle="octagon"><span class="mark"><span>١٤</span></span></span><small>مثمّن</small></button><button type="button" role="radio" data-mstyle-pick="brackets" aria-label="أقواس"><span class="ms-demo" data-keep-digits data-mstyle="brackets"><span class="mark"><span>١٤</span></span></span><small>أقواس</small></button><button type="button" role="radio" data-mstyle-pick="plain" aria-label="رقم فقط"><span class="ms-demo" data-keep-digits data-mstyle="plain"><span class="mark"><span>١٤</span></span></span><small>رقم فقط</small></button></div></div>
+      <div class="ig-row"><i class="ic" style="--ic:#5856d6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg></i><span>الأرقام</span><div class="dg-seg" role="radiogroup" aria-label="الأرقام"><button type="button" role="radio" data-digits="ar" data-keep-digits>١٢٣</button><button type="button" role="radio" data-digits="west">123</button></div></div>
+      <a class="ig-row ig-nav qs-look" href="/islam/settings/#h-look"><i class="ic" style="--ic:#ff9500"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" class="fill"/></svg></i><span class="ig-label qs-look-l" data-no-i18n>المظهر</span><svg class="ig-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    </div>
+    <div class="tiles" id="tiles">
+      <button id="hifz-toggle" type="button" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20 20 4"/></svg><b>وضع الحفظ</b><small id="hifz-state">مُطفأ</small></button>
+      <button id="tafsir-choose" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M9 8h7M9 11.5h5"/></svg><b>التفاسير والترجمات</b><small>اختر ما يظهر</small></button>
+    </div>
+    <section class="controls set-account" aria-label="الحساب"></section>
+    <select id="surah" aria-label="السورة" hidden></select>
+
+  </section>
+
+
+  
+  
+  <section id="dlm" class="lsheet" role="dialog" aria-modal="true" aria-labelledby="dlm-title" hidden>
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="psheet-head"><button id="dlm-back" class="back-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span id="dlm-back-t">رجوع</span></button><h2 id="dlm-title">إدارة التنزيلات</h2><span></span></div>
+    <div id="dlm-body" data-no-i18n></div>
+  </section>
+
+  
+  <section id="layout" class="lsheet" role="dialog" aria-modal="true" aria-labelledby="layout-title" hidden>
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="psheet-head"><button id="layout-back" class="back-btn" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>رجوع</span></button><h2 id="layout-title">تخطيط المصحف</h2><span></span></div>
+    <h3 class="ig-head">طريقة القراءة</h3>
+    <div class="lcards ig" role="radiogroup" aria-label="طريقة القراءة">
+      <button type="button" role="radio" class="ig-row" data-layout="book"><i class="ic" style="--ic:#34c759"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/></svg></i><span class="ig-label"><b>كتاب</b><small>مصحف المدينة (٦٠٤ صفحات)</small></span><svg class="ig-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+      <button type="button" role="radio" class="ig-row" data-layout="text"><i class="ic" style="--ic:#007aff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M8 18h12"/></svg></i><span class="ig-label"><b>نص القرآن</b><small>نص قابل لتغيير الحجم</small></span><svg class="ig-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+      <button type="button" role="radio" class="ig-row" data-layout="tx"><i class="ic" style="--ic:#af52de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h12"/><path d="M4 15h9M4 19h6"/><path d="M15 21l3-7 3 7M16 19h4"/></svg></i><span class="ig-label"><b>الترجمة</b><small>الآية مع ترجمتها</small></span><svg class="ig-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+    </div>
+    <div id="lay-view" class="lrow"><h3 class="ig-head">عرض النص</h3><div class="seg2 seg-wide" role="radiogroup" aria-label="طريقة العرض"><button type="button" role="radio" data-view="ayah">آية آية</button><button type="button" role="radio" data-view="flow">متصل</button></div></div>
+    <h3 class="ig-head">الترجمة</h3>
+    <div class="ig lt">
+      <button id="t-ar" class="ig-row" type="button" role="switch" aria-checked="true"><i class="ic" style="--ic:#34c759"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18c4 0 6-2 6-6V6M11 12c0 3.5 2 6 7 6M15 6h4"/></svg></i><span class="ig-label"><b>الآية العربية</b></span><i class="switch"></i></button>
+      <button id="t-tl" class="ig-row" type="button" role="switch" aria-checked="false"><i class="ic" style="--ic:#ff9500"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 8.5 6h1L14 18M5.6 14h7.8M16 18v-5.5a2.5 2.5 0 0 1 5 0V18"/></svg></i><span class="ig-label"><b>النطق اللاتيني</b><small id="tl-name">Transliteration</small></span><i class="switch"></i></button>
+      <button id="t-tx" class="ig-row" type="button" role="switch" aria-checked="true"><i class="ic" style="--ic:#007aff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.3 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.3-3.5-8.5s1-5.9 3.5-8.5Z"/></svg></i><span class="ig-label"><b>الترجمة</b></span><i class="switch"></i></button>
+      <label class="t-pick ig-row"><i class="ic" style="--ic:#8e8e93"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i><span class="ig-label"><b>الترجمة المختارة</b><small id="tx-name">…</small></span><svg class="ig-chev up-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.5 12 5.5l4 4M8 14.5l4 4 4-4"/></svg><select id="tx-select" aria-label="الترجمة المختارة"></select></label>
+    </div>
+    <h3 class="ig-head">حجم الخط — العربية</h3>
+    <div id="steps-ar" class="q-size-row">    <input id="size" aria-label="حجم الخط — العربية" type="range" min="20" max="72" step="1" value="35"><output id="q-size-value" dir="ltr"></output></div><button id="size-reset" type="button" class="q-size-reset" data-no-i18n data-reader-ar="الحجم الأصلي للمصحف" data-reader-en="Original Mushaf size">الحجم الأصلي للمصحف</button>
+    <h3 class="ig-head">حجم الخط — الترجمة</h3>
+    <div id="steps-tx" class="q-size-row"><input id="tx-size" type="range" min="13" max="30" step="1" aria-label="حجم الخط — الترجمة"><output id="tx-size-value" dir="ltr"></output></div>
+    <h3 class="ig-head">معاينة</h3>
+    <div id="preview" class="preview"></div>
+  </section>
+
+  
+  <div id="legend-backdrop" class="backdrop" hidden></div>
+  <section id="legend" class="sheet ios-sheet" role="dialog" aria-modal="true" aria-labelledby="legend-title" hidden>
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="psheet-head"><span></span><h2 id="legend-title">أحكام التجويد</h2><button id="legend-close" class="x-btn" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+    <ul id="legend-list" class="legend tj ig"></ul>
+  </section>
+
+  
+  <section id="marks" class="contents" role="dialog" aria-modal="true" aria-labelledby="marks-title" hidden>
+    <div class="contents-head"><h2 id="marks-title">العلامات</h2><button id="marks-close" class="x-btn" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+    <div class="seg2 mtabs" role="tablist"><button type="button" role="tab" data-mtab="marks" aria-checked="true">العلامات</button><button type="button" role="tab" data-mtab="hl" aria-checked="false">التظليلات</button><button type="button" role="tab" data-mtab="notes" aria-checked="false" data-no-i18n>الملاحظات</button><button type="button" role="tab" data-mtab="lists" aria-checked="false" data-no-i18n>القوائم</button></div>
+    <ol id="marks-list" class="marks"></ol>
+  </section>
+
+  
+  <div id="mic-dock" class="mic-dock">
+    <button id="mic-go" class="hz-mic" type="button" aria-pressed="false" data-no-i18n aria-label="ابدأ التسميع"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg></button>
+    <button id="mic-err" class="hz-err" type="button" data-no-i18n hidden><b></b><span></span></button>
+  </div>
+  <button id="hz-live" class="hz-live" type="button" hidden><i class="hz-dot"></i><span>أستمع إلى تلاوتك</span><small>إيقاف</small></button>
+  <div id="hz-errs" class="hz-errs" role="list" hidden></div>
+  <p id="toast" class="toast" role="status" hidden></p>
+  <i id="as-bar" class="as-bar" aria-hidden="true" hidden></i>
+
+  <div id="sheet-backdrop" class="backdrop" hidden></div>
+  <section id="sheet" class="sheet ios-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="sheet-nav">
+        <button id="sheet-prev" type="button" aria-label="الآية السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button id="sheet-next" type="button" aria-label="الآية التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+      <h2 id="sheet-title"></h2>
+      <button id="sheet-close" class="x-btn" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+    </div>
+    <p id="sheet-verse" class="sheet-verse"></p>
+    <div class="sheet-actions">
+      <button id="sheet-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><span>استماع</span></button>
+      <button id="sheet-copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2.2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg><span>نسخ</span></button>
+      <button id="sheet-share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M8 7.2l4-3.7 4 3.7"/><path d="M8.5 10.5H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1.5"/></svg><span>مشاركة</span></button>
+      <button id="sheet-save" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1Z"/></svg><span>حفظ</span></button>
+    </div>
+    <div class="ig sheet-marks">
+      <div id="sheet-hl" class="hl-row ig-row" role="radiogroup" aria-label="تظليل">
+        <small>تظليل</small>
+        <button type="button" role="radio" data-hl-pick="none" aria-label="بلا تظليل"><i class="hl-none"></i></button>
+        <button type="button" role="radio" data-hl-pick="yellow" aria-label="أصفر"><i class="hl-sw" data-hl="yellow"></i></button>
+        <button type="button" role="radio" data-hl-pick="green" aria-label="أخضر"><i class="hl-sw" data-hl="green"></i></button>
+        <button type="button" role="radio" data-hl-pick="blue" aria-label="أزرق"><i class="hl-sw" data-hl="blue"></i></button>
+        <button type="button" role="radio" data-hl-pick="pink" aria-label="وردي"><i class="hl-sw" data-hl="pink"></i></button>
+        <button type="button" role="radio" data-hl-pick="purple" aria-label="بنفسجي"><i class="hl-sw" data-hl="purple"></i></button>
+        <button type="button" role="radio" data-hl-pick="orange" aria-label="برتقالي"><i class="hl-sw" data-hl="orange"></i></button>
+      </div>
+      <div id="sheet-colors" class="bm-colors ig-row" role="radiogroup" aria-label="لون العلامة" hidden>
+        <small>لون العلامة</small>
+        <button type="button" role="radio" data-bmc="accent" aria-label="لون الثيم"><i style="background:var(--accent)"></i></button>
+        <button type="button" role="radio" data-bmc="red" aria-label="أحمر"><i style="background:#d9534f"></i></button>
+        <button type="button" role="radio" data-bmc="amber" aria-label="برتقالي"><i style="background:#e3a33b"></i></button>
+        <button type="button" role="radio" data-bmc="blue" aria-label="أزرق"><i style="background:#3f8fd8"></i></button>
+        <button type="button" role="radio" data-bmc="purple" aria-label="بنفسجي"><i style="background:#8b6fd6"></i></button>
+      </div>
+    </div>
+    <details id="sheet-legend" class="legend-box" hidden><summary>دليل ألوان التجويد</summary><ul class="legend tj"></ul></details>
+    <h3 id="sheet-tafsir-name" class="sheet-tafsir-name" hidden></h3>
+    <p id="sheet-tafsir" class="sheet-tafsir" hidden></p>
+  </section>
+<script id="fawz-qtbox-js"> (function(){
+var b=document.getElementById("tools-go"),box=document.getElementById("qtb-box");if(!b||!box)return;
+try{if(window.JawnaSettings&&JawnaSettings.lang&&JawnaSettings.lang()==="en"){b.setAttribute("aria-label","Memorize tools");b.title="Memorize tools";box.setAttribute("aria-label","Memorize tools");}}catch(_){}
+var hz=box.querySelector('a.qtb-row[href="/islam/quran/?hifz=1"]'),hzS=hz&&hz.querySelector("span"),hzT=hzS&&hzS.textContent; 
+function hzSync(){if(!hzS)return;var on=document.body.classList.contains("hifz"),c=hzS.textContent,en=false;try{en=!!(window.JawnaSettings&&JawnaSettings.lang&&JawnaSettings.lang()==="en");}catch(_){}if(c!=="إيقاف الإخفاء"&&c!=="Hiding off")hzT=c;hzS.textContent=on?(en?"Hiding off":"إيقاف الإخفاء"):hzT;}
+if(hz)hz.addEventListener("click",function(e){var t=document.getElementById("hifz-toggle");if(document.body.classList.contains("hifz")&&t){e.preventDefault();t.click();}});
+function set(on){box.hidden=!on;b.setAttribute("aria-expanded",String(on));if(on)hzSync();}
+b.addEventListener("click",function(e){e.stopPropagation();set(box.hidden);});
+box.addEventListener("click",function(e){e.stopPropagation();if(e.target.closest("a"))set(false);});
+document.addEventListener("pointerdown",function(e){if(!box.hidden&&!box.contains(e.target)&&!b.contains(e.target))set(false);},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});
+window.addEventListener("scroll",function(){if(!box.hidden)set(false);},{passive:true});
+new MutationObserver(function(){if(!document.body.classList.contains("hud-on"))set(false);}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+})();</script>
+</body>
+</html>
+
+
+
+
+
+
+

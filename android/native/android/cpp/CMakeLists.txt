@@ -1,0 +1,50 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(fawzasr C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if (NOT CMAKE_BUILD_TYPE OR CMAKE_BUILD_TYPE STREQUAL "Debug")
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+
+add_library(fawzprayer SHARED fawz_prayer.c)
+target_link_libraries(fawzprayer PRIVATE m)
+target_link_options(fawzprayer PRIVATE -Wl,-z,max-page-size=16384)
+
+if (ANDROID_ABI STREQUAL "armeabi-v7a" OR ANDROID_ABI STREQUAL "x86")
+    add_library(fawzasr SHARED stub.c)
+    target_link_options(fawzasr PRIVATE -Wl,-z,max-page-size=16384)
+    return()
+endif()
+
+include(FetchContent)
+set(FAWZ_WHISPER_TAG v1.9.2)
+set(FAWZ_WHISPER_URL "https://github.com/ggml-org/whisper.cpp/archive/refs/tags/${FAWZ_WHISPER_TAG}.tar.gz")
+if(DEFINED ENV{FAWZ_WHISPER_ARCHIVE})
+    set(FAWZ_WHISPER_URL "$ENV{FAWZ_WHISPER_ARCHIVE}")
+endif()
+FetchContent_Declare(whisper
+    URL "${FAWZ_WHISPER_URL}"
+    URL_HASH SHA256=a6abd064fcca8b85e794d205abf328c522e9451db43a3eadc178b883b7d0e9cd)
+
+set(BUILD_SHARED_LIBS        OFF CACHE BOOL "" FORCE)
+set(WHISPER_BUILD_TESTS      OFF CACHE BOOL "" FORCE)
+set(WHISPER_BUILD_EXAMPLES   OFF CACHE BOOL "" FORCE)
+set(WHISPER_BUILD_SERVER     OFF CACHE BOOL "" FORCE)
+set(WHISPER_SDL2             OFF CACHE BOOL "" FORCE)
+set(WHISPER_CURL             OFF CACHE BOOL "" FORCE)
+set(GGML_OPENMP              OFF CACHE BOOL "" FORCE)
+set(GGML_NATIVE              OFF CACHE BOOL "" FORCE)
+set(GGML_BACKEND_DL          OFF CACHE BOOL "" FORCE)
+if (ANDROID_ABI STREQUAL "arm64-v8a")
+    set(GGML_CPU_ARM_ARCH "armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
+endif()
+FetchContent_MakeAvailable(whisper)
+
+set(CORE ${CMAKE_CURRENT_SOURCE_DIR}/../../asr/Sources/FawzAsrCore)
+add_library(fawzasr SHARED fawz_asr_jni.cpp ${CORE}/fawz_asr.cpp)
+target_include_directories(fawzasr PRIVATE ${CORE}/include)
+target_link_libraries(fawzasr PRIVATE whisper log android)
+target_compile_options(fawzasr PRIVATE -O3 -fvisibility=hidden -ffunction-sections -fdata-sections)
+target_link_options(fawzasr PRIVATE -Wl,--gc-sections -Wl,--exclude-libs,ALL
+    -Wl,-z,max-page-size=16384)

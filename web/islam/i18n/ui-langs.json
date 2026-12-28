@@ -1,0 +1,301 @@
+{
+ "v": 1,
+ "note": "Interface languages shown in the first-open picker and Settings > Language (fawz-onboard). Add a row only when /islam/i18n/ui-<code>.json is live. flag = biggest-speaker country; dir = rtl for ar/ur/fa/ps/ku/sd/ug/pa. soon = shown as 'coming soon', not selectable (fawz-langsoon); older builds ignore it.",
+ "languages": [
+  {
+   "code": "ar",
+   "native": "العربية",
+   "en": "Arabic",
+   "flag": "🇦🇪",
+   "dir": "rtl"
+  },
+  {
+   "code": "en",
+   "native": "English",
+   "en": "English",
+   "flag": "🇺🇸",
+   "dir": "ltr"
+  },
+  {
+   "code": "ur",
+   "native": "اردو",
+   "en": "Urdu",
+   "flag": "🇵🇰",
+   "dir": "rtl"
+  },
+  {
+   "code": "id",
+   "native": "Bahasa Indonesia",
+   "en": "Indonesian",
+   "flag": "🇮🇩",
+   "dir": "ltr"
+  },
+  {
+   "code": "tr",
+   "native": "Türkçe",
+   "en": "Turkish",
+   "flag": "🇹🇷",
+   "dir": "ltr"
+  },
+  {
+   "code": "bn",
+   "native": "বাংলা",
+   "en": "Bengali",
+   "flag": "🇧🇩",
+   "dir": "ltr"
+  },
+  {
+   "code": "fa",
+   "native": "فارسی",
+   "en": "Persian",
+   "flag": "🇮🇷",
+   "dir": "rtl"
+  },
+  {
+   "code": "fr",
+   "native": "Français",
+   "en": "French",
+   "flag": "🇫🇷",
+   "dir": "ltr"
+  },
+  {
+   "code": "ms",
+   "native": "Bahasa Melayu",
+   "en": "Malay",
+   "flag": "🇲🇾",
+   "dir": "ltr"
+  },
+  {
+   "code": "ha",
+   "native": "Hausa",
+   "en": "Hausa",
+   "flag": "🇳🇬",
+   "dir": "ltr"
+  },
+  {
+   "code": "sw",
+   "native": "Kiswahili",
+   "en": "Swahili",
+   "flag": "🇹🇿",
+   "dir": "ltr"
+  },
+  {
+   "code": "ru",
+   "native": "Русский",
+   "en": "Russian",
+   "flag": "🇷🇺",
+   "dir": "ltr"
+  },
+  {
+   "code": "de",
+   "native": "Deutsch",
+   "en": "German",
+   "flag": "🇩🇪",
+   "dir": "ltr"
+  },
+  {
+   "code": "es",
+   "native": "Español",
+   "en": "Spanish",
+   "flag": "🇪🇸",
+   "dir": "ltr"
+  },
+  {
+   "code": "hi",
+   "native": "हिन्दी",
+   "en": "Hindi",
+   "flag": "🇮🇳",
+   "dir": "ltr"
+  },
+  {
+   "code": "ps",
+   "native": "پښتو",
+   "en": "Pashto",
+   "flag": "🇦🇫",
+   "dir": "rtl"
+  },
+  {
+   "code": "so",
+   "native": "Soomaali",
+   "en": "Somali",
+   "flag": "🇸🇴",
+   "dir": "ltr"
+  },
+  {
+   "code": "ku",
+   "native": "کوردی",
+   "en": "Kurdish",
+   "flag": "🇮🇶",
+   "dir": "rtl"
+  },
+  {
+   "code": "uz",
+   "native": "Oʻzbekcha",
+   "en": "Uzbek",
+   "flag": "🇺🇿",
+   "dir": "ltr"
+  },
+  {
+   "code": "az",
+   "native": "Azərbaycanca",
+   "en": "Azerbaijani",
+   "flag": "🇦🇿",
+   "dir": "ltr"
+  },
+  {
+   "code": "sq",
+   "native": "Shqip",
+   "en": "Albanian",
+   "flag": "🇦🇱",
+   "dir": "ltr"
+  },
+  {
+   "code": "pt",
+   "native": "Português",
+   "en": "Portuguese",
+   "flag": "🇧🇷",
+   "dir": "ltr"
+  },
+  {
+   "code": "it",
+   "native": "Italiano",
+   "en": "Italian",
+   "flag": "🇮🇹",
+   "dir": "ltr"
+  },
+  {
+   "code": "nl",
+   "native": "Nederlands",
+   "en": "Dutch",
+   "flag": "🇳🇱",
+   "dir": "ltr"
+  },
+  {
+   "code": "bs",
+   "native": "Bosanski",
+   "en": "Bosnian",
+   "flag": "🇧🇦",
+   "dir": "ltr"
+  },
+  {
+   "code": "pl",
+   "native": "Polski",
+   "en": "Polish",
+   "flag": "🇵🇱",
+   "dir": "ltr"
+  },
+  {
+   "code": "ml",
+   "native": "മലയാളം",
+   "en": "Malayalam",
+   "flag": "🇮🇳",
+   "dir": "ltr"
+  },
+  {
+   "code": "ta",
+   "native": "தமிழ்",
+   "en": "Tamil",
+   "flag": "🇮🇳",
+   "dir": "ltr"
+  },
+  {
+   "code": "te",
+   "native": "తెలుగు",
+   "en": "Telugu",
+   "flag": "🇮🇳",
+   "dir": "ltr"
+  },
+  {
+   "code": "gu",
+   "native": "ગુજરાતી",
+   "en": "Gujarati",
+   "flag": "🇮🇳",
+   "dir": "ltr"
+  },
+  {
+   "code": "pa",
+   "native": "پنجابی",
+   "en": "Punjabi (Shahmukhi)",
+   "flag": "🇵🇰",
+   "dir": "rtl"
+  },
+  {
+   "code": "sd",
+   "native": "سنڌي",
+   "en": "Sindhi",
+   "flag": "🇵🇰",
+   "dir": "rtl"
+  },
+  {
+   "code": "zh",
+   "native": "简体中文",
+   "en": "Chinese (Simplified)",
+   "flag": "🇨🇳",
+   "dir": "ltr"
+  },
+  {
+   "code": "th",
+   "native": "ไทย",
+   "en": "Thai",
+   "flag": "🇹🇭",
+   "dir": "ltr"
+  },
+  {
+   "code": "vi",
+   "native": "Tiếng Việt",
+   "en": "Vietnamese",
+   "flag": "🇻🇳",
+   "dir": "ltr"
+  },
+  {
+   "code": "tl",
+   "native": "Tagalog",
+   "en": "Tagalog",
+   "flag": "🇵🇭",
+   "dir": "ltr"
+  },
+  {
+   "code": "am",
+   "native": "አማርኛ",
+   "en": "Amharic",
+   "flag": "🇪🇹",
+   "dir": "ltr"
+  },
+  {
+   "code": "yo",
+   "native": "Yorùbá",
+   "en": "Yoruba",
+   "flag": "🇳🇬",
+   "dir": "ltr"
+  },
+  {
+   "code": "kk",
+   "native": "Қазақша",
+   "en": "Kazakh",
+   "flag": "🇰🇿",
+   "dir": "ltr"
+  },
+  {
+   "code": "ky",
+   "native": "Кыргызча",
+   "en": "Kyrgyz",
+   "flag": "🇰🇬",
+   "dir": "ltr"
+  },
+  {
+   "code": "tg",
+   "native": "Тоҷикӣ",
+   "en": "Tajik",
+   "flag": "🇹🇯",
+   "dir": "ltr"
+  },
+  {
+   "code": "ug",
+   "native": "ئۇيغۇرچە",
+   "en": "Uyghur (Arabic script)",
+   "flag": "🇨🇳",
+   "dir": "rtl"
+  }
+ ],
+ "soon": []
+}

@@ -1,0 +1,1817 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02060333692ABCC0062A1BB3 /* fawz_sky_afternoon_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2B8A63B754F7359D13E33838 /* fawz_sky_afternoon_wide.jpg */; };
+		02FF224B62A5B1FE405735A4 /* AuthorityTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E453A6442D73574DC01CA6A /* AuthorityTimes.swift */; };
+		06420FA5633A54BEFED0E66B /* DailyContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DD573AC7DAE496F0BB71403 /* DailyContent.swift */; };
+		094B99EB22EADBD2B374E5DB /* fawz_skyd_night_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F3D785459A58CEB56BBD73F8 /* fawz_skyd_night_wide.jpg */; };
+		1322BA4A130D763E48C0EA86 /* fawz_bg_zellige.jpg in Resources */ = {isa = PBXBuildFile; fileRef = AAD839737EC78B917FEDED3D /* fawz_bg_zellige.jpg */; };
+		1574269E03F7DE25106202A0 /* SunnahTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92BA232D177EA0590284D6ED /* SunnahTimes.swift */; };
+		174C7D1BA7DFB75EBED7DF53 /* fawz_skyd_dawn_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 251F9B165E9ADF4A220402BA /* fawz_skyd_dawn_sq.jpg */; };
+		175233A965D0523142517856 /* IslamSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C32C8C10C170525B55624C21 /* IslamSettings.swift */; };
+		1A2D8FAA225BFEA1AE8C6FED /* DateUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4292F560170724C64D15ED3B /* DateUtilities.swift */; };
+		1A32488787180F2282EF8307 /* ProgressWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A65C0583B699125960432EC /* ProgressWidgets.swift */; };
+		1A96C2856239340C3F8486FD /* fawz_bg_lanterns.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 177AF6651F42A67D0449D72F /* fawz_bg_lanterns.jpg */; };
+		1B74B2C03A0F4677A90BCC20 /* Madhab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4062D9C9F0007B3B7835BF9F /* Madhab.swift */; };
+		1B74D938C19FD4BC59E0199A /* fawz_sky_afternoon_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = E9E6979C0BD085D726AE5442 /* fawz_sky_afternoon_sq.jpg */; };
+		1BB3622E28B7CBB09CD1F178 /* fawz_bg_sea.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 12A1A9DD8580AF46401E291C /* fawz_bg_sea.jpg */; };
+		1D1A17B7DD3EF7CEE6BD5A1A /* WidgetProviders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B36564E494A2EC458A6A2FE /* WidgetProviders.swift */; };
+		20621E7999409E72A49AC6D3 /* SunnahTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92BA232D177EA0590284D6ED /* SunnahTimes.swift */; };
+		238C0E83B208ADC4A38CF8B4 /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3432ACB00DF145D5414BC95 /* PrayerTimes.swift */; };
+		263BB5A6175665DAD9771C13 /* fawz_sky_dawn_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2B16379F16DC96ABC5355147 /* fawz_sky_dawn_sq.jpg */; };
+		295AFFD644E13D6FED69823B /* Prayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459D7C1E777253032682272D /* Prayer.swift */; };
+		2CFF4AA4579A7EE1FCCD0A51 /* Angle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 130CB60E7235441DA8AE9856 /* Angle.swift */; };
+		2ED81B6F786BDB5A1C758265 /* fawz_sky_noon_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = B10EF64CA4D6565174001AE6 /* fawz_sky_noon_wide.jpg */; };
+		2F24B415405D3CAB001C253F /* PrayerAccessoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D06F90E091EAC6CE3BE3CBD6 /* PrayerAccessoryViews.swift */; };
+		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
+		3029271F810E2883065BFDDF /* fawz_bg_mosque.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 76B6D37419C6602188FF6F14 /* fawz_bg_mosque.jpg */; };
+		317D7DEA8377D59FA5E3BC38 /* Occasions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11761E243F9780A238477785 /* Occasions.swift */; };
+		31FE5984B96C85B9AF3CB705 /* PrayerTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F20215D64A339E80A231E8 /* PrayerTimeline.swift */; };
+		3221D2008DEAE7AEB0649327 /* ShortcutsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81907E74DA61564F33B76D7F /* ShortcutsWidget.swift */; };
+		391882C8EBE71828ED35608C /* fawz_bg_arabesque.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 44049B52954DE41B3F60A3DB /* fawz_bg_arabesque.jpg */; };
+		3B491C8DBFF061345C5B67B7 /* fawz_sky_noon_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 8C42A13A26E904437A5B3BEE /* fawz_sky_noon_sq.jpg */; };
+		3DB147533787553439510BB7 /* fawz_bg_oasis.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4298BB47A249842CE1B4F1DB /* fawz_bg_oasis.jpg */; };
+		3F0304CB286686C6E6891A6C /* QuickControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0B54A40D2F9C2D08A042AF /* QuickControls.swift */; };
+		412915E02BA67A33E055932D /* QuickControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0B54A40D2F9C2D08A042AF /* QuickControls.swift */; };
+		44C9904771590F204A19422E /* AuthorityTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E453A6442D73574DC01CA6A /* AuthorityTimes.swift */; };
+		44ED12858D5DD08057D1EC3B /* fawz_bird_1.png in Resources */ = {isa = PBXBuildFile; fileRef = 71956695D0579D3B6909DEC8 /* fawz_bird_1.png */; };
+		4B46F8AC954C57FCDEFA565C /* Coordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = F75E7B48A901F40C65FCFBAC /* Coordinates.swift */; };
+		4CD546CA8F4B3120FB1139C2 /* PrayerSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D95B73D30261DE944E7CEA /* PrayerSchedule.swift */; };
+		4CE9D7CD433A5D33D9ABCDB0 /* PrayerTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F20215D64A339E80A231E8 /* PrayerTimeline.swift */; };
+		4D02D8F2DED9EE88F6D54817 /* DateUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4292F560170724C64D15ED3B /* DateUtilities.swift */; };
+		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
+		4EC8245D29867A1189EBC198 /* daily-content.json in Resources */ = {isa = PBXBuildFile; fileRef = 75AFEE9F062E39D6622C17A0 /* daily-content.json */; };
+		4F50E3FF5A695B712AEBE8DC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF9A477AFA72B38D025FDEF9 /* Foundation.framework */; };
+		500CE97086F66F7BC48E1C2C /* fawz_sky_sunset_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5A1CA54E8B77B3BC79C5C669 /* fawz_sky_sunset_sq.jpg */; };
+		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
+		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
+		504EC30D1FED79650016851F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30B1FED79650016851F /* Main.storyboard */; };
+		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
+		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
+		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		516F244A2FB7DDA276589B94 /* ContentWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3716886BDAF1459EED2FA04 /* ContentWidgets.swift */; };
+		51B5022EC9BFBF09B58C92EB /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 670FDD1A96C92B7421A89D06 /* WidgetStore.swift */; };
+		51B9367D0DA2C6E1D675C281 /* Rouding.swift in Sources */ = {isa = PBXBuildFile; fileRef = F15B0D8EF536C8633B85663F /* Rouding.swift */; };
+		5519E5F7B0679CF9945EF689 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B19C4F17FF823F731893BF2 /* Foundation.framework */; };
+		5CDC0CBD54D96D38762085B5 /* Shafaq.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A258F56D0303E98751089F /* Shafaq.swift */; };
+		60A7560294FFC4E49453821B /* PrayerSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D95B73D30261DE944E7CEA /* PrayerSchedule.swift */; };
+		614EF754FC6FEAAA0AA3913A /* MathUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = B305A7C09295486FEA4D58C6 /* MathUtilities.swift */; };
+		6AD48A6B2A1ABFBE387644A5 /* CalculationMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 514AE64CFAC2193226D8D9B6 /* CalculationMethod.swift */; };
+		6AE22CF6FE6BDA4B4F92B685 /* PrayerWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFE90B7568F84C1D00F1AF3B /* PrayerWidgets.swift */; };
+		6C416BC840C64BB91CAEDCEE /* fawz_sky_morning_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0A45F937000AA9E693124C45 /* fawz_sky_morning_wide.jpg */; };
+		6CD82DC5009ADB4A508A7BC8 /* ContentBlockerRequestHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865DFDD47945F02857648C27 /* ContentBlockerRequestHandler.swift */; };
+		6E1E5AB504E188417213749E /* MinimalWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B63504B2C812C85B8AB4E2F /* MinimalWidgets.swift */; };
+		72A4F86C3EC896AE17430374 /* fawz_skyd_forenoon_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 3B366EAEE1BB13DB1A3CEF83 /* fawz_skyd_forenoon_wide.jpg */; };
+		7339228620387687B5B34001 /* QuickControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0B54A40D2F9C2D08A042AF /* QuickControls.swift */; };
+		73D7AF7CA20B0FBF91D80553 /* SolarTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B19F964BD826D7CAD09D2CF /* SolarTime.swift */; };
+		74508F92AFD20FD92226C3DE /* HighLatitudeRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1153B89BBC1E79A56805B3 /* HighLatitudeRule.swift */; };
+		74C62EA72675EBBE5398297A /* FawzWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A040C03D8A2B3984C2C32D7F /* FawzWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		758674815484D396511FE69B /* fawz_sky_night_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5941FAC1D91030AC513ABEBD /* fawz_sky_night_wide.jpg */; };
+		75B40EA63228D658D08DE339 /* blockerList.json in Resources */ = {isa = PBXBuildFile; fileRef = F928ADEE49A71DAC5A611B51 /* blockerList.json */; };
+		75EC9D3FC76579DC5F0DF1BC /* fawz_bird_2.png in Resources */ = {isa = PBXBuildFile; fileRef = FA063EC40F29B04E40AF7074 /* fawz_bird_2.png */; };
+		76D4C43D7A4B49B0578624FA /* Madhab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4062D9C9F0007B3B7835BF9F /* Madhab.swift */; };
+		78841572B0B11486D840C5CE /* fawz_skyd_morning_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 3933DA74DBA522F424288CA1 /* fawz_skyd_morning_wide.jpg */; };
+		78EE0265F416B8A91D49081C /* fawz_skyd_noon_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 9BF5345BCB3A384C678ED5C5 /* fawz_skyd_noon_sq.jpg */; };
+		793B35FF1CDB2724FEAE4CD2 /* AuthorityTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E453A6442D73574DC01CA6A /* AuthorityTimes.swift */; };
+		7B0CAB0CD682F3B5A099B97A /* SolarCoordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F045E0562BDFFF198EE28C2 /* SolarCoordinates.swift */; };
+		7B28B8DF782192A2898A4DB6 /* fawz_bg_mountain.jpg in Resources */ = {isa = PBXBuildFile; fileRef = AC2ADB4E7E533072D7FA46F6 /* fawz_bg_mountain.jpg */; };
+		7C08FCF22CECEED2CB2F65E6 /* Minute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA78A7D83DD6663428C24B0 /* Minute.swift */; };
+		7E789C933BA9595AEE86064B /* PrayerAdjustment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C94C8DF303319E59ADC0FBEE /* PrayerAdjustment.swift */; };
+		8184252E2B0F9DA6476DF621 /* CalculationParameters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CABD1DA56D41EF205117EA8 /* CalculationParameters.swift */; };
+		81FE6EE62B22EA6748D2B205 /* PrayerAdjustment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C94C8DF303319E59ADC0FBEE /* PrayerAdjustment.swift */; };
+		8384BFB23A9D3C6859126355 /* fawz_skyd_sunset_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C459F9F04C75EF9D185FDDB2 /* fawz_skyd_sunset_wide.jpg */; };
+		83AD45F95820D94362143C90 /* FawzControlWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F6541BCE05FE8E74D22145 /* FawzControlWidgets.swift */; };
+		84761E54DA5906020F77ED0F /* FawzBlocker.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F6C49810325D03C60E3AC8F9 /* FawzBlocker.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		84C27C509F7DA7E4AB8E4FFC /* MathUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = B305A7C09295486FEA4D58C6 /* MathUtilities.swift */; };
+		852AF5E235CDF2303400B034 /* QuickControls.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3597908A4A0FBA8D13C18FFF /* QuickControls.xcstrings */; };
+		867D5CD1008612D2FF381653 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9D8BCD9E1CE6ECD8F260E2BF /* PrivacyInfo.xcprivacy */; };
+		887D46C80CCDC4B7DD9F597B /* Qibla.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C8821D90CC3035DFD491CF /* Qibla.swift */; };
+		88EB05CA45E4537EB2D94E99 /* ToolLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5E4C6CB5B50035E06E99FE /* ToolLinks.swift */; };
+		89E12A625606124A6A46AAE3 /* fawz_star_3.png in Resources */ = {isa = PBXBuildFile; fileRef = 6618CE2976A138F1482330C6 /* fawz_star_3.png */; };
+		8A7A1A1EAD009254E27407E1 /* SkyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FCA4C4526E2DD56E0989104 /* SkyWidget.swift */; };
+		8B4671B84FDFA37ADEC7D059 /* fawz_bg_night.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 34E7C4FAC75FAAEA10AC6E3C /* fawz_bg_night.jpg */; };
+		8CDE16AC23FD9BBF36EF11AE /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF9A477AFA72B38D025FDEF9 /* Foundation.framework */; };
+		8DF131DCD52C8F0CDE44E1A9 /* SolarCoordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F045E0562BDFFF198EE28C2 /* SolarCoordinates.swift */; };
+		8F156B9A5E67D1A8D8808BD0 /* FawzWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CC51ECC7335244D2209F057A /* FawzWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		903398AEF30C1C7293887CFE /* Prayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459D7C1E777253032682272D /* Prayer.swift */; };
+		908E4FB560BF7E21EDA8350C /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3432ACB00DF145D5414BC95 /* PrayerTimes.swift */; };
+		9119EE4A8D49A6B79962832B /* SunnahTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92BA232D177EA0590284D6ED /* SunnahTimes.swift */; };
+		927C469A98F7FBEF109A2EA9 /* PrayerSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D95B73D30261DE944E7CEA /* PrayerSchedule.swift */; };
+		94077EECF710994A646CF430 /* fawz_sky_morning_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 22988CCD00460FB69A1590E5 /* fawz_sky_morning_sq.jpg */; };
+		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
+		95AA8C8A4C008E635DB77EAD /* extra-content.json in Resources */ = {isa = PBXBuildFile; fileRef = A09B3A2991041D914AFE6E9B /* extra-content.json */; };
+		95F714CF3E652446818DB2D7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5BC9B160C569188EC9541B1A /* Assets.xcassets */; };
+		982712757E456F296DE72E84 /* fawz_bg_dunes.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D948E60C662AE36084547ACE /* fawz_bg_dunes.jpg */; };
+		993BA548CD918C414232721B /* fawz_skyd_sunset_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = DE774F9D61B1BA18E643E34D /* fawz_skyd_sunset_sq.jpg */; };
+		9A48A72981625E868400EDDC /* fawz_skyd_forenoon_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4B1598B636CB600B2C2E2B15 /* fawz_skyd_forenoon_sq.jpg */; };
+		9AA75C757B98B0326F9E938C /* IslamSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C32C8C10C170525B55624C21 /* IslamSettings.swift */; };
+		9E02366D71C858922D9EB1D5 /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 670FDD1A96C92B7421A89D06 /* WidgetStore.swift */; };
+		9F023B838E5A6D8524EE67E0 /* fawz_sky_forenoon_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6C77FA8DE2771CE5E9474136 /* fawz_sky_forenoon_wide.jpg */; };
+		9F9F5D91B6348AC158021658 /* fawz_bird_3.png in Resources */ = {isa = PBXBuildFile; fileRef = 71AA31A1F4A33BD839FD0E13 /* fawz_bird_3.png */; };
+		A1000A8AD7D63261AAF4AB28 /* MathUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = B305A7C09295486FEA4D58C6 /* MathUtilities.swift */; };
+		A169CBABE2EE441A6446BD23 /* FawzWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B91BE413818AD2A0DEE50844 /* FawzWatchApp.swift */; };
+		A403AB8D4069956AA9204639 /* Minute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA78A7D83DD6663428C24B0 /* Minute.swift */; };
+		A70104796840F295A30BA366 /* Shafaq.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A258F56D0303E98751089F /* Shafaq.swift */; };
+		A740600FD9D68505D891F7CD /* DateUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4292F560170724C64D15ED3B /* DateUtilities.swift */; };
+		A74F7E51CC9A3FB0E02652DF /* DailyContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DD573AC7DAE496F0BB71403 /* DailyContent.swift */; };
+		A76BB5B17435E48237625A07 /* fawz_skyd_afternoon_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 91B5AAE0109BACB08EB0A7F0 /* fawz_skyd_afternoon_wide.jpg */; };
+		A9AEE5FA7A23CD7C3CE13C92 /* Coordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = F75E7B48A901F40C65FCFBAC /* Coordinates.swift */; };
+		AAF6D0B07A427D07954CCD2D /* IslamSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C32C8C10C170525B55624C21 /* IslamSettings.swift */; };
+		AB56F2B1A9EE1C21774EA8E8 /* PrayerAdjustment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C94C8DF303319E59ADC0FBEE /* PrayerAdjustment.swift */; };
+		ACA7DB1329AF308713183BD2 /* fawz_star_1.png in Resources */ = {isa = PBXBuildFile; fileRef = B1A9B4056D3DA1920BACBE75 /* fawz_star_1.png */; };
+		ADB64D2E3E7396D9172B20F0 /* fawz_skyd_morning_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A9C2D60D33107539397B8442 /* fawz_skyd_morning_sq.jpg */; };
+		AF3922549624AF99DC94ED9D /* WatchPrayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAE9568902F34DF6BBCFFB0F /* WatchPrayerView.swift */; };
+		AF3A0DD6597DE647443A8EAB /* Coordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = F75E7B48A901F40C65FCFBAC /* Coordinates.swift */; };
+		B46ADD75BFFC3880B8CEB90B /* WatchPrayerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CE7948B06156E2AC761A331 /* WatchPrayerModel.swift */; };
+		B7BCDA4C7B8C71CECC254855 /* Astronomical.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46A0D505730474B0144CC47D /* Astronomical.swift */; };
+		B874FD1D6D8CCE740259203D /* fawz_sky_sunset_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 06DCDEC12660045B0F089E20 /* fawz_sky_sunset_wide.jpg */; };
+		B8BAEF438432295280415C45 /* ToolLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5E4C6CB5B50035E06E99FE /* ToolLinks.swift */; };
+		B9FD7EF8159B218C98D40051 /* fawz_sky_night_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5B10619440CA64C1FFFA699D /* fawz_sky_night_sq.jpg */; };
+		BAACDF343E3F9DC5E883EF1F /* fawz_sky_dawn_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F3BF61DDA3D60E8D53464CFC /* fawz_sky_dawn_wide.jpg */; };
+		BF60370FC3390E4FDF280F2B /* Madhab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4062D9C9F0007B3B7835BF9F /* Madhab.swift */; };
+		C169F28B51C72CDB7BED7A4E /* Angle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 130CB60E7235441DA8AE9856 /* Angle.swift */; };
+		C1D9ED8820FEEAF2551EA5D4 /* fawz_moon.png in Resources */ = {isa = PBXBuildFile; fileRef = A7409D23447C9D5ACB25D91F /* fawz_moon.png */; };
+		C300057C914B73D1AD03FD53 /* PrayerTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F20215D64A339E80A231E8 /* PrayerTimeline.swift */; };
+		C4D19C329554CA50650ABC53 /* CalculationMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 514AE64CFAC2193226D8D9B6 /* CalculationMethod.swift */; };
+		C698708F0EBB9E905F58CE77 /* fawz_skyd_dawn_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 464F0DA2FD11A20D74ECB17B /* fawz_skyd_dawn_wide.jpg */; };
+		C755046FA4753F63A0D25A7F /* ExtraWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F3DC846183F40775B4B051E /* ExtraWidgets.swift */; };
+		C76429799F7EB0B48C9415EA /* CalculationParameters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CABD1DA56D41EF205117EA8 /* CalculationParameters.swift */; };
+		C769634BEC169FE5BFDC2C6B /* Minute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA78A7D83DD6663428C24B0 /* Minute.swift */; };
+		CA530C8344AA901655284F92 /* fawz_bg_dawn.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D121F535ADE5EE0E70E82DF5 /* fawz_bg_dawn.jpg */; };
+		CAFF042A12DDB94ED7237836 /* Astronomical.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46A0D505730474B0144CC47D /* Astronomical.swift */; };
+		CBEC67FBA52E0F420F8CA263 /* PrayerAccessoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D06F90E091EAC6CE3BE3CBD6 /* PrayerAccessoryViews.swift */; };
+		CEFD09F74767F432E0943263 /* Qibla.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C8821D90CC3035DFD491CF /* Qibla.swift */; };
+		D01C22F276E647C08CD8FF02 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B19C4F17FF823F731893BF2 /* Foundation.framework */; };
+		D035B3C21AFAA82C012A2895 /* WidgetLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = F75345733D65216B2B369AE2 /* WidgetLook.swift */; };
+		D0465E0408C4E6C2AD860A4B /* Qibla.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C8821D90CC3035DFD491CF /* Qibla.swift */; };
+		D056D76EB990A29D8014D252 /* fawz_skyd_noon_wide.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1D1E25DEA97D0E018566B022 /* fawz_skyd_noon_wide.jpg */; };
+		D5EAC3515D4F33C6AF75A893 /* HighLatitudeRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1153B89BBC1E79A56805B3 /* HighLatitudeRule.swift */; };
+		D5F6243B0B884DEBEFF0B97F /* fawz_sky_forenoon_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 7E85F64AFDCDF82DCB946280 /* fawz_sky_forenoon_sq.jpg */; };
+		DA5F10B8AD636664F1AF82A8 /* Rouding.swift in Sources */ = {isa = PBXBuildFile; fileRef = F15B0D8EF536C8633B85663F /* Rouding.swift */; };
+		DB6C448F169A7A1BAF483388 /* DailyContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DD573AC7DAE496F0BB71403 /* DailyContent.swift */; };
+		DBDD22FDC42881CEC22C78DE /* fawz_skyd_night_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 8DB0500771E8AF3A051D237D /* fawz_skyd_night_sq.jpg */; };
+		DC1803B576F6A820AA55B697 /* SolarCoordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F045E0562BDFFF198EE28C2 /* SolarCoordinates.swift */; };
+		DC888C30B700B7409176793F /* HighLatitudeRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1153B89BBC1E79A56805B3 /* HighLatitudeRule.swift */; };
+		DCD87E9BB36ACC1C1FA4975E /* WidgetConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D633DB39B2A5C34BDFCB9B /* WidgetConfig.swift */; };
+		DF4590826480AEF6EE786032 /* SolarTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B19F964BD826D7CAD09D2CF /* SolarTime.swift */; };
+		E16498DD40572C97842F4D45 /* FawzWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = BD27EA42A80146A818859EF6 /* FawzWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E1D0D6599518337D803E8CDE /* FawzWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09488165F3C7BD3B177F4DA8 /* FawzWidgetsBundle.swift */; };
+		E41AE7BD2F931518AE0AEC1F /* CalculationParameters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CABD1DA56D41EF205117EA8 /* CalculationParameters.swift */; };
+		E4A171302D5F5C6166F10BD2 /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 670FDD1A96C92B7421A89D06 /* WidgetStore.swift */; };
+		E5534A0A7D8BC6EFEE0BF11D /* Astronomical.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46A0D505730474B0144CC47D /* Astronomical.swift */; };
+		E6978628155E95983ADA9859 /* SolarTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B19F964BD826D7CAD09D2CF /* SolarTime.swift */; };
+		E7892D80A845CFC5AE3BEF70 /* fawz_skyd_afternoon_sq.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 56B5C75F1DD4209F8F7F3573 /* fawz_skyd_afternoon_sq.jpg */; };
+		E8AE1DAF835AF7AA515BA6CC /* fawz_sun.png in Resources */ = {isa = PBXBuildFile; fileRef = FDFD7C8CBA4C8607F3492B1D /* fawz_sun.png */; };
+		E9B948556F970E250354C668 /* PrayerAccessoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D06F90E091EAC6CE3BE3CBD6 /* PrayerAccessoryViews.swift */; };
+		E9FE36AD9BF7DF221DC51B37 /* Prayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459D7C1E777253032682272D /* Prayer.swift */; };
+		EADA301B94EA9CA7CF7280CB /* Shafaq.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A258F56D0303E98751089F /* Shafaq.swift */; };
+		ED975FC1B282F392EF6BB350 /* ToolLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5E4C6CB5B50035E06E99FE /* ToolLinks.swift */; };
+		EFC0DB45FABB509C2912EDAF /* Angle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 130CB60E7235441DA8AE9856 /* Angle.swift */; };
+		F26B18B85AEACD266CB3AA5C /* FawzWatchWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF9D8F4530E01E9875B97FA0 /* FawzWatchWidgets.swift */; };
+		F285EE38CB83A959D4B6E6D6 /* Rouding.swift in Sources */ = {isa = PBXBuildFile; fileRef = F15B0D8EF536C8633B85663F /* Rouding.swift */; };
+		F3B5AD7B600F6173AFDDDCE9 /* CalculationMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 514AE64CFAC2193226D8D9B6 /* CalculationMethod.swift */; };
+		FA0000000000000000000101 /* FawzNative.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000001 /* FawzNative.swift */; };
+		FA0000000000000000000102 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000002 /* PrivacyInfo.xcprivacy */; };
+		FA0000000000000000000103 /* FawzIslamPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000003 /* FawzIslamPlugin.swift */; };
+		FA0000000000000000000104 /* IslamSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000004 /* IslamSettings.swift */; };
+		FA0000000000000000000105 /* FawzOffline.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000005 /* FawzOffline.swift */; };
+		FA0000000000000000000106 /* FawzAsr.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000006 /* FawzAsr.swift */; };
+		FA0000000000000000000107 /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000007 /* WidgetStore.swift */; };
+		FA0000000000000000000108 /* ToolLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000008 /* ToolLinks.swift */; };
+		FA0000000000000000000109 /* FawzMaps.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000009 /* FawzMaps.swift */; };
+		FA0000000000000000000110 /* fawz-alarm-beeps.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000010 /* fawz-alarm-beeps.wav */; };
+		FA0000000000000000000111 /* fawz-alarm-soft.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000011 /* fawz-alarm-soft.wav */; };
+		FA0000000000000000000112 /* fawz-rain.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000012 /* fawz-rain.wav */; };
+		FA0000000000000000000113 /* fawz-window.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000013 /* fawz-window.wav */; };
+		FA0000000000000000000114 /* fawz-waves.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000014 /* fawz-waves.wav */; };
+		FA0000000000000000000115 /* fawz-stream.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000015 /* fawz-stream.wav */; };
+		FA0000000000000000000116 /* fawz-wind.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000016 /* fawz-wind.wav */; };
+		FA0000000000000000000117 /* fawz-birds.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000017 /* fawz-birds.wav */; };
+		FA0000000000000000000118 /* fawz-note.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000018 /* fawz-note.wav */; };
+		FA0000000000000000000119 /* fawz-recitation.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000019 /* fawz-recitation.wav */; };
+		FA0000000000000000000120 /* fawz-thunder_rain.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000020 /* fawz-thunder_rain.wav */; };
+		FA0000000000000000000121 /* fawz-roof_rain.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000021 /* fawz-roof_rain.wav */; };
+		FA0000000000000000000122 /* fawz-crickets.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000022 /* fawz-crickets.wav */; };
+		FA0000000000000000000123 /* fawz-forest.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000023 /* fawz-forest.wav */; };
+		FA0000000000000000000124 /* fawz-cave.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000024 /* fawz-cave.wav */; };
+		FA0000000000000000000125 /* fawz-fire.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000025 /* fawz-fire.wav */; };
+		FA0000000000000000000126 /* fawz-reminder-note.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000026 /* fawz-reminder-note.wav */; };
+		FA0000000000000000000127 /* fawz-reminder-drop.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000027 /* fawz-reminder-drop.wav */; };
+		FA0000000000000000000128 /* fawz-reminder-pulse.wav in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000028 /* fawz-reminder-pulse.wav */; };
+		FA0000000000000000000190 /* extra-content.json in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000090 /* extra-content.json */; };
+		FA0000000000000000000191 /* FawzBlockerPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000091 /* FawzBlockerPlugin.swift */; };
+		FA0000000000000000000192 /* FawzDnsPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000092 /* FawzDnsPlugin.swift */; };
+		FA0000000000000000000193 /* FawzCtc.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000093 /* FawzCtc.swift */; };
+		FA0000000000000000000195 /* FawzQuickPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000095 /* FawzQuickPlugin.swift */; };
+		FA0000000000000000000196 /* QuickControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000096 /* QuickControls.swift */; };
+		FA0000000000000000000197 /* QuickControls.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000097 /* QuickControls.xcstrings */; };
+		FA0000000000000000000198 /* FawzLoudAlarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000098 /* FawzLoudAlarm.swift */; };
+		FACA00000000000000000101 /* FawzCarCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACA00000000000000000001 /* FawzCarCatalog.swift */; };
+		FACA00000000000000000102 /* FawzCarPlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACA00000000000000000002 /* FawzCarPlayback.swift */; };
+		FACA00000000000000000103 /* FawzCarWebAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACA00000000000000000003 /* FawzCarWebAudio.swift */; };
+		FACA00000000000000000104 /* FawzCarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACA00000000000000000004 /* FawzCarPlaySceneDelegate.swift */; };
+		FACA00000000000000000106 /* fawz-car-icon.png in Resources */ = {isa = PBXBuildFile; fileRef = FACA00000000000000000006 /* fawz-car-icon.png */; };
+		FB30E9FE6E30EA17BF2AD84B /* LockSetWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 718F2222A89F4D4F79D2AAEA /* LockSetWidgets.swift */; };
+		FC689EEE3832673FB1E1E8F0 /* fawz_star_2.png in Resources */ = {isa = PBXBuildFile; fileRef = 8A08CB56E35ABD9478EA4582 /* fawz_star_2.png */; };
+		FF7E426CA3914F2EBD45DC01 /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3432ACB00DF145D5414BC95 /* PrayerTimes.swift */; };
+		FACA00000000000000000107 /* FawzReaderPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACA00000000000000000007 /* FawzReaderPlugin.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0981705EE7555D4891A6937B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 78CF2E61CF9A4E99FC261A1B;
+			remoteInfo = FawzWatchWidgets;
+		};
+		C5A8172789498BD28B5BB4EC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C6C810B8CE1F3B9A32364CB3;
+			remoteInfo = FawzBlocker;
+		};
+		D1B37777B24C15E6FABBA2EC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DC1E05B771751A29B8C9BFB2;
+			remoteInfo = FawzWidgets;
+		};
+		E099073BAC185C965388E50C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EF529C2A48CF7CC97B670E8A;
+			remoteInfo = FawzWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6ACAF3FE81359C1F660BC0D1 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				74C62EA72675EBBE5398297A /* FawzWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		93076778B9E20556646BF999 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				E16498DD40572C97842F4D45 /* FawzWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E2C73FCBC0D183CCBEDC74A4 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8F156B9A5E67D1A8D8808BD0 /* FawzWidgets.appex in Embed Foundation Extensions */,
+				84761E54DA5906020F77ED0F /* FawzBlocker.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		040FEE83B9A4015EFA4ACDF4 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		06DCDEC12660045B0F089E20 /* fawz_sky_sunset_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_sunset_wide.jpg; sourceTree = "<group>"; };
+		09488165F3C7BD3B177F4DA8 /* FawzWidgetsBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FawzWidgetsBundle.swift; sourceTree = "<group>"; };
+		0A45F937000AA9E693124C45 /* fawz_sky_morning_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_morning_wide.jpg; sourceTree = "<group>"; };
+		0F3DC846183F40775B4B051E /* ExtraWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExtraWidgets.swift; sourceTree = "<group>"; };
+		11761E243F9780A238477785 /* Occasions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Occasions.swift; sourceTree = "<group>"; };
+		12A1A9DD8580AF46401E291C /* fawz_bg_sea.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_bg_sea.jpg; sourceTree = "<group>"; };
+		130CB60E7235441DA8AE9856 /* Angle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Angle.swift; sourceTree = "<group>"; };
+		164C309B1F9DB8AE28010B77 /* App.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		1779BE5D3DE69C0B38AC6BEB /* FawzWatchWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FawzWatchWidgets.entitlements; sourceTree = "<group>"; };
+		177AF6651F42A67D0449D72F /* fawz_bg_lanterns.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_bg_lanterns.jpg; sourceTree = "<group>"; };
+		1CABD1DA56D41EF205117EA8 /* CalculationParameters.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalculationParameters.swift; sourceTree = "<group>"; };
+		1D1E25DEA97D0E018566B022 /* fawz_skyd_noon_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_noon_wide.jpg; sourceTree = "<group>"; };
+		1FCA4C4526E2DD56E0989104 /* SkyWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SkyWidget.swift; sourceTree = "<group>"; };
+		22988CCD00460FB69A1590E5 /* fawz_sky_morning_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_morning_sq.jpg; sourceTree = "<group>"; };
+		251F9B165E9ADF4A220402BA /* fawz_skyd_dawn_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_dawn_sq.jpg; sourceTree = "<group>"; };
+		25B101ECDE51574ED8BA2F14 /* FawzWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FawzWidgets.entitlements; sourceTree = "<group>"; };
+		25D79DAC1D6A67DC35DE0DAB /* FawzBlocker.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FawzBlocker.entitlements; sourceTree = "<group>"; };
+		2B16379F16DC96ABC5355147 /* fawz_sky_dawn_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_dawn_sq.jpg; sourceTree = "<group>"; };
+		2B8A63B754F7359D13E33838 /* fawz_sky_afternoon_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_afternoon_wide.jpg; sourceTree = "<group>"; };
+		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
+		31E9F50068903F141B969128 /* FawzWatch.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FawzWatch.entitlements; sourceTree = "<group>"; };
+		34E7C4FAC75FAAEA10AC6E3C /* fawz_bg_night.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_bg_night.jpg; sourceTree = "<group>"; };
+		3597908A4A0FBA8D13C18FFF /* QuickControls.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = QuickControls.xcstrings; sourceTree = "<group>"; };
+		3933DA74DBA522F424288CA1 /* fawz_skyd_morning_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_morning_wide.jpg; sourceTree = "<group>"; };
+		3B19F964BD826D7CAD09D2CF /* SolarTime.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SolarTime.swift; sourceTree = "<group>"; };
+		3B366EAEE1BB13DB1A3CEF83 /* fawz_skyd_forenoon_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_forenoon_wide.jpg; sourceTree = "<group>"; };
+		3B63504B2C812C85B8AB4E2F /* MinimalWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MinimalWidgets.swift; sourceTree = "<group>"; };
+		3F045E0562BDFFF198EE28C2 /* SolarCoordinates.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SolarCoordinates.swift; sourceTree = "<group>"; };
+		3FA78A7D83DD6663428C24B0 /* Minute.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Minute.swift; sourceTree = "<group>"; };
+		4062D9C9F0007B3B7835BF9F /* Madhab.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Madhab.swift; sourceTree = "<group>"; };
+		4292F560170724C64D15ED3B /* DateUtilities.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DateUtilities.swift; sourceTree = "<group>"; };
+		4298BB47A249842CE1B4F1DB /* fawz_bg_oasis.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_bg_oasis.jpg; sourceTree = "<group>"; };
+		44049B52954DE41B3F60A3DB /* fawz_bg_arabesque.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_bg_arabesque.jpg; sourceTree = "<group>"; };
+		459D7C1E777253032682272D /* Prayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Prayer.swift; sourceTree = "<group>"; };
+		464F0DA2FD11A20D74ECB17B /* fawz_skyd_dawn_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_dawn_wide.jpg; sourceTree = "<group>"; };
+		46A0D505730474B0144CC47D /* Astronomical.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Astronomical.swift; sourceTree = "<group>"; };
+		498CEDA9D102B79922860128 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4B1598B636CB600B2C2E2B15 /* fawz_skyd_forenoon_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_forenoon_sq.jpg; sourceTree = "<group>"; };
+		4B36564E494A2EC458A6A2FE /* WidgetProviders.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetProviders.swift; sourceTree = "<group>"; };
+		4CE7948B06156E2AC761A331 /* WatchPrayerModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchPrayerModel.swift; sourceTree = "<group>"; };
+		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
+		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		504EC3071FED79650016851F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		504EC30C1FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		504EC30E1FED79650016851F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
+		514AE64CFAC2193226D8D9B6 /* CalculationMethod.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalculationMethod.swift; sourceTree = "<group>"; };
+		56B5C75F1DD4209F8F7F3573 /* fawz_skyd_afternoon_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_afternoon_sq.jpg; sourceTree = "<group>"; };
+		5941FAC1D91030AC513ABEBD /* fawz_sky_night_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_night_wide.jpg; sourceTree = "<group>"; };
+		5A1CA54E8B77B3BC79C5C669 /* fawz_sky_sunset_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_sunset_sq.jpg; sourceTree = "<group>"; };
+		5A65C0583B699125960432EC /* ProgressWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProgressWidgets.swift; sourceTree = "<group>"; };
+		5B10619440CA64C1FFFA699D /* fawz_sky_night_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_night_sq.jpg; sourceTree = "<group>"; };
+		5BC9B160C569188EC9541B1A /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5E0B54A40D2F9C2D08A042AF /* QuickControls.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QuickControls.swift; sourceTree = "<group>"; };
+		6618CE2976A138F1482330C6 /* fawz_star_3.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = fawz_star_3.png; sourceTree = "<group>"; };
+		670FDD1A96C92B7421A89D06 /* WidgetStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetStore.swift; sourceTree = "<group>"; };
+		6C77FA8DE2771CE5E9474136 /* fawz_sky_forenoon_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_forenoon_wide.jpg; sourceTree = "<group>"; };
+		6DD573AC7DAE496F0BB71403 /* DailyContent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DailyContent.swift; sourceTree = "<group>"; };
+		718F2222A89F4D4F79D2AAEA /* LockSetWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LockSetWidgets.swift; sourceTree = "<group>"; };
+		71956695D0579D3B6909DEC8 /* fawz_bird_1.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = fawz_bird_1.png; sourceTree = "<group>"; };
+		71AA31A1F4A33BD839FD0E13 /* fawz_bird_3.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = fawz_bird_3.png; sourceTree = "<group>"; };
+		75AFEE9F062E39D6622C17A0 /* daily-content.json */ = {isa = PBXFileReference; includeInIndex = 1; path = "daily-content.json"; sourceTree = "<group>"; };
+		76B6D37419C6602188FF6F14 /* fawz_bg_mosque.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_bg_mosque.jpg; sourceTree = "<group>"; };
+		7E136D63AEECA10E21AA50F1 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7E85F64AFDCDF82DCB946280 /* fawz_sky_forenoon_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_forenoon_sq.jpg; sourceTree = "<group>"; };
+		81907E74DA61564F33B76D7F /* ShortcutsWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShortcutsWidget.swift; sourceTree = "<group>"; };
+		865DFDD47945F02857648C27 /* ContentBlockerRequestHandler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentBlockerRequestHandler.swift; sourceTree = "<group>"; };
+		8A08CB56E35ABD9478EA4582 /* fawz_star_2.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = fawz_star_2.png; sourceTree = "<group>"; };
+		8C42A13A26E904437A5B3BEE /* fawz_sky_noon_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_noon_sq.jpg; sourceTree = "<group>"; };
+		8DB0500771E8AF3A051D237D /* fawz_skyd_night_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_night_sq.jpg; sourceTree = "<group>"; };
+		8E453A6442D73574DC01CA6A /* AuthorityTimes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AuthorityTimes.swift; sourceTree = "<group>"; };
+		8F1153B89BBC1E79A56805B3 /* HighLatitudeRule.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HighLatitudeRule.swift; sourceTree = "<group>"; };
+		91B5AAE0109BACB08EB0A7F0 /* fawz_skyd_afternoon_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_afternoon_wide.jpg; sourceTree = "<group>"; };
+		92BA232D177EA0590284D6ED /* SunnahTimes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SunnahTimes.swift; sourceTree = "<group>"; };
+		92C8821D90CC3035DFD491CF /* Qibla.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Qibla.swift; sourceTree = "<group>"; };
+		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		97EEDF63FC6D898B4F83798E /* LICENSES.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = LICENSES.txt; sourceTree = "<group>"; };
+		9B19C4F17FF823F731893BF2 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS11.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		9BF5345BCB3A384C678ED5C5 /* fawz_skyd_noon_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_noon_sq.jpg; sourceTree = "<group>"; };
+		9D8BCD9E1CE6ECD8F260E2BF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A040C03D8A2B3984C2C32D7F /* FawzWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FawzWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A09B3A2991041D914AFE6E9B /* extra-content.json */ = {isa = PBXFileReference; includeInIndex = 1; path = "extra-content.json"; sourceTree = "<group>"; };
+		A6F20215D64A339E80A231E8 /* PrayerTimeline.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrayerTimeline.swift; sourceTree = "<group>"; };
+		A7409D23447C9D5ACB25D91F /* fawz_moon.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = fawz_moon.png; sourceTree = "<group>"; };
+		A9C2D60D33107539397B8442 /* fawz_skyd_morning_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_morning_sq.jpg; sourceTree = "<group>"; };
+		AAD839737EC78B917FEDED3D /* fawz_bg_zellige.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_bg_zellige.jpg; sourceTree = "<group>"; };
+		AC2ADB4E7E533072D7FA46F6 /* fawz_bg_mountain.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_bg_mountain.jpg; sourceTree = "<group>"; };
+		AE791A83A02646AAA3564216 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; path = LICENSE; sourceTree = "<group>"; };
+		AF9A477AFA72B38D025FDEF9 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		B10EF64CA4D6565174001AE6 /* fawz_sky_noon_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_noon_wide.jpg; sourceTree = "<group>"; };
+		B1A9B4056D3DA1920BACBE75 /* fawz_star_1.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = fawz_star_1.png; sourceTree = "<group>"; };
+		B305A7C09295486FEA4D58C6 /* MathUtilities.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MathUtilities.swift; sourceTree = "<group>"; };
+		B91BE413818AD2A0DEE50844 /* FawzWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FawzWatchApp.swift; sourceTree = "<group>"; };
+		BD27EA42A80146A818859EF6 /* FawzWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FawzWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C32C8C10C170525B55624C21 /* IslamSettings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IslamSettings.swift; sourceTree = "<group>"; };
+		C3716886BDAF1459EED2FA04 /* ContentWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentWidgets.swift; sourceTree = "<group>"; };
+		C459F9F04C75EF9D185FDDB2 /* fawz_skyd_sunset_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_sunset_wide.jpg; sourceTree = "<group>"; };
+		C6A258F56D0303E98751089F /* Shafaq.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Shafaq.swift; sourceTree = "<group>"; };
+		C94C8DF303319E59ADC0FBEE /* PrayerAdjustment.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrayerAdjustment.swift; sourceTree = "<group>"; };
+		CC51ECC7335244D2209F057A /* FawzWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FawzWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D06F90E091EAC6CE3BE3CBD6 /* PrayerAccessoryViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrayerAccessoryViews.swift; sourceTree = "<group>"; };
+		D121F535ADE5EE0E70E82DF5 /* fawz_bg_dawn.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_bg_dawn.jpg; sourceTree = "<group>"; };
+		D2D95B73D30261DE944E7CEA /* PrayerSchedule.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrayerSchedule.swift; sourceTree = "<group>"; };
+		D948E60C662AE36084547ACE /* fawz_bg_dunes.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_bg_dunes.jpg; sourceTree = "<group>"; };
+		D9F6541BCE05FE8E74D22145 /* FawzControlWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FawzControlWidgets.swift; sourceTree = "<group>"; };
+		DAE9568902F34DF6BBCFFB0F /* WatchPrayerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchPrayerView.swift; sourceTree = "<group>"; };
+		DD5E4C6CB5B50035E06E99FE /* ToolLinks.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ToolLinks.swift; sourceTree = "<group>"; };
+		DE774F9D61B1BA18E643E34D /* fawz_skyd_sunset_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_sunset_sq.jpg; sourceTree = "<group>"; };
+		E3432ACB00DF145D5414BC95 /* PrayerTimes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrayerTimes.swift; sourceTree = "<group>"; };
+		E9E6979C0BD085D726AE5442 /* fawz_sky_afternoon_sq.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_afternoon_sq.jpg; sourceTree = "<group>"; };
+		F15B0D8EF536C8633B85663F /* Rouding.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Rouding.swift; sourceTree = "<group>"; };
+		F1D633DB39B2A5C34BDFCB9B /* WidgetConfig.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetConfig.swift; sourceTree = "<group>"; };
+		F3BF61DDA3D60E8D53464CFC /* fawz_sky_dawn_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_sky_dawn_wide.jpg; sourceTree = "<group>"; };
+		F3D785459A58CEB56BBD73F8 /* fawz_skyd_night_wide.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = fawz_skyd_night_wide.jpg; sourceTree = "<group>"; };
+		F6C49810325D03C60E3AC8F9 /* FawzBlocker.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FawzBlocker.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F75345733D65216B2B369AE2 /* WidgetLook.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetLook.swift; sourceTree = "<group>"; };
+		F75E7B48A901F40C65FCFBAC /* Coordinates.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Coordinates.swift; sourceTree = "<group>"; };
+		F928ADEE49A71DAC5A611B51 /* blockerList.json */ = {isa = PBXFileReference; includeInIndex = 1; path = blockerList.json; sourceTree = "<group>"; };
+		FA0000000000000000000001 /* FawzNative.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzNative.swift; sourceTree = "<group>"; };
+		FA0000000000000000000002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		FA0000000000000000000003 /* FawzIslamPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzIslamPlugin.swift; sourceTree = "<group>"; };
+		FA0000000000000000000004 /* IslamSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslamSettings.swift; sourceTree = "<group>"; };
+		FA0000000000000000000005 /* FawzOffline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzOffline.swift; sourceTree = "<group>"; };
+		FA0000000000000000000006 /* FawzAsr.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzAsr.swift; sourceTree = "<group>"; };
+		FA0000000000000000000007 /* WidgetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStore.swift; sourceTree = "<group>"; };
+		FA0000000000000000000008 /* ToolLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolLinks.swift; sourceTree = "<group>"; };
+		FA0000000000000000000009 /* FawzMaps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzMaps.swift; sourceTree = "<group>"; };
+		FA0000000000000000000010 /* fawz-alarm-beeps.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-alarm-beeps.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000011 /* fawz-alarm-soft.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-alarm-soft.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000012 /* fawz-rain.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-rain.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000013 /* fawz-window.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-window.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000014 /* fawz-waves.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-waves.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000015 /* fawz-stream.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-stream.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000016 /* fawz-wind.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-wind.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000017 /* fawz-birds.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-birds.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000018 /* fawz-note.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-note.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000019 /* fawz-recitation.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-recitation.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000020 /* fawz-thunder_rain.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-thunder_rain.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000021 /* fawz-roof_rain.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-roof_rain.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000022 /* fawz-crickets.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-crickets.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000023 /* fawz-forest.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-forest.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000024 /* fawz-cave.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-cave.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000025 /* fawz-fire.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-fire.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000026 /* fawz-reminder-note.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-reminder-note.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000027 /* fawz-reminder-drop.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-reminder-drop.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000028 /* fawz-reminder-pulse.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "fawz-reminder-pulse.wav"; sourceTree = "<group>"; };
+		FA0000000000000000000090 /* extra-content.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "extra-content.json"; sourceTree = "<group>"; };
+		FA0000000000000000000091 /* FawzBlockerPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzBlockerPlugin.swift; sourceTree = "<group>"; };
+		FA0000000000000000000092 /* FawzDnsPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzDnsPlugin.swift; sourceTree = "<group>"; };
+		FA0000000000000000000093 /* FawzCtc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzCtc.swift; sourceTree = "<group>"; };
+		FA0000000000000000000095 /* FawzQuickPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzQuickPlugin.swift; sourceTree = "<group>"; };
+		FA0000000000000000000096 /* QuickControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickControls.swift; sourceTree = "<group>"; };
+		FA0000000000000000000097 /* QuickControls.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = QuickControls.xcstrings; sourceTree = "<group>"; };
+		FA0000000000000000000098 /* FawzLoudAlarm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzLoudAlarm.swift; sourceTree = "<group>"; };
+		FA063EC40F29B04E40AF7074 /* fawz_bird_2.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = fawz_bird_2.png; sourceTree = "<group>"; };
+		FACA00000000000000000001 /* FawzCarCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzCarCatalog.swift; sourceTree = "<group>"; };
+		FACA00000000000000000002 /* FawzCarPlayback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzCarPlayback.swift; sourceTree = "<group>"; };
+		FACA00000000000000000003 /* FawzCarWebAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzCarWebAudio.swift; sourceTree = "<group>"; };
+		FACA00000000000000000004 /* FawzCarPlaySceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzCarPlaySceneDelegate.swift; sourceTree = "<group>"; };
+		FACA00000000000000000006 /* fawz-car-icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "fawz-car-icon.png"; sourceTree = "<group>"; };
+		FDFD7C8CBA4C8607F3492B1D /* fawz_sun.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = fawz_sun.png; sourceTree = "<group>"; };
+		FE6B57F0E0F6858021A329FA /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FF9D8F4530E01E9875B97FA0 /* FawzWatchWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FawzWatchWidgets.swift; sourceTree = "<group>"; };
+		FFE90B7568F84C1D00F1AF3B /* PrayerWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrayerWidgets.swift; sourceTree = "<group>"; };
+		FACA00000000000000000007 /* FawzReaderPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawzReaderPlugin.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		034D76643706E63C5584CE02 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F50E3FF5A695B712AEBE8DC /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		05729B77B904644840ED43CC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D01C22F276E647C08CD8FF02 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		504EC3011FED79650016851F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7105EEDC37CD23F9C3C96486 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8CDE16AC23FD9BBF36EF11AE /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E9C4428074278B630AE7334 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5519E5F7B0679CF9945EF689 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0CF69681F0F93DB1C44C74AA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3597908A4A0FBA8D13C18FFF /* QuickControls.xcstrings */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		129D608DFF01991FE7589F14 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				164C309B1F9DB8AE28010B77 /* App.entitlements */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		152CDC21ADEF8CEC1C7520FD /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				514AE64CFAC2193226D8D9B6 /* CalculationMethod.swift */,
+				1CABD1DA56D41EF205117EA8 /* CalculationParameters.swift */,
+				F75E7B48A901F40C65FCFBAC /* Coordinates.swift */,
+				8F1153B89BBC1E79A56805B3 /* HighLatitudeRule.swift */,
+				4062D9C9F0007B3B7835BF9F /* Madhab.swift */,
+				459D7C1E777253032682272D /* Prayer.swift */,
+				C94C8DF303319E59ADC0FBEE /* PrayerAdjustment.swift */,
+				F15B0D8EF536C8633B85663F /* Rouding.swift */,
+				C6A258F56D0303E98751089F /* Shafaq.swift */,
+			);
+			name = Models;
+			path = Models;
+			sourceTree = "<group>";
+		};
+		1DC2D40239413AB53A359710 /* WatchWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				FF9D8F4530E01E9875B97FA0 /* FawzWatchWidgets.swift */,
+				FE6B57F0E0F6858021A329FA /* Info.plist */,
+				1779BE5D3DE69C0B38AC6BEB /* FawzWatchWidgets.entitlements */,
+			);
+			name = WatchWidgets;
+			path = WatchWidgets;
+			sourceTree = "<group>";
+		};
+		417134324767380A9E7845CF /* FawzBlocker */ = {
+			isa = PBXGroup;
+			children = (
+				865DFDD47945F02857648C27 /* ContentBlockerRequestHandler.swift */,
+				F928ADEE49A71DAC5A611B51 /* blockerList.json */,
+				9D8BCD9E1CE6ECD8F260E2BF /* PrivacyInfo.xcprivacy */,
+				7E136D63AEECA10E21AA50F1 /* Info.plist */,
+				25D79DAC1D6A67DC35DE0DAB /* FawzBlocker.entitlements */,
+				97EEDF63FC6D898B4F83798E /* LICENSES.txt */,
+			);
+			name = FawzBlocker;
+			path = ../../native/ios/FawzBlocker;
+			sourceTree = "<group>";
+		};
+		504EC2FB1FED79650016851F = {
+			isa = PBXGroup;
+			children = (
+				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
+				504EC3061FED79650016851F /* App */,
+				504EC3051FED79650016851F /* Products */,
+				D07C7AACCF7C52E3037AF835 /* FawzIslam */,
+				9E2F6EE2A6DF07A70D37D432 /* Frameworks */,
+				417134324767380A9E7845CF /* FawzBlocker */,
+			);
+			sourceTree = "<group>";
+		};
+		504EC3051FED79650016851F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				504EC3041FED79650016851F /* App.app */,
+				CC51ECC7335244D2209F057A /* FawzWidgets.appex */,
+				BD27EA42A80146A818859EF6 /* FawzWatch.app */,
+				A040C03D8A2B3984C2C32D7F /* FawzWatchWidgets.appex */,
+				F6C49810325D03C60E3AC8F9 /* FawzBlocker.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		504EC3061FED79650016851F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				9582B6822FE993A50072D4E8 /* SceneDelegate.swift */,
+				50379B222058CBB4000EE86E /* capacitor.config.json */,
+				FACA00000000000000000001 /* FawzCarCatalog.swift */,
+				FACA00000000000000000002 /* FawzCarPlayback.swift */,
+				FACA00000000000000000003 /* FawzCarWebAudio.swift */,
+				FACA00000000000000000004 /* FawzCarPlaySceneDelegate.swift */,
+				FACA00000000000000000006 /* fawz-car-icon.png */,
+				FACA00000000000000000007 /* FawzReaderPlugin.swift */,
+				504EC3071FED79650016851F /* AppDelegate.swift */,
+				FA0000000000000000000028 /* fawz-reminder-pulse.wav */,
+				FA0000000000000000000027 /* fawz-reminder-drop.wav */,
+				FA0000000000000000000026 /* fawz-reminder-note.wav */,
+				FA0000000000000000000025 /* fawz-fire.wav */,
+				FA0000000000000000000024 /* fawz-cave.wav */,
+				FA0000000000000000000023 /* fawz-forest.wav */,
+				FA0000000000000000000022 /* fawz-crickets.wav */,
+				FA0000000000000000000021 /* fawz-roof_rain.wav */,
+				FA0000000000000000000020 /* fawz-thunder_rain.wav */,
+				FA0000000000000000000019 /* fawz-recitation.wav */,
+				FA0000000000000000000018 /* fawz-note.wav */,
+				FA0000000000000000000097 /* QuickControls.xcstrings */,
+				FA0000000000000000000096 /* QuickControls.swift */,
+				FA0000000000000000000098 /* FawzLoudAlarm.swift */,
+				FA0000000000000000000095 /* FawzQuickPlugin.swift */,
+				FA0000000000000000000093 /* FawzCtc.swift */,
+				FA0000000000000000000092 /* FawzDnsPlugin.swift */,
+				FA0000000000000000000091 /* FawzBlockerPlugin.swift */,
+				FA0000000000000000000090 /* extra-content.json */,
+				FA0000000000000000000009 /* FawzMaps.swift */,
+				FA0000000000000000000008 /* ToolLinks.swift */,
+				FA0000000000000000000007 /* WidgetStore.swift */,
+				FA0000000000000000000006 /* FawzAsr.swift */,
+				FA0000000000000000000005 /* FawzOffline.swift */,
+				FA0000000000000000000004 /* IslamSettings.swift */,
+				FA0000000000000000000003 /* FawzIslamPlugin.swift */,
+				FA0000000000000000000017 /* fawz-birds.wav */,
+				FA0000000000000000000016 /* fawz-wind.wav */,
+				FA0000000000000000000015 /* fawz-stream.wav */,
+				FA0000000000000000000014 /* fawz-waves.wav */,
+				FA0000000000000000000013 /* fawz-window.wav */,
+				FA0000000000000000000012 /* fawz-rain.wav */,
+				FA0000000000000000000011 /* fawz-alarm-soft.wav */,
+				FA0000000000000000000010 /* fawz-alarm-beeps.wav */,
+				FA0000000000000000000002 /* PrivacyInfo.xcprivacy */,
+				FA0000000000000000000001 /* FawzNative.swift */,
+				504EC30B1FED79650016851F /* Main.storyboard */,
+				504EC30E1FED79650016851F /* Assets.xcassets */,
+				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
+				504EC3131FED79650016851F /* Info.plist */,
+				2FAD9762203C412B000D30F8 /* config.xml */,
+				50B271D01FEDC1A000F3C39B /* public */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		7C88FEB77C5F56787AC692F9 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				D455D4595A26D5DE7A2E1077 /* Core */,
+				F4BB63D930F13395D056400F /* WidgetKit */,
+				0CF69681F0F93DB1C44C74AA /* Resources */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		7D1AB27CD627BFDBD834EA56 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				B91BE413818AD2A0DEE50844 /* FawzWatchApp.swift */,
+				4CE7948B06156E2AC761A331 /* WatchPrayerModel.swift */,
+				DAE9568902F34DF6BBCFFB0F /* WatchPrayerView.swift */,
+				5BC9B160C569188EC9541B1A /* Assets.xcassets */,
+				040FEE83B9A4015EFA4ACDF4 /* Info.plist */,
+				31E9F50068903F141B969128 /* FawzWatch.entitlements */,
+			);
+			name = Watch;
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		86809822DB194103A101811E /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				AF9A477AFA72B38D025FDEF9 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		96C0CB1D733BA67C071EBE36 /* Units */ = {
+			isa = PBXGroup;
+			children = (
+				130CB60E7235441DA8AE9856 /* Angle.swift */,
+				3FA78A7D83DD6663428C24B0 /* Minute.swift */,
+			);
+			name = Units;
+			path = Units;
+			sourceTree = "<group>";
+		};
+		9E2F6EE2A6DF07A70D37D432 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				86809822DB194103A101811E /* iOS */,
+				AFE1B586B15F9A615CC2C532 /* watchOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A2BD0A3938A187363D0317FA /* Adhan */ = {
+			isa = PBXGroup;
+			children = (
+				D9945D26492FCED3585ABBA6 /* Astronomy */,
+				D90477EC15CD9B44841A992B /* Extensions */,
+				152CDC21ADEF8CEC1C7520FD /* Models */,
+				E3432ACB00DF145D5414BC95 /* PrayerTimes.swift */,
+				92C8821D90CC3035DFD491CF /* Qibla.swift */,
+				92BA232D177EA0590284D6ED /* SunnahTimes.swift */,
+				96C0CB1D733BA67C071EBE36 /* Units */,
+				AE791A83A02646AAA3564216 /* LICENSE */,
+			);
+			name = Adhan;
+			path = Adhan;
+			sourceTree = "<group>";
+		};
+		ACCD48385C0DB07D1DC4F293 /* Sky */ = {
+			isa = PBXGroup;
+			children = (
+				71956695D0579D3B6909DEC8 /* fawz_bird_1.png */,
+				FA063EC40F29B04E40AF7074 /* fawz_bird_2.png */,
+				71AA31A1F4A33BD839FD0E13 /* fawz_bird_3.png */,
+				A7409D23447C9D5ACB25D91F /* fawz_moon.png */,
+				E9E6979C0BD085D726AE5442 /* fawz_sky_afternoon_sq.jpg */,
+				2B8A63B754F7359D13E33838 /* fawz_sky_afternoon_wide.jpg */,
+				2B16379F16DC96ABC5355147 /* fawz_sky_dawn_sq.jpg */,
+				F3BF61DDA3D60E8D53464CFC /* fawz_sky_dawn_wide.jpg */,
+				7E85F64AFDCDF82DCB946280 /* fawz_sky_forenoon_sq.jpg */,
+				6C77FA8DE2771CE5E9474136 /* fawz_sky_forenoon_wide.jpg */,
+				22988CCD00460FB69A1590E5 /* fawz_sky_morning_sq.jpg */,
+				0A45F937000AA9E693124C45 /* fawz_sky_morning_wide.jpg */,
+				5B10619440CA64C1FFFA699D /* fawz_sky_night_sq.jpg */,
+				5941FAC1D91030AC513ABEBD /* fawz_sky_night_wide.jpg */,
+				8C42A13A26E904437A5B3BEE /* fawz_sky_noon_sq.jpg */,
+				B10EF64CA4D6565174001AE6 /* fawz_sky_noon_wide.jpg */,
+				5A1CA54E8B77B3BC79C5C669 /* fawz_sky_sunset_sq.jpg */,
+				06DCDEC12660045B0F089E20 /* fawz_sky_sunset_wide.jpg */,
+				56B5C75F1DD4209F8F7F3573 /* fawz_skyd_afternoon_sq.jpg */,
+				91B5AAE0109BACB08EB0A7F0 /* fawz_skyd_afternoon_wide.jpg */,
+				251F9B165E9ADF4A220402BA /* fawz_skyd_dawn_sq.jpg */,
+				464F0DA2FD11A20D74ECB17B /* fawz_skyd_dawn_wide.jpg */,
+				4B1598B636CB600B2C2E2B15 /* fawz_skyd_forenoon_sq.jpg */,
+				3B366EAEE1BB13DB1A3CEF83 /* fawz_skyd_forenoon_wide.jpg */,
+				A9C2D60D33107539397B8442 /* fawz_skyd_morning_sq.jpg */,
+				3933DA74DBA522F424288CA1 /* fawz_skyd_morning_wide.jpg */,
+				8DB0500771E8AF3A051D237D /* fawz_skyd_night_sq.jpg */,
+				F3D785459A58CEB56BBD73F8 /* fawz_skyd_night_wide.jpg */,
+				9BF5345BCB3A384C678ED5C5 /* fawz_skyd_noon_sq.jpg */,
+				1D1E25DEA97D0E018566B022 /* fawz_skyd_noon_wide.jpg */,
+				DE774F9D61B1BA18E643E34D /* fawz_skyd_sunset_sq.jpg */,
+				C459F9F04C75EF9D185FDDB2 /* fawz_skyd_sunset_wide.jpg */,
+				B1A9B4056D3DA1920BACBE75 /* fawz_star_1.png */,
+				8A08CB56E35ABD9478EA4582 /* fawz_star_2.png */,
+				6618CE2976A138F1482330C6 /* fawz_star_3.png */,
+				FDFD7C8CBA4C8607F3492B1D /* fawz_sun.png */,
+			);
+			name = Sky;
+			path = Sky;
+			sourceTree = "<group>";
+		};
+		AFE1B586B15F9A615CC2C532 /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+				9B19C4F17FF823F731893BF2 /* Foundation.framework */,
+			);
+			name = watchOS;
+			sourceTree = "<group>";
+		};
+		D07C7AACCF7C52E3037AF835 /* FawzIslam */ = {
+			isa = PBXGroup;
+			children = (
+				7C88FEB77C5F56787AC692F9 /* Shared */,
+				ECB2AD1D053194B35B26ACE7 /* Widgets */,
+				7D1AB27CD627BFDBD834EA56 /* Watch */,
+				1DC2D40239413AB53A359710 /* WatchWidgets */,
+				129D608DFF01991FE7589F14 /* App */,
+			);
+			name = FawzIslam;
+			path = ../../native/ios/FawzIslam;
+			sourceTree = "<group>";
+		};
+		D455D4595A26D5DE7A2E1077 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				A2BD0A3938A187363D0317FA /* Adhan */,
+				8E453A6442D73574DC01CA6A /* AuthorityTimes.swift */,
+				C32C8C10C170525B55624C21 /* IslamSettings.swift */,
+				D2D95B73D30261DE944E7CEA /* PrayerSchedule.swift */,
+				5E0B54A40D2F9C2D08A042AF /* QuickControls.swift */,
+				DD5E4C6CB5B50035E06E99FE /* ToolLinks.swift */,
+				670FDD1A96C92B7421A89D06 /* WidgetStore.swift */,
+			);
+			name = Core;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		D90477EC15CD9B44841A992B /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				4292F560170724C64D15ED3B /* DateUtilities.swift */,
+				B305A7C09295486FEA4D58C6 /* MathUtilities.swift */,
+			);
+			name = Extensions;
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		D9945D26492FCED3585ABBA6 /* Astronomy */ = {
+			isa = PBXGroup;
+			children = (
+				46A0D505730474B0144CC47D /* Astronomical.swift */,
+				3F045E0562BDFFF198EE28C2 /* SolarCoordinates.swift */,
+				3B19F964BD826D7CAD09D2CF /* SolarTime.swift */,
+			);
+			name = Astronomy;
+			path = Astronomy;
+			sourceTree = "<group>";
+		};
+		EACD5DCA8F8F3BC27B3D6DEC /* Art */ = {
+			isa = PBXGroup;
+			children = (
+				44049B52954DE41B3F60A3DB /* fawz_bg_arabesque.jpg */,
+				D121F535ADE5EE0E70E82DF5 /* fawz_bg_dawn.jpg */,
+				D948E60C662AE36084547ACE /* fawz_bg_dunes.jpg */,
+				177AF6651F42A67D0449D72F /* fawz_bg_lanterns.jpg */,
+				76B6D37419C6602188FF6F14 /* fawz_bg_mosque.jpg */,
+				AC2ADB4E7E533072D7FA46F6 /* fawz_bg_mountain.jpg */,
+				34E7C4FAC75FAAEA10AC6E3C /* fawz_bg_night.jpg */,
+				4298BB47A249842CE1B4F1DB /* fawz_bg_oasis.jpg */,
+				12A1A9DD8580AF46401E291C /* fawz_bg_sea.jpg */,
+				AAD839737EC78B917FEDED3D /* fawz_bg_zellige.jpg */,
+			);
+			name = Art;
+			path = Art;
+			sourceTree = "<group>";
+		};
+		ECB2AD1D053194B35B26ACE7 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				C3716886BDAF1459EED2FA04 /* ContentWidgets.swift */,
+				0F3DC846183F40775B4B051E /* ExtraWidgets.swift */,
+				D9F6541BCE05FE8E74D22145 /* FawzControlWidgets.swift */,
+				09488165F3C7BD3B177F4DA8 /* FawzWidgetsBundle.swift */,
+				718F2222A89F4D4F79D2AAEA /* LockSetWidgets.swift */,
+				3B63504B2C812C85B8AB4E2F /* MinimalWidgets.swift */,
+				11761E243F9780A238477785 /* Occasions.swift */,
+				FFE90B7568F84C1D00F1AF3B /* PrayerWidgets.swift */,
+				5A65C0583B699125960432EC /* ProgressWidgets.swift */,
+				81907E74DA61564F33B76D7F /* ShortcutsWidget.swift */,
+				1FCA4C4526E2DD56E0989104 /* SkyWidget.swift */,
+				F1D633DB39B2A5C34BDFCB9B /* WidgetConfig.swift */,
+				F75345733D65216B2B369AE2 /* WidgetLook.swift */,
+				4B36564E494A2EC458A6A2FE /* WidgetProviders.swift */,
+				EACD5DCA8F8F3BC27B3D6DEC /* Art */,
+				ACCD48385C0DB07D1DC4F293 /* Sky */,
+				498CEDA9D102B79922860128 /* Info.plist */,
+				25B101ECDE51574ED8BA2F14 /* FawzWidgets.entitlements */,
+			);
+			name = Widgets;
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		F4BB63D930F13395D056400F /* WidgetKit */ = {
+			isa = PBXGroup;
+			children = (
+				6DD573AC7DAE496F0BB71403 /* DailyContent.swift */,
+				D06F90E091EAC6CE3BE3CBD6 /* PrayerAccessoryViews.swift */,
+				A6F20215D64A339E80A231E8 /* PrayerTimeline.swift */,
+				75AFEE9F062E39D6622C17A0 /* daily-content.json */,
+				A09B3A2991041D914AFE6E9B /* extra-content.json */,
+			);
+			name = WidgetKit;
+			path = WidgetKit;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		504EC3031FED79650016851F /* App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 504EC3161FED79650016851F /* Build configuration list for PBXNativeTarget "App" */;
+			buildPhases = (
+				504EC3001FED79650016851F /* Sources */,
+				504EC3011FED79650016851F /* Frameworks */,
+				504EC3021FED79650016851F /* Resources */,
+				E2C73FCBC0D183CCBEDC74A4 /* Embed Foundation Extensions */,
+				93076778B9E20556646BF999 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				23C73F6987722B457B7D8A29 /* PBXTargetDependency */,
+				BABC846BBB1CE2407D15409F /* PBXTargetDependency */,
+				D9F543C14F3941E53E6A563D /* PBXTargetDependency */,
+			);
+			name = App;
+			packageProductDependencies = (
+				4D22ABE82AF431CB00220026 /* CapApp-SPM */,
+			);
+			productName = App;
+			productReference = 504EC3041FED79650016851F /* App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		78CF2E61CF9A4E99FC261A1B /* FawzWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAE10FDBE12021143185556D /* Build configuration list for PBXNativeTarget "FawzWatchWidgets" */;
+			buildPhases = (
+				CDAF74E7D3654BA946175F44 /* Sources */,
+				05729B77B904644840ED43CC /* Frameworks */,
+				B4ED89627D722F36EF3C908A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FawzWatchWidgets;
+			productName = FawzWatchWidgets;
+			productReference = A040C03D8A2B3984C2C32D7F /* FawzWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C6C810B8CE1F3B9A32364CB3 /* FawzBlocker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3C9E7B6CE60EB452EC708756 /* Build configuration list for PBXNativeTarget "FawzBlocker" */;
+			buildPhases = (
+				DC2527D120BBF6982322C062 /* Sources */,
+				7105EEDC37CD23F9C3C96486 /* Frameworks */,
+				116360E622ED986FB2F4403B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FawzBlocker;
+			productName = FawzBlocker;
+			productReference = F6C49810325D03C60E3AC8F9 /* FawzBlocker.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		DC1E05B771751A29B8C9BFB2 /* FawzWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E7F127C609E7EA220ED213BC /* Build configuration list for PBXNativeTarget "FawzWidgets" */;
+			buildPhases = (
+				3912EDCFE7DFE08CFC59BC71 /* Sources */,
+				034D76643706E63C5584CE02 /* Frameworks */,
+				6846D3236C471EEC7E998DE0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FawzWidgets;
+			productName = FawzWidgets;
+			productReference = CC51ECC7335244D2209F057A /* FawzWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		EF529C2A48CF7CC97B670E8A /* FawzWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6BFECBAC361BB4B840CB5790 /* Build configuration list for PBXNativeTarget "FawzWatch" */;
+			buildPhases = (
+				872EE5ABEC268071D8CCEA16 /* Sources */,
+				7E9C4428074278B630AE7334 /* Frameworks */,
+				823B68E762273210CB8821F3 /* Resources */,
+				6ACAF3FE81359C1F660BC0D1 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5DE13B2CE6731D574613E700 /* PBXTargetDependency */,
+			);
+			name = FawzWatch;
+			productName = FawzWatch;
+			productReference = BD27EA42A80146A818859EF6 /* FawzWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		504EC2FC1FED79650016851F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 0920;
+				LastUpgradeCheck = 0920;
+				TargetAttributes = {
+					504EC3031FED79650016851F = {
+						CreatedOnToolsVersion = 9.2;
+						LastSwiftMigration = 1100;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 504EC2FF1FED79650016851F /* Build configuration list for PBXProject "App" */;
+			compatibilityVersion = "Xcode 8.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 504EC2FB1FED79650016851F;
+			packageReferences = (
+				D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */,
+			);
+			productRefGroup = 504EC3051FED79650016851F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				504EC3031FED79650016851F /* App */,
+				DC1E05B771751A29B8C9BFB2 /* FawzWidgets */,
+				EF529C2A48CF7CC97B670E8A /* FawzWatch */,
+				78CF2E61CF9A4E99FC261A1B /* FawzWatchWidgets */,
+				C6C810B8CE1F3B9A32364CB3 /* FawzBlocker */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		116360E622ED986FB2F4403B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				75B40EA63228D658D08DE339 /* blockerList.json in Resources */,
+				867D5CD1008612D2FF381653 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		504EC3021FED79650016851F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */,
+				FACA00000000000000000106 /* fawz-car-icon.png in Resources */,
+				50B271D11FEDC1A000F3C39B /* public in Resources */,
+				FA0000000000000000000128 /* fawz-reminder-pulse.wav in Resources */,
+				FA0000000000000000000127 /* fawz-reminder-drop.wav in Resources */,
+				FA0000000000000000000126 /* fawz-reminder-note.wav in Resources */,
+				FA0000000000000000000125 /* fawz-fire.wav in Resources */,
+				FA0000000000000000000124 /* fawz-cave.wav in Resources */,
+				FA0000000000000000000123 /* fawz-forest.wav in Resources */,
+				FA0000000000000000000122 /* fawz-crickets.wav in Resources */,
+				FA0000000000000000000121 /* fawz-roof_rain.wav in Resources */,
+				FA0000000000000000000120 /* fawz-thunder_rain.wav in Resources */,
+				FA0000000000000000000119 /* fawz-recitation.wav in Resources */,
+				FA0000000000000000000118 /* fawz-note.wav in Resources */,
+				FA0000000000000000000197 /* QuickControls.xcstrings in Resources */,
+				FA0000000000000000000190 /* extra-content.json in Resources */,
+				FA0000000000000000000117 /* fawz-birds.wav in Resources */,
+				FA0000000000000000000116 /* fawz-wind.wav in Resources */,
+				FA0000000000000000000115 /* fawz-stream.wav in Resources */,
+				FA0000000000000000000114 /* fawz-waves.wav in Resources */,
+				FA0000000000000000000113 /* fawz-window.wav in Resources */,
+				FA0000000000000000000112 /* fawz-rain.wav in Resources */,
+				FA0000000000000000000111 /* fawz-alarm-soft.wav in Resources */,
+				FA0000000000000000000110 /* fawz-alarm-beeps.wav in Resources */,
+				FA0000000000000000000102 /* PrivacyInfo.xcprivacy in Resources */,
+				504EC30F1FED79650016851F /* Assets.xcassets in Resources */,
+				50379B232058CBB4000EE86E /* capacitor.config.json in Resources */,
+				504EC30D1FED79650016851F /* Main.storyboard in Resources */,
+				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6846D3236C471EEC7E998DE0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4EC8245D29867A1189EBC198 /* daily-content.json in Resources */,
+				95AA8C8A4C008E635DB77EAD /* extra-content.json in Resources */,
+				852AF5E235CDF2303400B034 /* QuickControls.xcstrings in Resources */,
+				391882C8EBE71828ED35608C /* fawz_bg_arabesque.jpg in Resources */,
+				CA530C8344AA901655284F92 /* fawz_bg_dawn.jpg in Resources */,
+				982712757E456F296DE72E84 /* fawz_bg_dunes.jpg in Resources */,
+				1A96C2856239340C3F8486FD /* fawz_bg_lanterns.jpg in Resources */,
+				3029271F810E2883065BFDDF /* fawz_bg_mosque.jpg in Resources */,
+				7B28B8DF782192A2898A4DB6 /* fawz_bg_mountain.jpg in Resources */,
+				8B4671B84FDFA37ADEC7D059 /* fawz_bg_night.jpg in Resources */,
+				3DB147533787553439510BB7 /* fawz_bg_oasis.jpg in Resources */,
+				1BB3622E28B7CBB09CD1F178 /* fawz_bg_sea.jpg in Resources */,
+				1322BA4A130D763E48C0EA86 /* fawz_bg_zellige.jpg in Resources */,
+				44ED12858D5DD08057D1EC3B /* fawz_bird_1.png in Resources */,
+				75EC9D3FC76579DC5F0DF1BC /* fawz_bird_2.png in Resources */,
+				9F9F5D91B6348AC158021658 /* fawz_bird_3.png in Resources */,
+				C1D9ED8820FEEAF2551EA5D4 /* fawz_moon.png in Resources */,
+				1B74D938C19FD4BC59E0199A /* fawz_sky_afternoon_sq.jpg in Resources */,
+				02060333692ABCC0062A1BB3 /* fawz_sky_afternoon_wide.jpg in Resources */,
+				263BB5A6175665DAD9771C13 /* fawz_sky_dawn_sq.jpg in Resources */,
+				BAACDF343E3F9DC5E883EF1F /* fawz_sky_dawn_wide.jpg in Resources */,
+				D5F6243B0B884DEBEFF0B97F /* fawz_sky_forenoon_sq.jpg in Resources */,
+				9F023B838E5A6D8524EE67E0 /* fawz_sky_forenoon_wide.jpg in Resources */,
+				94077EECF710994A646CF430 /* fawz_sky_morning_sq.jpg in Resources */,
+				6C416BC840C64BB91CAEDCEE /* fawz_sky_morning_wide.jpg in Resources */,
+				B9FD7EF8159B218C98D40051 /* fawz_sky_night_sq.jpg in Resources */,
+				758674815484D396511FE69B /* fawz_sky_night_wide.jpg in Resources */,
+				3B491C8DBFF061345C5B67B7 /* fawz_sky_noon_sq.jpg in Resources */,
+				2ED81B6F786BDB5A1C758265 /* fawz_sky_noon_wide.jpg in Resources */,
+				500CE97086F66F7BC48E1C2C /* fawz_sky_sunset_sq.jpg in Resources */,
+				B874FD1D6D8CCE740259203D /* fawz_sky_sunset_wide.jpg in Resources */,
+				E7892D80A845CFC5AE3BEF70 /* fawz_skyd_afternoon_sq.jpg in Resources */,
+				A76BB5B17435E48237625A07 /* fawz_skyd_afternoon_wide.jpg in Resources */,
+				174C7D1BA7DFB75EBED7DF53 /* fawz_skyd_dawn_sq.jpg in Resources */,
+				C698708F0EBB9E905F58CE77 /* fawz_skyd_dawn_wide.jpg in Resources */,
+				9A48A72981625E868400EDDC /* fawz_skyd_forenoon_sq.jpg in Resources */,
+				72A4F86C3EC896AE17430374 /* fawz_skyd_forenoon_wide.jpg in Resources */,
+				ADB64D2E3E7396D9172B20F0 /* fawz_skyd_morning_sq.jpg in Resources */,
+				78841572B0B11486D840C5CE /* fawz_skyd_morning_wide.jpg in Resources */,
+				DBDD22FDC42881CEC22C78DE /* fawz_skyd_night_sq.jpg in Resources */,
+				094B99EB22EADBD2B374E5DB /* fawz_skyd_night_wide.jpg in Resources */,
+				78EE0265F416B8A91D49081C /* fawz_skyd_noon_sq.jpg in Resources */,
+				D056D76EB990A29D8014D252 /* fawz_skyd_noon_wide.jpg in Resources */,
+				993BA548CD918C414232721B /* fawz_skyd_sunset_sq.jpg in Resources */,
+				8384BFB23A9D3C6859126355 /* fawz_skyd_sunset_wide.jpg in Resources */,
+				ACA7DB1329AF308713183BD2 /* fawz_star_1.png in Resources */,
+				FC689EEE3832673FB1E1E8F0 /* fawz_star_2.png in Resources */,
+				89E12A625606124A6A46AAE3 /* fawz_star_3.png in Resources */,
+				E8AE1DAF835AF7AA515BA6CC /* fawz_sun.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		823B68E762273210CB8821F3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95F714CF3E652446818DB2D7 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B4ED89627D722F36EF3C908A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3912EDCFE7DFE08CFC59BC71 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5534A0A7D8BC6EFEE0BF11D /* Astronomical.swift in Sources */,
+				8DF131DCD52C8F0CDE44E1A9 /* SolarCoordinates.swift in Sources */,
+				DF4590826480AEF6EE786032 /* SolarTime.swift in Sources */,
+				A740600FD9D68505D891F7CD /* DateUtilities.swift in Sources */,
+				614EF754FC6FEAAA0AA3913A /* MathUtilities.swift in Sources */,
+				F3B5AD7B600F6173AFDDDCE9 /* CalculationMethod.swift in Sources */,
+				E41AE7BD2F931518AE0AEC1F /* CalculationParameters.swift in Sources */,
+				A9AEE5FA7A23CD7C3CE13C92 /* Coordinates.swift in Sources */,
+				DC888C30B700B7409176793F /* HighLatitudeRule.swift in Sources */,
+				BF60370FC3390E4FDF280F2B /* Madhab.swift in Sources */,
+				903398AEF30C1C7293887CFE /* Prayer.swift in Sources */,
+				81FE6EE62B22EA6748D2B205 /* PrayerAdjustment.swift in Sources */,
+				51B9367D0DA2C6E1D675C281 /* Rouding.swift in Sources */,
+				5CDC0CBD54D96D38762085B5 /* Shafaq.swift in Sources */,
+				238C0E83B208ADC4A38CF8B4 /* PrayerTimes.swift in Sources */,
+				CEFD09F74767F432E0943263 /* Qibla.swift in Sources */,
+				9119EE4A8D49A6B79962832B /* SunnahTimes.swift in Sources */,
+				C169F28B51C72CDB7BED7A4E /* Angle.swift in Sources */,
+				7C08FCF22CECEED2CB2F65E6 /* Minute.swift in Sources */,
+				793B35FF1CDB2724FEAE4CD2 /* AuthorityTimes.swift in Sources */,
+				AAF6D0B07A427D07954CCD2D /* IslamSettings.swift in Sources */,
+				927C469A98F7FBEF109A2EA9 /* PrayerSchedule.swift in Sources */,
+				3F0304CB286686C6E6891A6C /* QuickControls.swift in Sources */,
+				B8BAEF438432295280415C45 /* ToolLinks.swift in Sources */,
+				9E02366D71C858922D9EB1D5 /* WidgetStore.swift in Sources */,
+				06420FA5633A54BEFED0E66B /* DailyContent.swift in Sources */,
+				E9B948556F970E250354C668 /* PrayerAccessoryViews.swift in Sources */,
+				31FE5984B96C85B9AF3CB705 /* PrayerTimeline.swift in Sources */,
+				516F244A2FB7DDA276589B94 /* ContentWidgets.swift in Sources */,
+				C755046FA4753F63A0D25A7F /* ExtraWidgets.swift in Sources */,
+				83AD45F95820D94362143C90 /* FawzControlWidgets.swift in Sources */,
+				E1D0D6599518337D803E8CDE /* FawzWidgetsBundle.swift in Sources */,
+				FB30E9FE6E30EA17BF2AD84B /* LockSetWidgets.swift in Sources */,
+				6E1E5AB504E188417213749E /* MinimalWidgets.swift in Sources */,
+				317D7DEA8377D59FA5E3BC38 /* Occasions.swift in Sources */,
+				6AE22CF6FE6BDA4B4F92B685 /* PrayerWidgets.swift in Sources */,
+				1A32488787180F2282EF8307 /* ProgressWidgets.swift in Sources */,
+				3221D2008DEAE7AEB0649327 /* ShortcutsWidget.swift in Sources */,
+				8A7A1A1EAD009254E27407E1 /* SkyWidget.swift in Sources */,
+				DCD87E9BB36ACC1C1FA4975E /* WidgetConfig.swift in Sources */,
+				D035B3C21AFAA82C012A2895 /* WidgetLook.swift in Sources */,
+				1D1A17B7DD3EF7CEE6BD5A1A /* WidgetProviders.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		504EC3001FED79650016851F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FACA00000000000000000101 /* FawzCarCatalog.swift in Sources */,
+				FACA00000000000000000102 /* FawzCarPlayback.swift in Sources */,
+				FACA00000000000000000103 /* FawzCarWebAudio.swift in Sources */,
+				FACA00000000000000000104 /* FawzCarPlaySceneDelegate.swift in Sources */,
+				FACA00000000000000000107 /* FawzReaderPlugin.swift in Sources */,
+				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
+				FA0000000000000000000196 /* QuickControls.swift in Sources */,
+				FA0000000000000000000198 /* FawzLoudAlarm.swift in Sources */,
+				FA0000000000000000000195 /* FawzQuickPlugin.swift in Sources */,
+				FA0000000000000000000193 /* FawzCtc.swift in Sources */,
+				FA0000000000000000000192 /* FawzDnsPlugin.swift in Sources */,
+				FA0000000000000000000191 /* FawzBlockerPlugin.swift in Sources */,
+				FA0000000000000000000109 /* FawzMaps.swift in Sources */,
+				FA0000000000000000000108 /* ToolLinks.swift in Sources */,
+				FA0000000000000000000107 /* WidgetStore.swift in Sources */,
+				FA0000000000000000000106 /* FawzAsr.swift in Sources */,
+				FA0000000000000000000105 /* FawzOffline.swift in Sources */,
+				FA0000000000000000000104 /* IslamSettings.swift in Sources */,
+				FA0000000000000000000103 /* FawzIslamPlugin.swift in Sources */,
+				FA0000000000000000000101 /* FawzNative.swift in Sources */,
+				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		872EE5ABEC268071D8CCEA16 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B7BCDA4C7B8C71CECC254855 /* Astronomical.swift in Sources */,
+				7B0CAB0CD682F3B5A099B97A /* SolarCoordinates.swift in Sources */,
+				E6978628155E95983ADA9859 /* SolarTime.swift in Sources */,
+				4D02D8F2DED9EE88F6D54817 /* DateUtilities.swift in Sources */,
+				84C27C509F7DA7E4AB8E4FFC /* MathUtilities.swift in Sources */,
+				6AD48A6B2A1ABFBE387644A5 /* CalculationMethod.swift in Sources */,
+				C76429799F7EB0B48C9415EA /* CalculationParameters.swift in Sources */,
+				4B46F8AC954C57FCDEFA565C /* Coordinates.swift in Sources */,
+				74508F92AFD20FD92226C3DE /* HighLatitudeRule.swift in Sources */,
+				1B74B2C03A0F4677A90BCC20 /* Madhab.swift in Sources */,
+				295AFFD644E13D6FED69823B /* Prayer.swift in Sources */,
+				AB56F2B1A9EE1C21774EA8E8 /* PrayerAdjustment.swift in Sources */,
+				F285EE38CB83A959D4B6E6D6 /* Rouding.swift in Sources */,
+				EADA301B94EA9CA7CF7280CB /* Shafaq.swift in Sources */,
+				908E4FB560BF7E21EDA8350C /* PrayerTimes.swift in Sources */,
+				887D46C80CCDC4B7DD9F597B /* Qibla.swift in Sources */,
+				1574269E03F7DE25106202A0 /* SunnahTimes.swift in Sources */,
+				EFC0DB45FABB509C2912EDAF /* Angle.swift in Sources */,
+				C769634BEC169FE5BFDC2C6B /* Minute.swift in Sources */,
+				44C9904771590F204A19422E /* AuthorityTimes.swift in Sources */,
+				175233A965D0523142517856 /* IslamSettings.swift in Sources */,
+				4CD546CA8F4B3120FB1139C2 /* PrayerSchedule.swift in Sources */,
+				412915E02BA67A33E055932D /* QuickControls.swift in Sources */,
+				ED975FC1B282F392EF6BB350 /* ToolLinks.swift in Sources */,
+				51B5022EC9BFBF09B58C92EB /* WidgetStore.swift in Sources */,
+				DB6C448F169A7A1BAF483388 /* DailyContent.swift in Sources */,
+				2F24B415405D3CAB001C253F /* PrayerAccessoryViews.swift in Sources */,
+				C300057C914B73D1AD03FD53 /* PrayerTimeline.swift in Sources */,
+				A169CBABE2EE441A6446BD23 /* FawzWatchApp.swift in Sources */,
+				B46ADD75BFFC3880B8CEB90B /* WatchPrayerModel.swift in Sources */,
+				AF3922549624AF99DC94ED9D /* WatchPrayerView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CDAF74E7D3654BA946175F44 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CAFF042A12DDB94ED7237836 /* Astronomical.swift in Sources */,
+				DC1803B576F6A820AA55B697 /* SolarCoordinates.swift in Sources */,
+				73D7AF7CA20B0FBF91D80553 /* SolarTime.swift in Sources */,
+				1A2D8FAA225BFEA1AE8C6FED /* DateUtilities.swift in Sources */,
+				A1000A8AD7D63261AAF4AB28 /* MathUtilities.swift in Sources */,
+				C4D19C329554CA50650ABC53 /* CalculationMethod.swift in Sources */,
+				8184252E2B0F9DA6476DF621 /* CalculationParameters.swift in Sources */,
+				AF3A0DD6597DE647443A8EAB /* Coordinates.swift in Sources */,
+				D5EAC3515D4F33C6AF75A893 /* HighLatitudeRule.swift in Sources */,
+				76D4C43D7A4B49B0578624FA /* Madhab.swift in Sources */,
+				E9FE36AD9BF7DF221DC51B37 /* Prayer.swift in Sources */,
+				7E789C933BA9595AEE86064B /* PrayerAdjustment.swift in Sources */,
+				DA5F10B8AD636664F1AF82A8 /* Rouding.swift in Sources */,
+				A70104796840F295A30BA366 /* Shafaq.swift in Sources */,
+				FF7E426CA3914F2EBD45DC01 /* PrayerTimes.swift in Sources */,
+				D0465E0408C4E6C2AD860A4B /* Qibla.swift in Sources */,
+				20621E7999409E72A49AC6D3 /* SunnahTimes.swift in Sources */,
+				2CFF4AA4579A7EE1FCCD0A51 /* Angle.swift in Sources */,
+				A403AB8D4069956AA9204639 /* Minute.swift in Sources */,
+				02FF224B62A5B1FE405735A4 /* AuthorityTimes.swift in Sources */,
+				9AA75C757B98B0326F9E938C /* IslamSettings.swift in Sources */,
+				60A7560294FFC4E49453821B /* PrayerSchedule.swift in Sources */,
+				7339228620387687B5B34001 /* QuickControls.swift in Sources */,
+				88EB05CA45E4537EB2D94E99 /* ToolLinks.swift in Sources */,
+				E4A171302D5F5C6166F10BD2 /* WidgetStore.swift in Sources */,
+				A74F7E51CC9A3FB0E02652DF /* DailyContent.swift in Sources */,
+				CBEC67FBA52E0F420F8CA263 /* PrayerAccessoryViews.swift in Sources */,
+				4CE9D7CD433A5D33D9ABCDB0 /* PrayerTimeline.swift in Sources */,
+				F26B18B85AEACD266CB3AA5C /* FawzWatchWidgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC2527D120BBF6982322C062 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6CD82DC5009ADB4A508A7BC8 /* ContentBlockerRequestHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		23C73F6987722B457B7D8A29 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FawzWidgets;
+			target = DC1E05B771751A29B8C9BFB2 /* FawzWidgets */;
+			targetProxy = D1B37777B24C15E6FABBA2EC /* PBXContainerItemProxy */;
+		};
+		5DE13B2CE6731D574613E700 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FawzWatchWidgets;
+			target = 78CF2E61CF9A4E99FC261A1B /* FawzWatchWidgets */;
+			targetProxy = 0981705EE7555D4891A6937B /* PBXContainerItemProxy */;
+		};
+		BABC846BBB1CE2407D15409F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FawzWatch;
+			target = EF529C2A48CF7CC97B670E8A /* FawzWatch */;
+			targetProxy = E099073BAC185C965388E50C /* PBXContainerItemProxy */;
+		};
+		D9F543C14F3941E53E6A563D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FawzBlocker;
+			target = C6C810B8CE1F3B9A32364CB3 /* FawzBlocker */;
+			targetProxy = C5A8172789498BD28B5BB4EC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		504EC30B1FED79650016851F /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				504EC30C1FED79650016851F /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		504EC3101FED79650016851F /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				504EC3111FED79650016851F /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		023763D32BBC82B2077B843C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ../../native/ios/FawzIslam/Watch/FawzWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../../native/ios/FawzIslam/Watch/Info.plist;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = app.jawna.fawz;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2.5;
+				PRODUCT_BUNDLE_IDENTIFIER = app.jawna.fawz.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		15AEFE92E8E0608A13944980 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ../../native/ios/FawzIslam/Watch/FawzWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../../native/ios/FawzIslam/Watch/Info.plist;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = app.jawna.fawz;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2.5;
+				PRODUCT_BUNDLE_IDENTIFIER = app.jawna.fawz.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		2DD8708B04F8EA2AF6D44491 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ../../native/ios/FawzBlocker/FawzBlocker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ../../native/ios/FawzBlocker/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.5;
+				PRODUCT_BUNDLE_IDENTIFIER = app.jawna.fawz.blocker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		504EC3141FED79650016851F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		504EC3151FED79650016851F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		504EC3171FED79650016851F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "FawzIconDark FawzIconBlack FawzIconGreen FawzIconCream";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = ../../native/ios/FawzIslam/App/App.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2.5;
+				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
+				PRODUCT_BUNDLE_IDENTIFIER = app.jawna.fawz;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		504EC3181FED79650016851F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "FawzIconDark FawzIconBlack FawzIconGreen FawzIconCream";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = ../../native/ios/FawzIslam/App/App.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2.5;
+				PRODUCT_BUNDLE_IDENTIFIER = app.jawna.fawz;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9CCF7F63F35DC18815395C8C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ../../native/ios/FawzBlocker/FawzBlocker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ../../native/ios/FawzBlocker/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.5;
+				PRODUCT_BUNDLE_IDENTIFIER = app.jawna.fawz.blocker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CD70796BB321DB39297CE4B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ../../native/ios/FawzIslam/Widgets/FawzWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../../native/ios/FawzIslam/Widgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.5;
+				PRODUCT_BUNDLE_IDENTIFIER = app.jawna.fawz.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DEE7B2AE41866DB6835E4186 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ../../native/ios/FawzIslam/WatchWidgets/FawzWatchWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../../native/ios/FawzIslam/WatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.5;
+				PRODUCT_BUNDLE_IDENTIFIER = app.jawna.fawz.watchkitapp.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		E69379D651A0EA4FF4C45647 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ../../native/ios/FawzIslam/WatchWidgets/FawzWatchWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../../native/ios/FawzIslam/WatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.5;
+				PRODUCT_BUNDLE_IDENTIFIER = app.jawna.fawz.watchkitapp.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		F4F02CB9AADED1819CE7C60C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ../../native/ios/FawzIslam/Widgets/FawzWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 36;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../../native/ios/FawzIslam/Widgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.5;
+				PRODUCT_BUNDLE_IDENTIFIER = app.jawna.fawz.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer $(SRCROOT)/../../native/ios/FawzIslam/Shared/CPrayer";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3C9E7B6CE60EB452EC708756 /* Build configuration list for PBXNativeTarget "FawzBlocker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2DD8708B04F8EA2AF6D44491 /* Release */,
+				9CCF7F63F35DC18815395C8C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		504EC2FF1FED79650016851F /* Build configuration list for PBXProject "App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				504EC3141FED79650016851F /* Debug */,
+				504EC3151FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		504EC3161FED79650016851F /* Build configuration list for PBXNativeTarget "App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				504EC3171FED79650016851F /* Debug */,
+				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6BFECBAC361BB4B840CB5790 /* Build configuration list for PBXNativeTarget "FawzWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				15AEFE92E8E0608A13944980 /* Release */,
+				023763D32BBC82B2077B843C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAE10FDBE12021143185556D /* Build configuration list for PBXNativeTarget "FawzWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E69379D651A0EA4FF4C45647 /* Release */,
+				DEE7B2AE41866DB6835E4186 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E7F127C609E7EA220ED213BC /* Build configuration list for PBXNativeTarget "FawzWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F4F02CB9AADED1819CE7C60C /* Release */,
+				CD70796BB321DB39297CE4B7 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "CapApp-SPM";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4D22ABE82AF431CB00220026 /* CapApp-SPM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */;
+			productName = "CapApp-SPM";
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 504EC2FC1FED79650016851F /* Project object */;
+}

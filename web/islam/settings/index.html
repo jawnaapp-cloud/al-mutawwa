@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script>
+  <meta charset="utf-8">
+<script id="fawz-early-appearance"> 
+(function () {
+  'use strict';
+  var d = document.documentElement, raw = null, st;
+  try { st = localStorage; raw = JSON.parse(st.getItem('jawna.settings') || 'null'); } catch (_) {}
+  var a = raw && raw.appearance || {}, lang = raw && raw.ui && raw.ui.lang;
+  if (typeof lang !== 'string' || !/^[a-z]{2}$/.test(lang)) {
+    lang = 'ar';
+    if (!(raw && typeof raw === 'object')) try {
+      var l = (navigator.languages && navigator.languages[0] || navigator.language || '').toLowerCase();
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      lang = /^ar\b/.test(l) || /^(Asia\/(Dubai|Riyadh|Qatar|Bahrain|Kuwait|Muscat|Aden|Baghdad|Amman|Damascus|Beirut|Gaza|Hebron)|Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott|Mogadishu|Djibouti))$/.test(tz) ? 'ar' : 'en';
+    } catch (_) {}
+  }
+  d.lang = lang; d.dir = /^(ar|ur|fa|ps|ku|sd|ug|pa)$/.test(lang) ? 'rtl' : 'ltr';
+  try { var tl = st && st.getItem('jawna.tabs.look'); d.setAttribute('data-tablook', tl === 'both' || tl === 'words' ? tl : 'icons');   } catch (_) {}  
+   
+  try {
+    var P = ["auto","white","paper","sepia","mint","rose","lavender","night","black","navy","emerald","dusk"], DK = ["night","black","navy","emerald","dusk"], pal = P.indexOf(a.palette) >= 0 ? a.palette : null; if (pal === 'auto' && !(st && st.getItem('jawna.blackdef'))) pal = 'black';  
+    if (!pal) {
+      var q = st && st.getItem('jawna.quran.theme'); if (q === 'light') q = 'paper'; else if (q === 'dark') q = 'night'; if (P.indexOf(q) < 0) q = null;
+      var t0 = raw && raw.appearance && typeof raw.appearance.theme === 'string' ? a.theme : null, ap = t0 === 'dark' ? (a.black === true ? 'black' : 'night') : t0 === 'system' ? 'auto' : null;
+      if (q && q !== 'auto') pal = ap === 'black' && q === 'night' ? 'black' : (!ap || ap === 'auto' || (DK.indexOf(q) >= 0) === (DK.indexOf(ap) >= 0)) ? q : ap;
+      else pal = ap || 'black';  
+    }
+    var sysDark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (pal === 'black' || (pal === 'auto' && a.black === true && sysDark)) d.setAttribute('data-oled', '');
+    if (d.hasAttribute('data-own-theme')) { if (pal !== 'auto') d.setAttribute('data-qtheme', pal); }
+    else {
+      if (pal !== 'auto') { d.setAttribute('data-pal', pal); d.setAttribute('data-theme', DK.indexOf(pal) >= 0 ? 'dark' : 'light'); }
+      var tint = ['emerald', 'teal', 'blue', 'indigo', 'gold', 'rose'].indexOf(a.tint) >= 0 ? a.tint : 'gold';
+      if (tint !== 'emerald') d.setAttribute('data-tint', tint);
+    }
+  } catch (_) {}
+   
+  d.setAttribute('data-p-wait', ''); try { var pw = document.createElement('style'); pw.textContent = 'html[data-p-wait] body>:not(#fawz-snap){visibility:hidden;content-visibility:hidden}'; document.head.appendChild(pw); } catch (_) {}
+  document.addEventListener('DOMContentLoaded', function () { d.removeAttribute('data-p-wait'); }); setTimeout(function () { d.removeAttribute('data-p-wait'); }, 3000);  
+  if (lang !== 'ar') {  
+    d.setAttribute('data-i18n-wait', ''); try { var iw = document.createElement('style'); iw.textContent = 'html[data-i18n-wait] body>:not(#fawz-snap){visibility:hidden}'; document.head.appendChild(iw); } catch (_) {}
+    setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
+  }
+  if (lang === 'en') {
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
+    if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
+  }
+   
+  try {
+    var fzD = document.documentElement, fzS = localStorage, fzA = (JSON.parse(fzS.getItem('jawna.settings') || 'null') || {}).appearance || {};
+    if (fzA.palette === 'custom') { var fzC = JSON.parse(fzS.getItem('jawna.custompal') || 'null'); if (window.JawnaLab && JawnaLab.on('themeplus') && fzC && fzC.plus) fzC = fzC.plus; if (fzC && fzC.css) {
+      var fzE = document.createElement('style'); fzE.id = 'fawz-custompal'; fzE.textContent = fzC.css; document.head.appendChild(fzE); fzD.removeAttribute('data-oled');
+      if (fzD.hasAttribute('data-own-theme')) fzD.setAttribute('data-qtheme', 'custom'); else { fzD.setAttribute('data-pal', 'custom'); fzD.setAttribute('data-theme', fzC.dark ? 'dark' : 'light'); }
+    } }
+    var fzK = window.FawzFontPlus ? FawzFontPlus.resolve(parseFloat(fzS.getItem('jawna.textscale')) || 1) : Math.max(0.85, Math.min(1.4, parseFloat(fzS.getItem('jawna.textscale')) || 1));
+    if (Math.abs(fzK - 1) > 0.001) {
+      fzD.style.fontSize = (112.5 * fzK).toFixed(2) + '%'; fzD.style.setProperty('--fz', String(fzK)); fzD.setAttribute('data-fz', '');
+      window.fawzFz = window.fawzFz || (function () { var seen = typeof WeakSet === 'function' ? new WeakSet() : null, hooked = false;
+      function walk(rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i], s = r.style; if (s && !(seen && seen.has(r))) { if (seen) seen.add(r); var v = s.getPropertyValue('font-size'); if (v && /\dpx/.test(v) && !/var\(|em\b|%|v[wh]\b|vmin|vmax/.test(v)) s.setProperty('font-size', 'calc(' + v + ' * var(--fz, 1))', s.getPropertyPriority('font-size')); } if (r.cssRules) try { walk(r.cssRules); } catch (e) {} } }
+      return function fz() { var dd = document; if (!hooked) { hooked = true; dd.addEventListener('load', function (e) { var t = e.target; if (t && (t.tagName === 'LINK' || t.tagName === 'STYLE')) fz(); }, true); dd.addEventListener('DOMContentLoaded', fz); window.addEventListener('load', fz); }
+        for (var j = 0; j < dd.styleSheets.length; j++) { try { walk(dd.styleSheets[j].cssRules); } catch (e) {} } }; })();
+      window.fawzFz(); if (window.requestAnimationFrame) requestAnimationFrame(window.fawzFz);
+    }
+  } catch (_) {}
+})();
+</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex,follow">
+<script id="jawna-ipad-fit">(function(){try{var d=document,n=navigator,s=screen,m=d.querySelector('meta[name=viewport]');if(!m||d.getElementById('jawna-ipad-fit-on')|| 1)return;var base=m.getAttribute('content')||'';if(!/width=device-width/.test(base))return;if(!(n.maxTouchPoints>1&&/iPad|Macintosh|Android/.test(n.userAgent)&&Math.min(s.width,s.height)>=700))return;var t=d.createElement('meta');t.id='jawna-ipad-fit-on';d.head.appendChild(t);function fit(){var sw=Math.min(s.width,s.height),sh=Math.max(s.width,s.height),land=typeof orientation=='number'?Math.abs(orientation)==90:matchMedia('(orientation: landscape)').matches,tbl=d.documentElement.classList.contains('uno-open'),w=land?(tbl?Math.max(700,Math.round(sh/1.44)):1024):(tbl?Math.max(480,Math.round(sw/1.7)):Math.max(600,Math.round(sw/1.45))),dev=land?sh:sw;if(w>=dev){if(m.getAttribute('content')!==base)m.setAttribute('content',base);d.documentElement.removeAttribute('data-tablet-fit');return;}var c=base.replace(/width=device-width/,'width='+w).replace(/,?\s*initial-scale=[\d.]+/,'').replace(/,?\s*maximum-scale=[\d.]+/,'').replace(/^,/,'');if(m.getAttribute('content')!==c)m.setAttribute('content',c);var a=land?'land':'port';if(d.documentElement.getAttribute('data-tablet-fit')!==a)d.documentElement.setAttribute('data-tablet-fit',a);}fit();addEventListener('orientationchange',function(){setTimeout(fit,50);});var lastT=null;new MutationObserver(function(){var x=d.documentElement.classList.contains('uno-open');if(x!==lastT){lastT=x;fit();}}).observe(d.documentElement,{attributes:true,attributeFilter:['class']});var mq=matchMedia('(orientation: landscape)');mq.addListener&&mq.addListener(function(){setTimeout(fit,50);});}catch(e){}})();</script>
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="description" content="إعدادات التطبيق: المظهر، القرآن، مواقيت الصلاة وطريقة الحساب، الإشعارات، والبيانات.">
+  <title>الإعدادات · المطوع</title>
+  <link rel="manifest" href="/islam/manifest.webmanifest">
+  <link rel="icon" href="/islam/icons/favicon.svg?v=f529e70fe71e08e3dc7bda7cc20dd6757f47198419a5d7712944d00da41d063b" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/islam/icons/apple-touch-icon.png?v=86f634649e3b32ed1297569aa7bf03b66ea1b8f09a3c74765e8c9b25f4739ad7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="المطوع">
+  <script>   
+(function (root) {
+  var d = root.document; if (!d || !root.sessionStorage || (root.FawzQuick && root.FawzQuick.on())) return;
+  var SN = 'jawna.tabs.snap', CAP = 2500, BUSY = '[aria-busy="true"],[class*="skel"],[class*="shimmer"]';
+  function read() { try { var o = JSON.parse(root.sessionStorage.getItem(SN) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function look() { var h = d.documentElement; return [h.getAttribute('lang'), h.getAttribute('dir'), h.getAttribute('data-theme'), h.getAttribute('data-textsize'), Math.round(root.innerWidth)].join('|'); }
+  function seen(e) { var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < root.innerHeight && r.right > 0 && r.left < root.innerWidth; }
+  function busy(list) { for (var i = 0; i < list.length; i++) if (seen(list[i])) return true; return false; }
+  function key() { return root.location.pathname + root.location.search + root.location.hash; }
+  root.__fawzSnap = { SN: SN, BUSY: BUSY, read: read, look: look, busy: busy, key: key, on: false, hash: null };
+  root.addEventListener('hashchange', function () { if (root.__fawzSnap.hash) root.__fawzSnap.hash(); });  
+  var s, el = null, mo = null, mo2 = null, t0, fix = null;
+  try {
+    if (d.body) return;  
+    var nav = root.performance && root.performance.getEntriesByType ? root.performance.getEntriesByType('navigation')[0] : null;
+    if (nav && nav.type === 'reload') return;
+    s = read()[key()]; if (!s || !s.h || Date.now() - s.t > 6 * 3600e3) return;
+    if ((JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {})[key()]) return;  
+  } catch (e) { return; }
+  root.__fawzSnap.on = true; t0 = root.performance.now();
+  function inSnap(x) { return el && x && x.nodeType === 1 && el.contains(x); }
+  function shield() {  
+    var D = root.Document.prototype, E = root.Element.prototype, qs = D.querySelector, qa = D.querySelectorAll, gi = D.getElementById, eqs = E.querySelector, eqa = E.querySelectorAll;
+    function one(orig, all) { return function (sel) { var x = orig.call(this, sel); if (!inSnap(x)) return x; var l = all.call(this, sel); for (var i = 0; i < l.length; i++) if (!inSnap(l[i])) return l[i]; return null; }; }
+    function many(all) { return function (sel) { var l = all.call(this, sel), i; for (i = 0; i < l.length; i++) if (inSnap(l[i])) break; if (i === l.length) return l; return Array.prototype.filter.call(l, function (x) { return !inSnap(x); }); }; }
+    var dq = one(qs, qa), dqa = many(qa), q1 = one(eqs, eqa), qn = many(eqa);
+    D.querySelector = dq; D.querySelectorAll = dqa;
+    D.getElementById = function (id) { var x = gi.call(this, id); if (!inSnap(x)) return x; var l = qa.call(this, '[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === id && !inSnap(l[i])) return l[i]; return null; };
+    E.querySelector = function (sel) { return this === el || inSnap(this) ? eqs.call(this, sel) : q1.call(this, sel); };
+    E.querySelectorAll = function (sel) { return this === el || inSnap(this) ? eqa.call(this, sel) : qn.call(this, sel); };
+    fix = function () { D.querySelector = qs; D.querySelectorAll = qa; D.getElementById = gi; E.querySelector = eqs; E.querySelectorAll = eqa; };
+  }
+  function done() {
+    if (!root.__fawzSnap.on) return; root.__fawzSnap.on = false;
+    if (mo) mo.disconnect(); if (mo2) mo2.disconnect();
+    if (fix) fix(); if (el && el.parentNode) el.parentNode.removeChild(el); el = null;
+    d.removeEventListener('pointerdown', done, true);
+  }
+  function ready() {  
+    if (d.readyState === 'loading') return false;
+    if (busy(d.querySelectorAll(BUSY))) return false;
+    el.style.visibility = 'hidden'; var txt = d.body.innerText || ''; el.style.visibility = '';
+    if (txt.length < Math.min(s.n * 0.6, s.n - 40)) return false;
+    if (!s.dash && /-{1,2}:-{2}/.test(txt)) return false;
+    return true;
+  }
+  function fast() { try { var f = JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {}; f[key()] = 1; root.sessionStorage.setItem(SN + '.fast', JSON.stringify(f)); } catch (e) {} }
+  function watch() {
+    var holds = false, held = false, n = 0;
+    (function tick() {
+      if (!root.__fawzSnap.on) return;
+      if (root.performance.now() - t0 > CAP) return done();
+      if (!holds && d.readyState !== 'loading') { holds = true; var h = (root.fawzHolds || []).map(function (p) { return Promise.resolve(p).catch(function () {}); }); Promise.all(h).then(function () { held = true; }); }
+      if (held && (n++ % 2 === 0) && ready()) { if (n === 1 && !(root.fawzHolds || []).length) fast(); return root.requestAnimationFrame(function () { root.requestAnimationFrame(done); }); }
+      root.requestAnimationFrame(tick);
+    })();
+  }
+  function mount() {
+    if (el || !d.body || !root.__fawzSnap.on) return;
+    if (s.look !== look()) { done(); return; }
+    var old = !!nav && nav.type === 'back_forward', y0 = old ? s.y || 0 : 0;  
+    if (y0 !== (s.y || 0) && s.y > root.innerHeight * .4) { done(); return; }  
+    el = d.createElement('div'); el.id = 'fawz-snap'; el.setAttribute('aria-hidden', 'true'); el.setAttribute('inert', '');
+    var clear = function (v) { return !v || v === 'transparent' || /,\s*0\)$/.test(v); }, bg = root.getComputedStyle(d.body).backgroundColor;  
+    if (clear(bg)) bg = root.getComputedStyle(d.documentElement).backgroundColor; if (clear(bg)) bg = 'Canvas';
+    el.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:' + bg;
+    el.innerHTML = '<div style="position:relative;box-sizing:border-box;min-height:100%;margin-left:' + s.l + 'px;width:' + s.w + 'px;padding:' + s.pad + '">' + s.h + '</div>';
+    shield();
+    d.body.appendChild(el);
+    var place = function () { try { el.scrollTop = y0; (old && s.sc || []).forEach(function (a) { var l = el.querySelectorAll('[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === a[0]) { l[i].scrollTop = a[1]; l[i].scrollLeft = a[2]; break; } }); } catch (e) {} };
+    place();
+    var toEnd = function () { if (el && d.body && d.body.lastElementChild !== el) { d.body.appendChild(el); place(); } };  
+    mo2 = new MutationObserver(function () { if (d.readyState !== 'loading') toEnd(); });  
+    d.addEventListener('readystatechange', toEnd, { once: true });
+    mo2.observe(d.body, { childList: true });
+    d.addEventListener('pointerdown', done, true);
+    watch();
+  }
+  mo = new MutationObserver(function () { if (d.body) { mo.disconnect(); mount(); } });
+  mo.observe(d.documentElement, { childList: true });
+  root.addEventListener('pageshow', function (e) { if (e.persisted) done(); });
+})(window);
+</script>
+  <script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer></script>
+  <link rel="stylesheet" href="/islam/ui/jawna-ui.css?v=76cb07f5ec42">
+  <link rel="stylesheet" href="/islam/settings/settings.css?v=a05785f1cd77">
+  <script src="/islam/ui/jawna-ui.js?v=ff70495ab2a4" defer></script>
+  <script src="/alarm/adhan.min.js?v=7a1a69cd4f59c04e6b41d0f0b6d51178d2c8fe18f41b82dffee1641676aa7822" defer></script>
+  <script src="/islam/i18n/jawna-tr.js?v=cc1d93126218" defer></script>
+  <script src="/islam/settings/settings.js?v=79088e447a7a" defer></script>
+  <script src="/islam/reminders/reminders-runtime.js?v=28de5caa27b1" defer></script>
+  <script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
+
+<style id="jawna-nozoom-css">
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:where(body,body *){touch-action:pan-x pan-y} 
+:where(.uno,.uno *,.pc,.pc *,canvas):not(input,textarea,select,[contenteditable],[contenteditable] *){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+@media (pointer:coarse){input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=button],[type=submit]),select,textarea{font-size:max(16px,1em)!important}}
+</style>
+<script id="jawna-nozoom-js">document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script>
+
+  
+  <script src="/islam/sync.js?v=f7c108048418" defer></script>
+  <link rel="stylesheet" href="/islam/ui/fawz-defaults.css?v=908508b5f1ab" data-fawz-comfort-defaults><link rel="stylesheet" href="/islam/ui/fawz-ipad.css?v=ac515d5f55b9" media="(min-width:768px) and (min-height:600px)" data-fawz-ipad>
+
+
+<style id="fawz-noauto"> #h-saver{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}#saver-f{display:none!important}</style>
+<style id="fawz-setslim"> li:has(#s-clock){display:none!important}section[aria-labelledby="h-prayer"]>.j-section-footer{display:none!important}</style>
+<style id="fawz-tabrow"> .fz-tabsheet #tabs>.j-section-header,.fz-tabsheet #tabs>.j-section-footer{display:none!important}.fz-tabsheet>.j-section:first-child{margin-top:4px}</style>
+<style id="fawz-settrim">section[aria-labelledby="h-adhkar-tap"],section[aria-labelledby="h-notif"],#more-tools{display:none!important}</style>
+<style id="fawz-nosaver">#saver-sec{display:none!important}</style>
+<style id="fawz-nosearch">.ss-box{display:none!important}</style>
+
+<script src="/islam/settings/alerts/alerts.js?v=1aa84b659aa9" defer></script>
+<link rel="stylesheet" href="/islam/adhkar/readers.css?v=600a65276240">
+<script src="/islam/adhkar/media.js?v=0d2d3c57eda9" defer></script>
+<script src="/islam/settings/mosque-mode.js?v=e28feae5481a" defer></script>
+<script src="/islam/adhkar/readers.js?v=b07f2c2fa417" defer></script>
+</head>
+<body class="j-app">
+  <header class="j-nav">
+    <div class="j-nav__bar">
+      <div class="j-nav__lead"><a class="j-back" href="/islam/home/" id="back"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-left"/></svg><span>القائمة</span></a></div>
+      <div class="j-nav__title" aria-hidden="true">الإعدادات</div>
+      <div class="j-nav__trail"></div>
+    </div>
+  </header>
+
+  <main class="j-main">
+    <div class="j-nav-spacer ss-keep"></div>
+    <div class="j-largetitle-wrap ss-keep"><h1 class="j-largetitle">الإعدادات</h1></div>
+    <div class="ss-box ss-keep"><div class="j-search"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-search"/></svg><input type="search" id="ss-q" placeholder="ابحث في الإعدادات" aria-label="ابحث في الإعدادات" autocomplete="off" enterkeyhint="search"><button class="j-search__clear" type="button" aria-label="مسح" hidden><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-xmark"/></svg></button></div></div><div id="ss-res" class="ss-keep" data-no-i18n hidden></div>
+
+    
+
+    
+    
+    <section class="j-section" data-no-i18n>
+      <ul class="j-list has-icons"><li id="fawz-acct"><button class="j-row" type="button" id="fawz-acct-btn">
+        <span class="j-row__icon" style="--c:var(--j-c-blue)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-person"/></svg></span>
+        <span class="j-row__body"><span class="j-row__title" id="fawz-acct-title">تسجيل الدخول</span><span class="j-row__sub" id="fawz-acct-sub">Apple أو Google أو البريد الإلكتروني</span></span>
+        <svg class="ji j-row__chev" id="fawz-acct-chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg>
+      </button></li>
+      
+      <li id="fawz-out" hidden><button class="j-row j-row--destructive" type="button" id="fawz-out-btn">
+        <span class="j-row__icon" style="--c:var(--j-c-red)"><svg class="ji" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg></span>
+        <span class="j-row__body"><span class="j-row__title" id="fawz-out-title">تسجيل الخروج</span></span>
+      </button></li>
+      <li><a class="j-row" id="fawz-contact" href="/islam/contact/">
+        <span class="j-row__icon" style="--c:var(--j-c-gold)"><svg class="ji" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 0 1 18 0Z"/><path d="M7 10h10M7 14h6"/></svg></span>
+        <span class="j-row__body"><span class="j-row__title" data-support-label>تواصل معي</span></span><span data-support-badge hidden></span>
+        <svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg>
+      </a></li></ul>
+      <script>
+      (function () {
+        var w = window, d = document, btn = d.getElementById('fawz-acct-btn'), title = d.getElementById('fawz-acct-title'), sub = d.getElementById('fawz-acct-sub'), chev = d.getElementById('fawz-acct-chev'), busy = false, outLi = d.getElementById('fawz-out'), outBtn = d.getElementById('fawz-out-btn'), outTitle = d.getElementById('fawz-out-title');
+        function cap() { var c = w.Capacitor; return c && c.isPluginAvailable && c.isPluginAvailable('FawzDeviceAccount') ? c.Plugins.FawzDeviceAccount : null; }
+        function lang() { var S = w.JawnaSettings; try { if (S && S.lang) return S.lang(); var j = JSON.parse(localStorage.getItem('jawna.settings') || 'null'); return j && j.ui && j.ui.lang || d.documentElement.lang || 'ar'; } catch (_) { return 'ar'; } }
+        function T(ar, en) { var g = lang(); if (g === 'ar') return ar; if (g !== 'en') { try { var o = w.JawnaSettings.t(ar.trim()); if (o && o !== ar.trim()) return o + (/ $/.test(ar) ? ' ' : ''); } catch (_) {} } return en; }  
+        function cached() { try { var v = JSON.parse(localStorage.getItem('fawz.acct.v1') || 'null'); return v && typeof v === 'object' ? v : { in: false, name: '' }; } catch (_) { return { in: false, name: '' }; } }
+        function save(v) { try { localStorage.setItem('fawz.acct.v1', JSON.stringify({ in: !!v.in, name: v.name || '' })); } catch (_) {} }
+        function nameFromDoc() { try { var it = w.JawnaXSync && w.JawnaXSync.snapshot().items['acct:name']; return it && !it.del && typeof it.val === 'string' ? it.val.slice(0, 60) : ''; } catch (_) { return ''; } }
+        function paint() {
+          var v = cached();
+          if (v.in) {
+            title.textContent = v.name ? T('تم تسجيل الدخول باسم ', 'Signed in as ') + v.name : T('تم تسجيل الدخول', 'Signed in');
+            sub.hidden = true; chev.style.display = 'none'; btn.setAttribute('aria-disabled', 'true'); btn.style.cursor = 'default';
+            outLi.hidden = false; outTitle.textContent = T('تسجيل الخروج', 'Sign out');
+          } else {
+            title.textContent = T('تسجيل الدخول', 'Sign in');
+            sub.textContent = T('Apple أو Google أو البريد الإلكتروني', 'Apple, Google or email'); sub.hidden = false;
+            chev.style.display = ''; btn.removeAttribute('aria-disabled'); btn.style.cursor = '';
+            outLi.hidden = true;
+          }
+        }
+        function fromXSync() {
+          var X = w.JawnaXSync; if (!X || !X.status) return;
+          var st = X.status(); if (st.signedIn === true) { var v = cached(); save({ in: true, name: nameFromDoc() || v.name }); }
+          else if (st.signedIn === false && cap()) save({ in: false });
+          paint();
+        }
+        btn.addEventListener('click', function () {
+          if (cached().in || busy) return;
+          var account = cap();
+          if (account) {
+            busy = true;
+            if (w.FawzDeviceSync && !w.FawzDeviceSync.enabled()) w.FawzDeviceSync.setEnabled(true);
+            account.configure({ enabled: true }).then(function () { return account.signIn({ english: lang() !== 'ar' }); })
+              .then(function () { return w.JawnaXSync && w.JawnaXSync.sync(); }).catch(function () {})
+              .then(function () { busy = false; fromXSync(); });
+            return;
+          }
+          try {
+            sessionStorage.removeItem('jawna.islam.acct.out');
+            sessionStorage.setItem('jawna.cash.return.v1', JSON.stringify({ path: '/islam/settings/', nonce: (w.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)), at: Date.now() }));
+            sessionStorage.setItem('jawna.start.login', '1');
+             
+            if (!localStorage.getItem('fawz_community_language') && lang()) localStorage.setItem('fawz_community_language', lang());
+          } catch (_) {}
+          location.assign('/#login');
+        });
+        
+
+        function xs(method, body, csrf) {
+          var h = { 'X-Requested-With': 'FawzApp' };
+          if (body) { h['Content-Type'] = 'application/json'; if (csrf) h['X-CSRF-Token'] = csrf; }
+          return w.fetch('/api/islam/xsync', { method: method, credentials: 'same-origin', cache: 'no-store', headers: h, body: body ? JSON.stringify(body) : undefined })
+            .then(function (r) { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); });
+        }
+        function signOut() {
+          if (busy) return; busy = true; outBtn.setAttribute('aria-busy', 'true'); outBtn.style.opacity = '.5';
+          var X = w.JawnaXSync, fail = function () {
+            busy = false; outBtn.removeAttribute('aria-busy'); outBtn.style.opacity = '';
+            var msg = T('تعذّر تسجيل الخروج. تحقق من الاتصال وحاول مرة أخرى.', 'Could not sign out. Check your connection and try again.');
+            if (w.JawnaUI && JawnaUI.toast) JawnaUI.toast(msg); else w.alert(msg);
+          };
+          var flush = X && X.sync ? Promise.resolve(X.sync()).catch(function () {}) : Promise.resolve();  
+          flush.then(function () { return xs('GET'); }).then(function (r) {
+            if (!r || r.signedIn !== true) return r;
+            return xs('PUT', { doc: { v: 1, signout: true } }, r.csrf).catch(function () {}).then(function () { return xs('GET'); });
+          }).then(function (r) {
+            if (r && r.signedIn === true) return fail();
+            try { if (X && X.stop) X.stop(); } catch (_) {}
+            save({ in: false });
+            try { sessionStorage.setItem('jawna.islam.acct.out', '1'); } catch (_) {}
+            w.location.reload();
+          }, fail);
+        }
+        outBtn.addEventListener('click', function () {
+          if (busy || !cached().in) return;
+          var ask = { title: T('تسجيل الخروج؟', 'Sign out?'), text: T('يبقى كل شيء على هذا الهاتف. سجّل الدخول مرة أخرى لتعود المزامنة.', 'Everything stays on this phone. Sign in again to sync.'), ok: T('تسجيل الخروج', 'Sign out'), cancel: T('إلغاء', 'Cancel'), destructive: true };
+          if (w.JawnaUI && JawnaUI.confirm) JawnaUI.confirm(ask).then(function (ok) { if (ok) signOut(); });
+          else if (w.confirm(ask.title)) signOut();
+        });
+        w.addEventListener('fawz-account', paint);
+        ['jawna-xsync-status', 'jawna-xsync-ready', 'jawna-xsync-change'].forEach(function (e) { w.addEventListener(e, fromXSync); });
+        w.addEventListener('jawna:i18n-ready', paint);
+        d.addEventListener('DOMContentLoaded', paint);
+        if (w.JawnaSettings && JawnaSettings.on) JawnaSettings.on('ui', paint);
+        paint();
+        try { if (lang() !== 'ar' && lang() !== 'en' && JawnaSettings.whenI18nReady) JawnaSettings.whenI18nReady().then(paint); } catch (_) {}
+      })();
+      </script>
+    </section>
+
+    
+    <section class="j-section">
+      <ul class="j-list has-icons">
+        <li><button class="j-row" type="button" id="r-lang"><span class="j-row__icon" style="--c:var(--j-c-blue)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-globe"/></svg></span><span class="j-row__body"><span class="j-row__title">اللغة</span><span class="j-row__sub" data-no-i18n>Language</span></span><span class="j-row__value" id="v-lang" data-no-i18n>العربية</span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></button></li>
+        <li id="content-tr"><button class="j-row" type="button" id="r-tr"><span class="j-row__icon" style="--c:var(--j-c-teal)"><svg class="ji" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h9M8 3.5v2M5.2 5.5c.9 3.2 3 5.6 5.8 6.8M10.8 5.5c-.8 3.4-3 6-6.3 7.4"/><path d="m12.5 20.5 4-9.5 4 9.5M13.9 17.3h5.2"/></svg></span><span class="j-row__body"><span class="j-row__title">ترجمة المحتوى</span><span class="j-row__sub">التفسير المختصر والأحاديث <span class="j-info" role="button" tabindex="0" aria-label="شرح" data-j-info="ترجمة المحتوى آلية تظهر تحت التفسير والأحاديث، والنص العربي هو المرجع." data-j-info-en="Content translation is automatic and appears under the tafsir and hadith. The Arabic text is the reference."><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-info"/></svg></span></span></span><span class="j-row__value" id="v-tr">بدون</span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></button></li>
+      </ul>
+      
+    </section>
+
+    
+    <section class="j-section" aria-labelledby="h-look">
+      <h2 class="j-section-header" id="h-look">المظهر</h2>
+      <div class="j-card look">
+        <div class="look__modes look__pals" role="radiogroup" aria-label="المظهر" data-i18n-aria="المظهر" id="look-pals" data-no-i18n></div>
+        <label class="look__auto" id="look-auto" hidden><span id="look-auto-l" data-no-i18n>أسود تام في الوضع الداكن</span><input type="checkbox" class="j-switch" id="look-black-auto"></label>
+        
+        <div class="cpal" id="cpal" data-no-i18n>
+          <button type="button" class="cpal__head" id="cpal-on" role="radio" aria-checked="false"><i class="cpal__sw" id="cpal-sw" aria-hidden="true"></i><span class="cpal__t"><b id="cpal-l">لون مخصص</b><small id="cpal-s">اختر أي لون للتطبيق كله</small></span></button>
+          <div class="cpal__body" id="cpal-body" hidden>
+            <div class="cpal__dots" id="cpal-dots"></div>
+            <div class="j-seg cpal__mode" id="cpal-mode"><button type="button" value="light" id="cpal-light">فاتح</button><button type="button" value="dark" id="cpal-dark">داكن</button></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="j-card fzc" id="fzc" data-no-i18n>
+        <div class="fzc__top"><span class="fzc__t" id="fzc-l">حجم الخط</span><output class="fzc__v" id="fzc-v" dir="ltr">100%</output></div>
+        <select id="font-section" class="fawz-section" aria-label="القسم" data-no-i18n></select><div class="fzc__row"><span class="fzc__a" aria-hidden="true">أ</span><input type="range" id="fzc-r" min="85" max="140" step="5" value="100" aria-labelledby="fzc-l"><span class="fzc__A" aria-hidden="true">أ</span></div>
+        <p class="fzc__pv" id="fzc-pv">الحمد لله رب العالمين، والصلاة والسلام على رسول الله</p>
+        <p class="fzc__sub" id="fzc-s">يغيّر حجم النص في كل صفحات التطبيق. خط المصحف له حجمه الخاص في القارئ.</p>
+        <button type="button" class="fzc__reset" id="fzc-reset" hidden>إعادة الحجم الأصلي</button>
+      </div>
+      <style> 
+        .cpal{margin:14px 2px 0;border-top:.5px solid var(--j-separator);padding-top:12px}
+        .cpal__head{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--j-label);text-align:start;cursor:pointer}
+        .cpal__sw{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:conic-gradient(#e53935,#fb8c00,#fdd835,#43a047,#00acc1,#1e88e5,#8e24aa,#e53935);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.22)}
+        .cpal__head[aria-checked="true"] .cpal__sw{box-shadow:0 0 0 2px var(--j-surface),0 0 0 4px var(--j-tint)}
+        .cpal__t{display:flex;flex-direction:column;gap:2px;min-width:0}
+        .cpal__t b{font-size:var(--j-fs-subhead);font-weight:600}
+        .cpal__t small{font-size:var(--j-fs-footnote);color:var(--j-label-2)}
+        .cpal__body{margin-top:12px}
+        .cpal__body[hidden]{display:none}
+        .cpal__dots{display:grid;grid-template-columns:repeat(6,34px);gap:12px 0;justify-content:space-between}
+        .cpal__dot{position:relative;width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.22)}
+        .cpal__dot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--j-surface),0 0 0 4px var(--j-label)}
+        .cpal__any{background:conic-gradient(#e53935,#fb8c00,#fdd835,#43a047,#00acc1,#1e88e5,#8e24aa,#e53935);overflow:hidden}
+        .cpal__any input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+        .cpal__mode{margin-top:12px}
+        .fzc{margin-top:12px}
+        .fzc__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+        .fzc__t{font-size:var(--j-fs-body);font-weight:600}
+        .fzc__v{font-size:var(--j-fs-subhead);font-weight:600;color:var(--j-tint);font-variant-numeric:tabular-nums}
+        .fzc__row{display:flex;align-items:center;gap:10px;margin-top:6px}
+        .fzc__row input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--j-tint)}
+        .fzc__a,.fzc__A{flex:none;min-width:24px;text-align:center;line-height:1;color:var(--j-label-2)}
+        .fzc__a{font-size:16px;font-weight:600} 
+        .fzc__A{font-size:22px}
+        .fzc__pv{margin:6px 0 0;font-size:var(--j-fs-body);line-height:1.6;color:var(--j-label)}
+        .fzc__sub{margin:6px 0 0;font-size:var(--j-fs-footnote);color:var(--j-label-2);line-height:1.5}
+        .fzc__reset{margin-top:10px;min-height:44px;padding:0;border:0;background:none;color:var(--j-tint);font-size:var(--j-fs-subhead);font-weight:600;cursor:pointer}
+        .fzc__reset[hidden]{display:none}
+      </style>
+      <script> (function(){var d=document,$=function(i){return d.getElementById(i);};if(!$('fzc'))return;
+        var DOTS=['#22784e','#0f7c8a','#2563eb','#4f46e5','#7c3aed','#c026d3','#db2777','#dc2626','#ea580c','#b8860b','#8b5a2b'];
+        function S(){return window.JawnaSettings;}function en(){var s=S();try{if(s&&s.lang)return s.lang()==='en';}catch(e){}return /^en/i.test(d.documentElement.getAttribute('lang')||'');}
+        function txt(){var e=en(),L=(S()&&S().lang?S().lang():'ar')||'ar',oth=L!=='ar'&&!e,rtl=/^(ar|fa|ur|ps|sd|ug|ku)$/.test(L),pv=null;if(oth)pv={"tr": "Hamd, âlemlerin Rabbi Allah'a mahsustur.", "id": "Segala puji bagi Allah, Tuhan seluruh alam.", "ms": "Segala puji bagi Allah, Tuhan sekalian alam.", "fr": "Louange à Allah, Seigneur de l’univers.", "de": "Alles Lob gehört Allah, dem Herrn der Welten.", "es": "Alabado sea Allah, Señor de los mundos.", "pt": "Louvado seja Allah, Senhor dos mundos.", "it": "La lode appartiene ad Allah, Signore dei mondi.", "nl": "Alle lof zij Allah, de Heer der werelden.", "ru": "Хвала Аллаху, Господу миров.", "bs": "Hvala Allahu, Gospodaru svjetova.", "sq": "Lavdërimi i takon Allahut, Zotit të botëve.", "az": "Həmd aləmlərin Rəbbi Allaha məxsusdur.", "uz": "Hamd olamlar Robbi Allohgadir.", "ur": "سب تعریف اللہ کے لیے ہے جو تمام جہانوں کا رب ہے۔", "fa": "ستایش از آنِ خداوند، پروردگار جهانیان است.", "hi": "सब प्रशंसा अल्लाह के लिए है, जो सारे संसार का रब है।", "bn": "সমস্ত প্রশংসা আল্লাহর, যিনি সকল জগতের প্রতিপালক।", "zh": "一切赞颂，全归真主，众世界的主。", "sw": "Sifa njema zote ni za Allah, Mola wa walimwengu wote."}[L]||null; $('fzc-l').textContent=e?'Text size':'حجم الخط';$('fzc-pv').textContent=e?'All praise is for Allah, Lord of the worlds':pv||'الحمد لله رب العالمين، والصلاة والسلام على رسول الله';
+          var a=e||(oth&&!rtl)?'A':'أ';d.querySelector('.fzc__a').textContent=a;d.querySelector('.fzc__A').textContent=a;$('cpal-l').textContent=e?'Custom color':'لون مخصص';$('cpal-s').textContent=e?'Pick any color for the whole app':'اختر أي لون للتطبيق كله';$('cpal-light').textContent=e?'Light':'فاتح';$('cpal-dark').textContent=e?'Dark':'داكن';var an=d.querySelector('.cpal__any');if(an)an.setAttribute('aria-label',e?'Any color':'أي لون');}
+         
+        var dots=$('cpal-dots'),mode=$('cpal-mode'),pk=null;
+        function cur(){var C=window.FawzCustomPal,c=C&&C.get();return c||{a:'#22784e',dark:!!(S()&&S().isDark&&S().isDark())};}
+        function isOn(){var s=S();try{return !!(s&&s.palette&&s.palette()==='custom');}catch(e){return false;}}
+        function save(a,dk){var C=window.FawzCustomPal;if(C)C.save(a,dk);drawC();}
+        DOTS.forEach(function(c){var b=d.createElement('button');b.type='button';b.className='cpal__dot';b.style.background=c;b.dataset.c=c;b.setAttribute('aria-label',c);b.addEventListener('click',function(){save(c,cur().dark);});dots.appendChild(b);});
+        var any=d.createElement('label');any.className='cpal__dot cpal__any';pk=d.createElement('input');pk.type='color';pk.value='#22784e';any.appendChild(pk);dots.appendChild(any);
+        pk.addEventListener('input',function(){save(pk.value,cur().dark);});
+        mode.addEventListener('change',function(e){var v=e.detail&&e.detail.value;if(v)save(cur().a,v==='dark');});
+        $('cpal-on').addEventListener('click',function(){var c=cur();save(c.a,c.dark);});
+        function drawC(){var on=isOn(),c=cur();$('cpal-on').setAttribute('aria-checked',String(on));$('cpal-body').hidden=!on;
+          if(on){$('cpal-sw').style.background=c.a;}else $('cpal-sw').style.background='';
+          var known=false;Array.prototype.forEach.call(dots.querySelectorAll('[data-c]'),function(b){var m=on&&b.dataset.c===c.a;if(m)known=true;b.setAttribute('aria-pressed',String(m));});
+          any.setAttribute('aria-pressed',String(on&&!known));if(on&&!known)any.style.boxShadow='0 0 0 2px var(--j-surface),0 0 0 4px var(--j-label)';else any.style.boxShadow='';
+          try{pk.value=c.a;}catch(e){}if(mode.jSet)mode.jSet(c.dark?'dark':'light');}
+        function init(){txt();try{window.JawnaUI&&JawnaUI.wire&&JawnaUI.wire($('cpal'));}catch(e){}drawC();var s=S();if(s&&s.on&&!init.h){init.h=1;s.on('appearance',drawC);s.on('ui',txt);}}
+        addEventListener('storage',function(e){if(e.key==='jawna.custompal')drawC();});
+        if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init();addEventListener('load',function(){txt();drawC();});})();</script>
+      
+      <ul class="j-list" style="margin-top:12px">
+        <li id="app-font-row" data-no-i18n><div class="j-row"><span class="j-row__body"><label class="j-row__title" id="font-each-t" for="font-each-sec"></label><select id="font-each-sec" class="fawz-section"></select><span class="lab-options" role="radiogroup" id="font-each-opts"></span></span></div></li>
+        </ul>
+      <ul class="j-list" id="pf-list" style="margin-top:12px"><li><label class="j-row" for="pf-on"><span class="j-row__body"><span class="j-row__title" id="pf-l" data-no-i18n>تغيير حجم الخط بإصبعين</span><span class="j-row__sub" id="pf-s" data-no-i18n>اقرص الصفحة لتكبير الخط أو تصغيره</span></span><input type="checkbox" class="j-switch" id="pf-on" aria-labelledby="pf-l"></label></li></ul>
+      <script>document.addEventListener('DOMContentLoaded',function(){var c=document.getElementById('pf-on'),en=JawnaSettings.lang()==='en';if(en){document.getElementById('pf-l').textContent='Two-finger text size';document.getElementById('pf-s').textContent='Pinch the page to resize text' ;}try{c.checked=localStorage.getItem('jawna.pinchfont')==='1';}catch(_){}c.addEventListener('change',function(){try{localStorage.setItem('jawna.pinchfont',c.checked?'1':'0');}catch(_){}});});</script>
+    </section>
+
+
+    
+    <section class="j-section" aria-labelledby="h-home" id="home-sec">
+      <h2 class="j-section-header" id="h-home" data-no-i18n>الشاشة الرئيسية</h2>
+      <ul class="j-list"><li><label class="j-row" for="home-nomore"><span class="j-row__body"><span class="j-row__title" id="home-nomore-l" data-no-i18n>كل الأقسام مربعات</span><span class="j-row__sub" id="home-nomore-s" data-no-i18n>القبلة والمساجد والزكاة وغيرها في الرئيسية مباشرة</span></span><input type="checkbox" class="j-switch" id="home-nomore" aria-labelledby="home-nomore-l"></label></li><li><label class="j-row" for="home-start"><span class="j-row__body"><span class="j-row__title" id="home-start-l" data-no-i18n>صفحة البداية</span></span><select class="jt-select" id="home-start" aria-labelledby="home-start-l" data-no-i18n style="font:inherit;color:var(--j-label-2);background:transparent;border:0;text-align:end;max-width:55%;-webkit-appearance:none;appearance:none;padding:6px 0"></select></label></li><li id="r-widgets" hidden><a class="j-row" href="/islam/widgets/"><span class="j-row__icon" style="--c:var(--j-c-indigo)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-grid"/></svg></span><span class="j-row__body"><span class="j-row__title">الودجات</span><span class="j-row__sub">اختر شكل الودجات وصورتك للشاشة الرئيسية</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li><li id="r-widgets-app" data-no-i18n><a class="j-row" href="/islam/download/"><span class="j-row__body"><span class="j-row__title">الودجات متاحة في التطبيق</span><span class="j-row__sub">حمّل المطوع لإضافة ودجات إلى شاشتك الرئيسية</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li></ul>
+    </section>
+    <script> (function(){var c=document.getElementById('home-nomore');if(!c)return; function enNow(){var S=window.JawnaSettings;try{if(S&&S.lang)return S.lang()==='en';}catch(e){}return /^en/i.test(document.documentElement.getAttribute('lang')||'');}
+      function txt(){if(!enNow())return;document.getElementById('h-home').textContent='Home screen';document.getElementById('home-nomore-l').textContent='Every section as a box';document.getElementById('home-nomore-s').textContent='Qibla, Mosques, Zakat and more right on Home' ;}
+      txt();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',txt);addEventListener('load',txt);
+      try{c.checked=localStorage.getItem('jawna.home.nomore')==='1';}catch(e){}
+      c.addEventListener('change',function(){try{if(c.checked)localStorage.setItem('jawna.home.nomore','1');else localStorage.removeItem('jawna.home.nomore');}catch(e){}});})();</script>
+
+    <script> document.addEventListener('DOMContentLoaded',function(){var s=document.getElementById('home-start'),J=window.JawnaTabs,S=window.JawnaSettings;if(!s)return;var en=false;try{en=!!(S&&S.lang&&S.lang()==='en');}catch(e){}
+      if(en)document.getElementById('home-start-l').textContent='Start page';
+      var items=[{id:'home',label:en?'Menu':'القائمة'}];try{if(J&&J.menuItems)items=items.concat(J.menuItems(),J.menuItems('more'));}catch(e){}
+      var cur='home';try{cur=localStorage.getItem('fawz.start')||'home';}catch(e){}if(!items.some(function(m){return m.id===cur;}))cur='home';
+      s.textContent='';items.forEach(function(m){var o=document.createElement('option');o.value=m.id;o.textContent=m.label;if(m.id===cur)o.setAttribute('selected','');s.appendChild(o);});s.value=cur; 
+      s.addEventListener('change',function(){try{if(s.value==='home')localStorage.removeItem('fawz.start');else localStorage.setItem('fawz.start',s.value);}catch(e){}});});</script>
+    <style> #q-end,#home-start{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 4.5 6 2l2.5 2.5M3.5 7.5 6 10l2.5-2.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:12px!important;background-position:right center!important;padding-inline-end:18px!important}[dir=rtl] #q-end,[dir=rtl] #home-start{background-position:left center!important} #language-app,#language-content{font:inherit;color:var(--j-label-2);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 4.5 6 2l2.5 2.5M3.5 7.5 6 10l2.5-2.5'/%3E%3C/svg%3E") no-repeat right center/12px;border:0;border-radius:0;text-align:end;text-align-last:end;max-width:58%;-webkit-appearance:none;appearance:none;padding:6px 18px 6px 0;min-height:36px}[dir=rtl] #language-app,[dir=rtl] #language-content{background-position:left center;padding:6px 0 6px 18px}#language-content:disabled{opacity:.5}</style>
+    
+    <section class="j-section" aria-labelledby="h-qread" id="qread-sec">
+      <h2 class="j-section-header" id="h-qread" data-no-i18n>القرآن</h2>
+      <ul class="j-list"><li><label class="j-row" for="q-end"><span class="j-row__body"><span class="j-row__title" id="q-end-l" data-no-i18n>تتابع القراءة</span></span><select class="jt-select" id="q-end" aria-labelledby="q-end-l" data-no-i18n style="font:inherit;color:var(--j-label-2);background:transparent;border:0;text-align:end;max-width:60%;-webkit-appearance:none;appearance:none;padding:6px 0"><option value="stop">التوقف عند نهاية السورة</option><option value="flow">متابعة القراءة</option><option value="juz">التوقف عند نهاية الجزء</option></select></label></li></ul>
+    </section>
+    <script> (function(){var s=document.getElementById('q-end');if(!s)return;function en(){var S=window.JawnaSettings;try{if(S&&S.lang)return S.lang()==='en';}catch(e){}return /^en/i.test(document.documentElement.getAttribute('lang')||'');}
+      function txt(){if(!en())return;document.getElementById('h-qread').textContent='Quran';document.getElementById('q-end-l').textContent='Reading flow';s.options[0].textContent='Stop at surah end';s.options[1].textContent='Keep reading';s.options[2].textContent='Stop at juz end'; }
+      txt();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',txt);
+      try{var v=localStorage.getItem('jawna.quran.surahEnd');s.value=v==='flow'||v==='juz'?v:'stop';}catch(e){}
+       
+      var cv;function fit(){['q-end','home-start'].forEach(function(id){var x=document.getElementById(id);if(!x||!x.options.length)return;x.style.fontSize='';var cs=getComputedStyle(x),w=x.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(!(w>0))return;try{cv=cv||document.createElement('canvas').getContext('2d');}catch(e){return;}var fs=parseFloat(cs.fontSize);cv.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;var o=x.options[x.selectedIndex]||x.options[0],tw=cv.measureText(String(o.textContent||'').trim()).width*1.04;if(tw>w)x.style.fontSize=Math.max(fs*.75,Math.floor(fs*w/tw*4)/4)+'px';});}
+      function fitSoon(){setTimeout(fit,60);}window.addEventListener('load',fitSoon);window.addEventListener('resize',fitSoon);window.addEventListener('jawna:i18n-ready',fitSoon);document.addEventListener('change',function(e){if(e.target&&(e.target.id==='q-end'||e.target.id==='home-start'))fitSoon();});try{if(window.JawnaSettings&&JawnaSettings.whenI18nReady)JawnaSettings.whenI18nReady().then(fitSoon);}catch(e){}
+      s.addEventListener('change',function(){try{localStorage.setItem('jawna.quran.surahEnd',s.value);}catch(e){}});})();</script>
+    
+
+    <section class="j-section" aria-labelledby="h-quick" id="quick-sec">
+      <h2 class="j-section-header" id="h-quick" data-no-i18n data-ar="الأداء" data-en="Performance">الأداء</h2>
+      <ul class="j-list"><li><label class="j-row"><span class="j-row__body"><span class="j-row__title" data-ar="الوضع السريع" data-en="Quick mode" data-no-i18n>الوضع السريع</span><span class="j-row__sub" data-ar="حركة أقل ومؤثرات أخف" data-en="Less motion, lighter effects" data-no-i18n>حركة أقل ومؤثرات أخف</span></span><input id="quick-switch" type="checkbox" class="j-switch" role="switch" aria-label="الوضع السريع"></label></li></ul>
+    </section>
+
+    <div id="jt-editor"></div>
+
+    
+    <section class="j-section" aria-labelledby="h-prayer">
+      <h2 class="j-section-header" id="h-prayer">مواقيت الصلاة</h2>
+      <div class="j-card preview" id="preview" aria-live="polite"></div>
+      <ul class="j-list has-icons">
+        <li><button class="j-row" type="button" id="r-place"><span class="j-row__icon" style="--c:var(--j-c-blue)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-location-arrow"/></svg></span><span class="j-row__body"><span class="j-row__title">الموقع</span></span><span class="j-row__value" id="v-place">الإمارات</span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></button></li>
+        <li><button class="j-row" type="button" id="r-other-cities"><span class="j-row__icon" style="--c:var(--j-c-blue)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-location"/></svg></span><span class="j-row__body"><span class="j-row__title">مدن أخرى</span></span><span class="j-row__value" id="v-other-cities" dir="ltr"></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></button></li>
+        <li><button class="j-row" type="button" id="r-method"><span class="j-row__icon" style="--c:var(--j-c-emerald)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-mosque"/></svg></span><span class="j-row__body"><span class="j-row__title">طريقة الحساب</span></span><span class="j-row__value" id="v-method">دبي</span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></button></li>
+        <li><div class="j-row j-row--stack"><span class="j-row__icon" style="--c:var(--j-c-orange)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-asr"/></svg></span><span class="j-row__body"><span class="j-row__title" id="l-madhab">حساب العصر</span>
+          <div class="j-seg" id="s-madhab" aria-labelledby="l-madhab"><button value="shafi">الجمهور</button><button value="hanafi">الحنفي</button></div></span></div></li>
+        <li><button class="j-row" type="button" id="r-highlat"><span class="j-row__icon" style="--c:var(--j-c-indigo)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-globe"/></svg></span><span class="j-row__body"><span class="j-row__title">خطوط العرض العالية</span></span><span class="j-row__value" id="v-highlat">تلقائي</span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></button></li>
+        <li><div class="j-row j-row--stack"><span class="j-row__icon" style="--c:var(--j-c-blue)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-calendar-moon"/></svg></span><span class="j-row__body"><span class="j-row__title" id="l-hijri-adjust">تعديل التاريخ الهجري</span><span class="j-row__sub" id="hijri-preview" aria-live="polite"></span><div class="j-seg" id="s-hijri-adjust" aria-labelledby="l-hijri-adjust"><button value="-2"><bdi>-2</bdi></button><button value="-1"><bdi>-1</bdi></button><button value="0">0</button><button value="1"><bdi>+1</bdi></button><button value="2"><bdi>+2</bdi></button></div></span></div></li>
+        <li><button class="j-row" type="button" id="r-adjust"><span class="j-row__icon" style="--c:var(--j-c-teal)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-sliders"/></svg></span><span class="j-row__body"><span class="j-row__title">تعديل الأوقات يدويًا</span></span><span class="j-row__value" id="v-adjust">بدون</span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></button></li>
+        <li><div class="j-row j-row--stack"><span class="j-row__icon" style="--c:var(--j-c-gray)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-clock"/></svg></span><span class="j-row__body"><span class="j-row__title" id="l-clock">تنسيق الوقت</span>
+          <div class="j-seg" id="s-clock" aria-labelledby="l-clock"><button value="auto">تلقائي</button><button value="12">١٢ ساعة</button><button value="24">٢٤ ساعة</button></div></span></div></li>
+        <li><div class="j-row j-row--stack"><span class="j-row__icon" style="--c:var(--j-c-purple)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-grid"/></svg></span><span class="j-row__body"><span class="j-row__title" id="l-plook">طريقة العرض</span>
+          <div class="j-seg" id="s-plook" aria-labelledby="l-plook"><button value="strip">أفقي</button><button value="list">عمودي</button></div></span></div></li>
+      </ul>
+      <p class="j-section-footer">تُحسب المواقيت على جهازك بمكتبة Adhan، ولا يُرسل موقعك إلى أي خادم.</p>
+    </section>
+
+    
+    <section class="j-section" aria-labelledby="h-adhkar-tap" data-no-i18n>
+      <h2 class="j-section-header" id="h-adhkar-tap">الأذكار</h2>
+      <ul class="j-list"><li><button class="j-row" type="button" data-adhkar-reader><span class="j-row__body"><span class="j-row__title" data-reader-label>القارئ</span><span class="j-row__sub" data-reader-value></span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></button></li><li><div class="j-row j-row--stack"><span class="j-row__body"><span class="j-row__title" id="l-adhkar-tap">العدّ بالنقر</span><div class="j-seg" id="s-adhkar-tap" aria-labelledby="l-adhkar-tap"><button value="screen" aria-checked="true">كامل الشاشة</button><button value="counter">العداد فقط</button></div></span></div></li></ul>
+    </section>
+    
+    <section class="j-section" aria-labelledby="h-notif">
+      <h2 class="j-section-header" id="h-notif">الإشعارات</h2>
+      <ul class="j-list has-icons">
+        <li><a class="j-row" href="/islam/reminders/"><span class="j-row__icon" style="--c:var(--j-c-red)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-bell"/></svg></span><span class="j-row__body"><span class="j-row__title">التذكيرات</span><span class="j-row__sub">الأذكار، الورد، الكهف، الصيام</span></span><span class="j-row__value" id="v-rem"></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li>
+        <li><a class="j-row" href="/islam/alarm/"><span class="j-row__icon" style="--c:var(--j-c-orange)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-alarm"/></svg></span><span class="j-row__body"><span class="j-row__title">الأذان والمنبّه</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li>
+        
+      </ul>
+    </section>
+
+    
+    <section class="j-section" id="fblk-sec" hidden data-no-i18n>
+      <h2 class="j-section-header" id="fblk-h">حماية التصفح</h2>
+      <ul class="j-list has-icons"><li><button class="j-row" type="button" id="fblk-row"><span class="j-row__icon" style="--c:var(--j-c-green)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-shield"/></svg></span><span class="j-row__body"><span class="j-row__title" id="fblk-t">حجب المواقع الإباحية</span></span><span class="j-row__value" id="fblk-v"></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></button></li></ul>
+    </section>
+    <style id="fawz-blocker-css">
+      .dns-pictures{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;overscroll-behavior-x:contain}
+      .dns-picture{flex:0 0 216px;margin:0;scroll-snap-align:center}.dns-picture figcaption{margin:0 4px 6px;color:var(--j-label);font-size:var(--j-fs-subhead);font-weight:700}
+      .dns-phone{height:240px;border:3px solid #353538;border-radius:25px;background:#f2f2f7;color:#111;overflow:hidden;font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Arabic",system-ui,sans-serif;box-shadow:0 3px 9px #0002}
+      .dns-status{display:flex;align-items:center;justify-content:space-between;height:32px;padding:0 14px;direction:ltr;font-size:10px}.dns-status i{width:65px;height:17px;background:#181818;border-radius:12px}
+      .dns-nav{position:relative;display:flex;align-items:center;justify-content:center;min-height:58px;padding:5px 24px;text-align:center;background:#fafafa;font-size:14px}.dns-nav>span{position:absolute;right:10px;color:#007aff;font-size:26px;transform:rotate(180deg)}
+      .dns-rows{margin:16px 9px;border-radius:10px;background:#fff}.dns-rows>div{padding:10px 9px;font-size:12px}.dns-tap{display:flex;align-items:center;justify-content:space-between;gap:6px;border:2px solid #007aff;border-radius:8px;background:#007aff12}.dns-tap>span{color:#007aff;font-size:20px}
+
+      .fblk-on{color:var(--j-c-green,#34c759)!important;font-weight:600}
+      .fblk p{margin:0 4px 10px;color:var(--j-label-2,var(--j-secondary));font-size:var(--j-fs-subhead,.9375rem);line-height:1.5}
+      .fblk ol{margin:0 0 12px;padding-inline-start:22px;line-height:1.6;font-size:var(--j-fs-subhead,.9375rem)}
+      .fblk ol li{margin-bottom:6px}
+      .fblk__state{display:flex;align-items:center;gap:8px;margin:0 4px 12px;font-weight:600}
+      .fblk__state .ji{width:20px;height:20px}
+      .fblk__host{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,monospace;font-size:.85em}
+      .fblk__btns{display:grid;gap:8px;margin:0 0 14px}
+      .fblk .j-list{margin:0 0 12px}
+      .fblk__small{font-size:var(--j-fs-footnote,.8125rem)!important}
+      .fblk__h{margin:6px 4px 8px;font-size:var(--j-fs-headline,1.0625rem);font-weight:600}  
+      .fblk__hint{margin:-4px 4px 14px;color:var(--j-label-2,rgba(235,235,245,.6));font-size:var(--j-fs-subhead,.9375rem)}  
+      .fblk__more{margin:0 0 12px}.fblk__more>summary{cursor:pointer;padding:10px 4px;color:var(--j-tint,#d4a73a);font-weight:600;list-style:none}.fblk__more>summary::-webkit-details-marker{display:none}
+      .fblk__sep{height:1px;background:var(--j-separator,rgba(60,60,67,.29));margin:18px 0 14px}
+    </style>
+    <script id="fawz-blocker-js">
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var C = window.Capacitor, S = window.JawnaSettings, UI = window.JawnaUI || {}, sec = document.getElementById('fblk-sec');
+      if (!sec || !C || !C.isNativePlatform || !C.isNativePlatform() || !C.isPluginAvailable || !C.isPluginAvailable('FawzBlocker')) return;
+      var P = C.Plugins.FawzBlocker; if (!P || !P.getState) return;
+      var IOS = C.getPlatform && C.getPlatform() === 'ios';
+       
+      var D = (IOS && C.isPluginAvailable('FawzDns') && C.Plugins.FawzDns && C.Plugins.FawzDns.status) ? C.Plugins.FawzDns : null, dns = null;
+      var $ = function (id) { return document.getElementById(id); };
+      var EN = function () { try { return !!(S && S.lang && S.lang() === 'en'); } catch (e) { return false; } };
+      var T = function (a, e) { return EN() ? e : a; };
+      var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var ico = function (n) { return '<svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-' + n + '"/></svg>'; };
+      var DNS = [
+        { id: 'adguard', host: 'family.adguard-dns.com', ar: 'AdGuard العائلي', en: 'AdGuard Family', sub: ['موصى به: يحجب الإباحية والإعلانات ويفرض البحث الآمن', 'Recommended: blocks adult sites and ads, forces SafeSearch'] },
+        { id: 'cloudflare', host: 'family.cloudflare-dns.com', ar: 'Cloudflare للعائلات', en: 'Cloudflare for Families', sub: ['سريع، يحجب الإباحية والبرمجيات الضارة', 'Fast, blocks adult sites and malware'] },
+        { id: 'cleanbrowsing', host: 'family-filter-dns.cleanbrowsing.org', ar: 'CleanBrowsing العائلي', en: 'CleanBrowsing Family', sub: ['الأشد: يفرض البحث الآمن ويحجب البروكسي', 'Strictest: forces SafeSearch, blocks proxies'] }
+      ];
+      var KEY = 'fawz.blocker.dns', st = null, sh = null;
+      var pickDns = function () { var k = ''; try { k = localStorage.getItem(KEY) || ''; } catch (e) {} return DNS.filter(function (d) { return d.id === k; })[0] || DNS[0]; };
+      function haptic() { try { UI.haptic && UI.haptic(); } catch (e) {} }
+      function toast(a, e, icon) { try { UI.toast && UI.toast(T(a, e), { icon: icon || 'check-circle' }); } catch (x) {} }
+
+      function rowText() {
+        $('fblk-h').textContent = T('حماية التصفح', 'Browsing protection');
+        $('fblk-t').textContent = IOS ? (window.__fblkAds ? T('حجب الإباحية والإعلانات', 'Block adult & ads') : T('حجب الإباحية والقمار', 'Block adult & gambling'))   : T('حجب المواقع الإباحية', 'Block adult sites');
+        var v = $('fblk-v');
+        var anyOn = !!((st && st.enabled) || (dns && dns.enabled));
+        v.textContent = (!st && !dns) ? '' : anyOn ? T('مفعّلة', 'On') : T('غير مفعّلة', 'Off');
+        v.classList.toggle('fblk-on', anyOn);
+      }
+      (function () { try { var C = window.Capacitor, A = C && C.Plugins && C.Plugins.App; if (A && A.getInfo) A.getInfo().then(function (i) { if (parseInt(i && i.build, 10) >= 14) { window.__fblkAds = 1; try { rowText(); } catch (e) {} } }, function () {}); } catch (e) {} })();  
+      function stateHtml() {
+        if (!st) return '';
+        if (st.enabled) return '<div class="fblk__state fblk-on">' + ico('check-circle-fill') + '<span>' + esc(IOS ? T('مفعّلة في Safari', 'On in Safari')
+          : T('مفعّلة عبر ', 'On via ')) + (IOS ? '' : '<span class="fblk__host">' + esc(st.server) + '</span>') + '</span></div>';
+        if (!IOS && st.offline) return '<div class="fblk__state">' + ico('wifi-off') + '<span>' + esc(T('لا يوجد اتصال الآن، تعذّر فحص الحالة', 'No connection now, could not check')) + '</span></div>';
+        if (!IOS && st.privateDns && st.server) return '<div class="fblk__state">' + ico('warning') + '<span>' + esc(T('يعمل DNS خاص لكنه ليس فلترًا عائليًا: ', 'Private DNS is on but is not a family filter: ')) + '<span class="fblk__host">' + esc(st.server) + '</span></span></div>';
+        return '<div class="fblk__state">' + ico('info') + '<span>' + esc(T('غير مفعّلة بعد', 'Not on yet')) + '</span></div>';
+      }
+      function safariOk() { return !!(st && st.supported !== false); }
+      function dnsOk() { return !!(D && dns && dns.supported); }
+       
+      function state(on, a, e, icon) { return '<div class="fblk__state' + (on ? ' fblk-on' : '') + '">' + ico(icon || (on ? 'check-circle-fill' : 'info')) + '<span>' + esc(T(a, e)) + '</span></div>'; }
+      function big(id, a, e, gray) { return '<button type="button" class="j-btn j-btn--block ' + (gray ? 'j-btn--gray' : 'j-btn--primary') + '" id="' + id + '">' + esc(T(a, e)) + '</button>'; }
+      function hint(a, e) { return '<p class="fblk__hint">' + esc(T(a, e)) + '</p>'; }
+      function filters() { return ''; }  
+      function filtersOld() {
+        var cur = pickDns();
+        return '<details class="fblk__more"><summary>' + esc(T('الفلتر: ', 'Filter: ') + T(cur.ar, cur.en)) + '</summary><ul class="j-list" role="radiogroup" aria-label="' + esc(T('الفلتر', 'Filter')) + '">' + DNS.map(function (d) {
+          return '<li><button type="button" class="j-row" role="radio" data-dns="' + d.id + '" aria-checked="' + (d.id === cur.id) + '">' +
+            '<span class="j-row__body"><span class="j-row__title">' + esc(T(d.ar, d.en)) + '</span><span class="j-row__sub">' + esc(T(d.sub[0], d.sub[1])) + '</span></span>' +
+            ico('check').replace('class="ji"', 'class="ji j-row__check"') + '</button></li>';
+        }).join('') + '</ul></details>';
+      }
+      var PRIV = ['المطوع لا يرى المواقع التي تزورها. بلا VPN.', 'Al Mutawwa never sees the sites you visit. No VPN.'];
+      function iosBody() { return dnsOk() ? iosDnsPart() : iosSafariPart(); }
+      function dnsPictures() {
+        if (!IOS || !window.JawnaLab || !JawnaLab.on('dnspics')) return '';
+        var steps = [
+          ['الإعدادات', 'عام', 'الشاشة والسطوع'],
+          ['عام', 'الشبكات الافتراضية وإدارة الأجهزة', 'نقل أو إعادة تعيين iPhone'],
+          ['الشبكات الافتراضية وإدارة الأجهزة', 'DNS', 'VPN'],
+          ['DNS', 'حماية التصفح - المطوع', 'تلقائي']
+        ];
+        return '<h3 class="fblk__h">' + esc(T('الخطوات على آيفون', 'Steps on iPhone')) + '</h3><p class="fblk__small">' + esc(T('اسحب لرؤية الخطوات، واختر الصف المحدد في كل شاشة.', 'Swipe through the steps and tap the highlighted row on each screen.')) + '</p><div class="dns-pictures" role="region" aria-label="' + esc(T('خطوات إعداد DNS', 'DNS setup steps')) + '" tabindex="0">' + steps.map(function (step, i) {
+          var num = EN() ? String(i + 1) : String(i + 1).replace(/\d/g, function (n) { return '٠١٢٣٤٥٦٧٨٩'[n]; });
+          return '<figure class="dns-picture"><figcaption>' + esc(T('الخطوة ', 'Step ') + num) + '</figcaption><div class="dns-phone" lang="ar" dir="rtl" aria-label="' + esc(step[0] + '، اختر ' + step[1]) + '"><div class="dns-status" aria-hidden="true"><b>٩:٤١</b><i></i><span>▰</span></div><div class="dns-nav"><span aria-hidden="true">‹</span><b>' + esc(step[0]) + '</b></div><div class="dns-rows"><div>' + esc(step[2]) + '</div><div class="dns-tap"><b>' + esc(step[1]) + '</b><span aria-hidden="true">' + (i === 3 ? '✓' : '‹') + '</span></div></div></div></figure>';
+        }).join('') + '</div>';
+      }
+      function iosDnsPart() {
+        var cur = pickDns(), on = !!dns.enabled, inst = !!dns.installed, other = inst && dns.profile && dns.profile !== cur.id, out = '';
+        if (on && !other) out = state(true, 'مفعّلة في كل التطبيقات', 'On in every app') + '<div class="fblk__btns">' + big('fdns-remove', 'إيقاف', 'Turn off', true) + '</div>';
+        else if (inst && !other) out = state(false, 'بقيت خطوة واحدة', 'One step left') + '<div class="fblk__btns">' + big('fblk-open', 'افتح الإعدادات', 'Open Settings') + '</div>' +
+          hint('الإعدادات ← عام ← الشبكات الافتراضية وإدارة الأجهزة ← DNS ← «حماية التصفح - المطوع»', 'Settings › General › VPN & Device Management › DNS › “حماية التصفح - المطوع”') +
+          '<div class="fblk__btns">' + big('fdns-remove', 'إزالة', 'Remove', true) + '</div>';
+        else out = state(false, other ? 'فلتر آخر مثبّت' : 'غير مفعّلة', other ? 'Another filter is installed' : 'Off') + '<div class="fblk__btns">' + big('fdns-install', other ? 'استخدم هذا الفلتر' : 'شغّل الحماية', other ? 'Use this filter' : 'Turn on') + '</div>' +
+          hint('يحجب الإباحية في كل التطبيقات والمتصفحات.', 'Blocks adult sites in every app and browser.');
+        return out + dnsPictures() + filters() + '<p class="fblk__small">' + esc(T(PRIV[0], PRIV[1])) + '</p>';
+      }
+      function iosSafariPart() {
+        var on = !!(st && st.enabled);
+        return (on ? state(true, 'مفعّلة في Safari', 'On in Safari') : state(false, 'غير مفعّلة', 'Off')) +
+          '<div class="fblk__btns">' + big('fblk-open', 'افتح الإعدادات', 'Open Settings', on) + '</div>' +
+          (on ? '' : hint('Safari ← الإضافات ← «حماية التصفح - المطوع» ← تشغيل', 'Safari › Extensions › “حماية التصفح - المطوع” › On')) +
+          '<p class="fblk__small">' + esc(T('يعمل في Safari فقط. ' + PRIV[0], 'Safari only. ' + PRIV[1])) + '</p>';
+      }
+      function androidBody() {
+        if (st && !st.supported) return '<p>' + esc(T('تحتاج هذه الميزة أندرويد 9 أو أحدث.', 'This needs Android 9 or newer.')) + '</p>';
+        var on = !!(st && st.enabled), cur = pickDns();
+        var top = on ? state(true, 'مفعّلة في كل التطبيقات', 'On in every app') : (st && st.offline) ? state(false, 'لا اتصال، تعذّر الفحص', 'No connection, could not check', 'wifi-off')
+          : (st && st.privateDns && st.server) ? state(false, 'DNS خاص آخر يعمل', 'Another Private DNS is on', 'warning') : state(false, 'غير مفعّلة', 'Off');
+        return top + '<div class="fblk__btns">' + big('fblk-copy', on ? 'افتح الإعدادات' : 'شغّل الحماية', on ? 'Open Settings' : 'Turn on', on) + '</div>' +
+          hint(on ? 'لإيقافها: DNS الخاص ← تلقائي' : 'DNS الخاص ← اسم المضيف ← الصق ← حفظ', on ? 'To stop: Private DNS › Automatic' : 'Private DNS › Hostname › Paste › Save') +
+          '<p><span class="fblk__host" id="fblk-host">' + esc(cur.host) + '</span></p>' + filters() +
+          '<p class="fblk__small">' + esc(T(PRIV[0], PRIV[1])) + '</p>';
+      }
+        function openSet() { return (IOS && dnsOk() && D.openSettings ? D.openSettings({ dns: true }).catch(function () { return P.openSettings(); }) : P.openSettings()).catch(function () {}); }
+      function wireSheet() {
+        if (!sh) return;
+        var b = sh.body;
+        var open = b.querySelector('#fblk-open');
+        if (open) open.addEventListener('click', function () { haptic(); openSet(); });
+        var copy = b.querySelector('#fblk-copy');
+        if (copy) copy.addEventListener('click', function () {
+          var host = pickDns().host; haptic();
+          var fallback = function () { try { return navigator.clipboard.writeText(host).then(function () { toast('نُسخ الاسم، الصقه', 'Name copied, paste it'); P.openSettings().catch(function () {}); }); } catch (e) { return Promise.reject(e); } };
+          P.copyHost({ host: host }).then(function (r) { if (!r || !r.systemToast) toast('نُسخ الاسم، الصقه', 'Name copied, paste it'); setTimeout(function () { P.openSettings().catch(function () {}); }, 500); }).catch(function () { fallback().catch(function () { toast('تعذّر النسخ، انسخ الاسم يدويًا', 'Could not copy, copy the name by hand', 'warning'); }); });
+        });
+        var ins = b.querySelector('#fdns-install');
+        if (ins && D) ins.addEventListener('click', function () {
+          haptic(); ins.disabled = true;
+          D.install({ profile: pickDns().id, transport: 'doh' }).then(function (r) {
+            if (r) dns = r; rowText(); fill(); toast('اختر «حماية التصفح - المطوع» في صفحة DNS', 'Pick “حماية التصفح - المطوع” on the DNS page'); setTimeout(openSet, 700);
+          }).catch(function (e) {
+            ins.disabled = false;
+            if (e && e.code === 'entitlement') toast('هذه النسخة لا تدعمها بعد', 'This version does not support it yet', 'warning');
+            else toast('تعذّر التثبيت، حاول مرة أخرى', 'Could not install, try again', 'warning');
+          });
+        });
+        var rm = b.querySelector('#fdns-remove');
+        if (rm && D) rm.addEventListener('click', function () {
+          haptic(); rm.disabled = true;
+          D.remove().then(function () { toast('أُوقفت الحماية', 'Protection off'); return refresh(); }).catch(function () { rm.disabled = false; toast('تعذّرت الإزالة', 'Could not remove', 'warning'); });
+        });
+        b.querySelectorAll('[data-dns]').forEach(function (x) {
+          x.addEventListener('click', function () { try { localStorage.setItem(KEY, x.dataset.dns); } catch (e) {} haptic(); fill(); });
+        });
+      }
+      function fill() { if (!sh) return; sh.body.innerHTML = '<div class="fblk">' + (IOS ? iosBody() : androidBody()) + '</div>'; wireSheet(); }
+      function refresh() {
+        var pa = P.getState().then(function (r) { st = r || null; }, function () { st = null; });
+        var pb = D ? D.status().then(function (r) { dns = r || null; }, function () { dns = null; }) : Promise.resolve();
+        return Promise.all([pa, pb]).then(function () {
+          var show = IOS ? (safariOk() || dnsOk()) : !!st;
+          if (!show) { sec.hidden = true; return; }
+          sec.hidden = false; rowText(); fill();
+        }).catch(function () {});
+      }
+      $('fblk-row').addEventListener('click', function () {
+        if (!UI.sheet) return; haptic();
+        sh = UI.sheet({ title: T('حماية التصفح', 'Browsing protection'), body: '', detents: ['large'], onClose: function () { sh = null; } });
+        fill(); refresh();
+      });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+      if (S && S.on) S.on('*', function () { if (st) { rowText(); fill(); } });
+      refresh();
+    });
+    </script>
+    
+
+    
+    <section class="j-section" aria-labelledby="h-more" id="more-tools">
+      <h2 class="j-section-header" id="h-more">المزيد</h2>
+      <ul class="j-list has-icons">
+        <li><a class="j-row" href="/islam/calendar/"><span class="j-row__icon" style="--c:var(--j-c-teal)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-calendar-moon"/></svg></span><span class="j-row__body"><span class="j-row__title">التقويم الهجري</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li>
+        <li><a class="j-row" href="/islam/today/"><span class="j-row__icon" style="--c:var(--j-c-orange)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-sun"/></svg></span><span class="j-row__body"><span class="j-row__title">اليوم</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li>
+        <li><a class="j-row" href="/islam/zakat/"><span class="j-row__icon" style="--c:var(--j-c-gold)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-wallet"/></svg></span><span class="j-row__body"><span class="j-row__title">حاسبة الزكاة</span><span class="j-row__sub">المال والذهب والفضة</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li>
+        <li><a class="j-row" href="/islam/inspire/"><span class="j-row__icon" style="--c:var(--j-c-pink)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-sparkles"/></svg></span><span class="j-row__body"><span class="j-row__title">إلهام</span><span class="j-row__sub">بطاقات جميلة للمشاركة</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li>
+      </ul>
+    </section>
+
+    
+    <section class="j-section" id="downloads-entry" hidden><ul class="j-list has-icons"><li><a class="j-row" id="r-downloads" href="/islam/settings/downloads/"><span class="j-row__icon" style="--c:var(--j-c-green)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-download"/></svg></span><span class="j-row__body"><span class="j-row__title" id="downloads-label" data-no-i18n>التنزيلات</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li></ul></section>
+
+    
+
+    
+    <section class="j-section">
+      <ul class="j-list has-icons">
+        <li><a class="j-row" href="/islam/about/#privacy"><span class="j-row__icon" style="--c:var(--j-c-indigo)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-shield"/></svg></span><span class="j-row__body"><span class="j-row__title">الخصوصية</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li>
+      </ul>
+    </section>
+<section class="j-section" id="native-alert-settings" data-native-settings data-no-i18n hidden>
+<h2 class="j-section-header" data-ar="الإشعارات" data-en="Notifications">الإشعارات</h2>
+<ul class="j-list">
+<li><a class="j-row" id="alert-setup-entry" data-no-i18n hidden href="/islam/settings/alerts/"><span class="j-row__icon" style="--c:var(--j-c-emerald)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-bell"/></svg></span><span class="j-row__body"><span class="j-row__title">إعداد التنبيهات</span><span class="j-row__sub">الأذونات واختبار الأذان</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li>
+
+        <li id="quick-controls-row" data-native-settings data-no-i18n hidden><div class="j-row"><span class="j-row__body"><span class="j-row__title" data-ar="أزرار سريعة" data-en="Quick controls">أزرار سريعة</span><span class="j-row__sub" id="quick-controls-help"></span></span></div></li>
+        <li id="alarm-access-row" data-native-settings data-no-i18n hidden><button class="j-row" type="button" id="alarm-access"><span class="j-row__body"><span class="j-row__title" data-ar="السماح بالمنبّه" data-en="Alarm access">السماح بالمنبّه</span><span class="j-row__sub" id="alarm-access-help"></span></span></button></li>
+
+</ul>
+</section>
+<section class="j-section" id="car-settings" data-native-settings data-no-i18n hidden>
+<h2 class="j-section-header" data-ar="أندرويد أوتو" data-en="Android Auto">أندرويد أوتو</h2>
+<ul class="j-list">
+<li id="car-on-row" hidden><label class="j-row" for="car-on"><span class="j-row__body"><span class="j-row__title" data-ar="وضع السيارة الذكي" data-en="Smart car mode" data-no-i18n>وضع السيارة الذكي</span><span class="j-row__sub" data-ar="عند الاتصال بالسيارة: ترحيب، دعاء السفر، ثم يكمل القرآن" data-en="When the phone connects to the car: greeting, travel dua, then the Quran continues" data-no-i18n>عند الاتصال بالسيارة: ترحيب، دعاء السفر، ثم يكمل القرآن</span></span><input id="car-on" type="checkbox" class="j-switch" data-car-key="on"></label></li>
+<li id="car-name-row" hidden><label class="j-row j-row--stack" for="car-name"><span class="j-row__body"><span class="j-row__title" data-ar="اسمك للترحيب" data-en="Your name for the greeting" data-no-i18n>اسمك للترحيب</span><input id="car-name" type="text" maxlength="40" autocomplete="given-name" style="font:inherit;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--j-separator,#444);background:transparent;color:inherit"></span></label></li>
+<li id="car-greet-row" hidden><label class="j-row" for="car-greet"><span class="j-row__body"><span class="j-row__title" data-ar="ترحيب بالاسم" data-en="Greeting with your name" data-no-i18n>ترحيب بالاسم</span></span><input id="car-greet" type="checkbox" class="j-switch" data-car-key="greet"></label></li>
+<li id="car-dua-row" hidden><label class="j-row" for="car-dua"><span class="j-row__body"><span class="j-row__title" data-ar="دعاء السفر عند التشغيل" data-en="Travel dua on start" data-no-i18n>دعاء السفر عند التشغيل</span><span class="j-row__sub" data-ar="بصوت أحمد النفيس" data-en="Voice: Ahmad Al-Nufais" data-no-i18n>بصوت أحمد النفيس</span></span><input id="car-dua" type="checkbox" class="j-switch" data-car-key="dua"></label></li>
+<li id="car-resume-row" hidden><label class="j-row" for="car-resume"><span class="j-row__body"><span class="j-row__title" data-ar="متابعة القرآن من آخر موضع" data-en="Continue Quran where you stopped" data-no-i18n>متابعة القرآن من آخر موضع</span></span><input id="car-resume" type="checkbox" class="j-switch" data-car-key="resume"></label></li>
+<li id="car-prayers-row" hidden><label class="j-row" for="car-prayers"><span class="j-row__body"><span class="j-row__title" data-ar="أوقات الصلاة بالصوت" data-en="Spoken prayer times" data-no-i18n>أوقات الصلاة بالصوت</span><span class="j-row__sub" data-ar="يوقف القرآن قليلًا عند دخول الوقت ثم يكمل" data-en="Pauses the Quran briefly at prayer time, then continues" data-no-i18n>يوقف القرآن قليلًا عند دخول الوقت ثم يكمل</span></span><input id="car-prayers" type="checkbox" class="j-switch" data-car-key="prayers"></label></li>
+<li id="car-voice-row" hidden><label class="j-row" for="car-voice"><span class="j-row__body"><span class="j-row__title" data-ar="الأوامر الصوتية" data-en="Voice commands" data-no-i18n>الأوامر الصوتية</span><span class="j-row__sub" data-ar="«شغّل سورة الكهف على المطوع»، «حديث»، «أذكار الصباح»، «دعاء السفر»" data-en="“Play Al-Kahf on Fawz”, “hadith”, “morning adhkar”, “travel dua”" data-no-i18n>«شغّل سورة الكهف على المطوع»، «حديث»، «أذكار الصباح»، «دعاء السفر»</span></span><input id="car-voice" type="checkbox" class="j-switch" data-car-key="voice"></label></li>
+</ul>
+</section>
+<section class="j-section" id="dream-section" data-native-settings data-no-i18n hidden>
+<h2 class="j-section-header" data-ar="شاشة التوقف والشحن" data-en="Screen saver & charging screen">شاشة التوقف والشحن</h2>
+<ul class="j-list">
+<li id="dream-settings-row" hidden><button class="j-row" type="button" id="dream-settings"><span class="j-row__body"><span class="j-row__title" data-ar="اختر المطوع كشاشة توقف" data-en="Choose Fawz as your screen saver">اختر المطوع كشاشة توقف</span><span class="j-row__sub" data-ar="تعمل أثناء الشحن أو على القاعدة وعند خمول الهاتف" data-en="Runs while charging or docked and the phone is idle">تعمل أثناء الشحن أو على القاعدة وعند خمول الهاتف</span></span></button></li>
+<li id="dream-digits-row" hidden><div class="j-row j-row--stack"><span class="j-row__body"><span class="j-row__title" id="dream-digits-label" data-ar="الأرقام" data-en="Digits">الأرقام</span><div class="j-seg" id="dream-digits" aria-labelledby="dream-digits-label" data-no-i18n><button type="button" value="latin" aria-checked="true">123</button><button type="button" value="arabic" aria-checked="false">١٢٣</button></div></span></div></li>
+<li id="dream-force-row" hidden><label class="j-row" for="dream-force"><span class="j-row__body"><span class="j-row__sub" data-ar="استخدم شاشة الشحن بدلاً منها" data-en="Use the charging screen instead">استخدم شاشة الشحن بدلاً منها</span></span><input id="dream-force" type="checkbox" class="j-switch"></label></li>
+<li id="dream-fallback-battery-row" hidden><button class="j-row" type="button" id="dream-fallback-battery"><span class="j-row__body"><span class="j-row__title" data-ar="استثناء من تحسين البطارية" data-en="Battery optimization exemption">استثناء من تحسين البطارية</span></span></button></li>
+<li id="dream-fallback-overlay-row" hidden><button class="j-row" type="button" id="dream-fallback-overlay"><span class="j-row__body"><span class="j-row__title" data-ar="إظهار فوق التطبيقات" data-en="Draw over other apps">إظهار فوق التطبيقات</span><span class="j-row__sub" id="dream-fallback-status"></span><span class="j-row__sub" id="dream-overlay-hint" hidden></span></span></button></li>
+<li id="dream-fallback-xiaomi-row" hidden><button class="j-row" type="button" id="dream-fallback-xiaomi"><span class="j-row__body"><span class="j-row__title" data-ar='اسمح بـ "عرض النوافذ المنبثقة أثناء العمل في الخلفية"' data-en="Allow pop-ups while running in the background">اسمح بعرض النوافذ المنبثقة أثناء العمل في الخلفية</span></span></button></li>
+<li id="dream-fallback-honor-row" hidden><button class="j-row" type="button" id="dream-fallback-honor"><span class="j-row__body"><span class="j-row__title" data-ar="تشغيل التطبيقات ← المطوع ← إدارة يدوية: فعّل الكل" data-en="App launch → Fawz → Manage manually: enable all">تشغيل التطبيقات ← المطوع ← إدارة يدوية: فعّل الكل</span></span></button></li>
+<li id="dream-fallback-options-row" hidden><button class="j-row" type="button" id="dream-fallback-options"><span class="j-row__body"><span class="j-row__title" data-ar="خيارات شاشة الشحن" data-en="Charging screen options">خيارات شاشة الشحن</span><span class="j-row__sub" data-ar="إضاءة منخفضة أو فرض الشاشة البديلة عند تعطل شاشة النظام" data-en="Low brightness or force fallback if the system screen saver does not work">إضاءة منخفضة أو فرض الشاشة البديلة عند تعطل شاشة النظام</span></span></button></li>
+<li id="dream-fallback-preview-row" hidden><button class="j-row" type="button" id="dream-fallback-preview"><span class="j-row__body"><span class="j-row__title" data-ar="معاينة" data-en="Preview">معاينة</span></span></button></li>
+</ul>
+</section>
+  </main>
+
+  <nav class="j-tabbar" aria-label="أقسام التطبيق" data-tn="6" data-tden="1" style="--tn:6" hidden>
+    <a href="/islam/quran/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/quran-v1.webp?v=fbaf014c9b01" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">القرآن</span></a>
+    <a href="/islam/prayer/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/prayer-v1.webp?v=f2e1395a0110" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الصلاة</span></a>
+    <a href="/islam/adhkar/" data-match="/islam/adhkar/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/adhkar-v1.webp?v=83cd09038ac3" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الأذكار</span></a>
+    <a href="/islam/hadith/"><span class="fz-tab-salawat" aria-hidden="true" data-no-i18n>ﷺ</span><span class="fz-tab-label">الحديث</span></a>
+    <a href="/islam/adhkar/#tasbih"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/tasbih-v1.webp?v=fb8c45ec78ff" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">السبحة</span></a>
+    <a href="/islam/settings/" aria-current="page"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/settings-v1.webp?v=fb2616b01cff" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الإعدادات</span></a>
+  </nav>
+</body>
+</html>
+
+

@@ -1,0 +1,12 @@
+ 
+.ad-reader-picker.rp{position:fixed;inset:auto 0 0;width:100%;max-width:640px;margin:0 auto;height:min(88vh,760px);max-height:88vh;box-sizing:border-box;padding:0;border:0;display:flex;flex-direction:column;background:var(--j-bg);color:var(--j-label);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px #0005;font-family:var(--j-font,system-ui)}
+.ad-reader-picker:not([open]){display:none}.ad-reader-picker::backdrop{background:rgba(0,0,0,.42)}
+.ad-reader-picker .rp-head{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:10px 10px 6px}.ad-reader-picker .rp-head b{text-align:center;font-size:17px}
+.ad-reader-picker .rp-x{width:32px;height:32px;border:0;border-radius:50%;background:var(--j-fill);color:var(--j-label-2);font-size:18px;line-height:1;justify-self:end}
+.ad-reader-picker .rp-q{margin:4px 14px 8px;padding:10px 14px;border:0;border-radius:12px;background:var(--j-fill-3);color:var(--j-label);font:inherit;font-size:16px}
+.ad-reader-picker .rp-list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 14px 18px}.ad-reader-picker .rp-g{border-radius:14px;background:var(--j-surface);overflow:hidden}
+.ad-reader-picker .rp-r{display:flex;align-items:center;gap:6px;min-height:56px;padding:6px 6px 6px 4px;border-top:.5px solid var(--j-separator)}.ad-reader-picker .rp-r:first-child{border-top:0}
+.ad-reader-picker .rp-pick{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:4px 10px;border:0;background:none;color:inherit;font:inherit;text-align:start;min-height:48px}
+.ad-reader-picker .rp-pick span{display:flex;flex-direction:column;min-width:0}.ad-reader-picker .rp-pick b{font-size:16px;font-weight:600}.ad-reader-picker .rp-pick small{font-size:12.5px;color:var(--j-label-2);line-height:1.5}
+.ad-reader-picker .rp-ok{width:20px;flex:none;color:var(--j-tint);font-weight:800;text-align:center}.ad-reader-picker .rp-note,.ad-reader-picker .rp-credit{margin:4px 18px 12px;color:var(--j-label-2);font-size:13px;line-height:1.6}.ad-reader-picker .rp-credit{color:var(--j-tint);padding-bottom:env(safe-area-inset-bottom)}
+.ad-reader-picker .rp-empty{padding:30px 10px;text-align:center;color:var(--j-label-2)}.ad-reader-picker :focus-visible{outline:2px solid var(--j-tint);outline-offset:-2px}

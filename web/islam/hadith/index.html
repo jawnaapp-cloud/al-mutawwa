@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script>
+  <meta charset="utf-8">
+<script id="fawz-early-appearance"> 
+(function () {
+  'use strict';
+  var d = document.documentElement, raw = null, st;
+  try { st = localStorage; raw = JSON.parse(st.getItem('jawna.settings') || 'null'); } catch (_) {}
+  var a = raw && raw.appearance || {}, lang = raw && raw.ui && raw.ui.lang;
+  if (typeof lang !== 'string' || !/^[a-z]{2}$/.test(lang)) {
+    lang = 'ar';
+    if (!(raw && typeof raw === 'object')) try {
+      var l = (navigator.languages && navigator.languages[0] || navigator.language || '').toLowerCase();
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      lang = /^ar\b/.test(l) || /^(Asia\/(Dubai|Riyadh|Qatar|Bahrain|Kuwait|Muscat|Aden|Baghdad|Amman|Damascus|Beirut|Gaza|Hebron)|Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott|Mogadishu|Djibouti))$/.test(tz) ? 'ar' : 'en';
+    } catch (_) {}
+  }
+  d.lang = lang; d.dir = /^(ar|ur|fa|ps|ku|sd|ug|pa)$/.test(lang) ? 'rtl' : 'ltr';
+  try { var tl = st && st.getItem('jawna.tabs.look'); d.setAttribute('data-tablook', tl === 'both' || tl === 'words' ? tl : 'icons');   } catch (_) {}  
+   
+  try {
+    var P = ["auto","white","paper","sepia","mint","rose","lavender","night","black","navy","emerald","dusk"], DK = ["night","black","navy","emerald","dusk"], pal = P.indexOf(a.palette) >= 0 ? a.palette : null; if (pal === 'auto' && !(st && st.getItem('jawna.blackdef'))) pal = 'black';  
+    if (!pal) {
+      var q = st && st.getItem('jawna.quran.theme'); if (q === 'light') q = 'paper'; else if (q === 'dark') q = 'night'; if (P.indexOf(q) < 0) q = null;
+      var t0 = raw && raw.appearance && typeof raw.appearance.theme === 'string' ? a.theme : null, ap = t0 === 'dark' ? (a.black === true ? 'black' : 'night') : t0 === 'system' ? 'auto' : null;
+      if (q && q !== 'auto') pal = ap === 'black' && q === 'night' ? 'black' : (!ap || ap === 'auto' || (DK.indexOf(q) >= 0) === (DK.indexOf(ap) >= 0)) ? q : ap;
+      else pal = ap || 'black';  
+    }
+    var sysDark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (pal === 'black' || (pal === 'auto' && a.black === true && sysDark)) d.setAttribute('data-oled', '');
+    if (d.hasAttribute('data-own-theme')) { if (pal !== 'auto') d.setAttribute('data-qtheme', pal); }
+    else {
+      if (pal !== 'auto') { d.setAttribute('data-pal', pal); d.setAttribute('data-theme', DK.indexOf(pal) >= 0 ? 'dark' : 'light'); }
+      var tint = ['emerald', 'teal', 'blue', 'indigo', 'gold', 'rose'].indexOf(a.tint) >= 0 ? a.tint : 'gold';
+      if (tint !== 'emerald') d.setAttribute('data-tint', tint);
+    }
+  } catch (_) {}
+  if (lang !== 'ar') {  
+    d.setAttribute('data-i18n-wait', ''); try { var iw = document.createElement('style'); iw.textContent = 'html[data-i18n-wait] body>:not(#fawz-snap){visibility:hidden}'; document.head.appendChild(iw); } catch (_) {}
+    setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
+  }
+   
+   
+  try {
+    var tr = raw && raw.content && typeof raw.content.tr === 'string' ? raw.content.tr : st.getItem('jawna.content.tr');
+    if (tr == null && lang === 'en' && !(raw && raw.content)) tr = 'en';
+    var size = st.getItem('jawna.hadith.length') || (raw && raw.hadith && raw.hadith.length) || 'short';
+    if (tr && (size === 'short' || size === 'tiny') && !location.hash && !sessionStorage.getItem('jawna.hadith.ui') &&
+        !st.getItem('jawna.hadith.last') && !st.getItem('jawna.hadith.opt') &&
+        !st.getItem('jawna-hadith-snap-print35-narrators')) {
+       
+      var revisions = {"en":"202611170612","ur":"202611161952","id":"202611162309","bn":"202611170422","tr":"202611170524","fr":"202611170737","ms":"202611170816","fa":"202611170939","ru":"202611171021","es":"202611171247","de":"202611171207","az":"7a5316d00ae167fd","sq":"9d4d06802992a916","uz":"5ef26c70ed1408b1","ps":"f571eea271e82eda","hi":"ecf73c7d7df312ac","sw":"4c67a51a81bef486","so":"1209b995690f7eb2","ha":"46470d8058a86eee","ku":"a758e5931e8f0a5d","kk":"7178c4385cd083b1"};
+      var hint = function (url, as) {
+        var link = document.createElement('link');
+        link.rel = 'preload'; link.as = as; link.href = url; link.fetchPriority = 'high';
+        if (as === 'fetch') link.crossOrigin = 'anonymous';
+        document.head.appendChild(link);
+      };
+      var indexURL = '/islam/i18n/tr-index.json?v=713bd525b1ca';
+      if (tr === 'en' && lang === 'en') {
+        d.setAttribute('data-h-first-en', indexURL.split('?v=')[1]);
+      } else {
+         
+        hint('/islam/sync.js?v=f7c108048418', 'script');
+        hint('/islam/ui/jawna-ui.js?v=ff70495ab2a4', 'script');
+        hint('/islam/i18n/jawna-tr.js?v=cc1d93126218', 'script');
+      }
+      hint(indexURL, 'fetch');
+      if (Object.prototype.hasOwnProperty.call(revisions, tr))
+        hint('/hadith/data/tr/' + tr + '/book-0.json?v=' + revisions[tr], 'fetch');
+    }
+  } catch (_) {}
+  if (lang === 'en') {
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
+    if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
+  }
+   
+  try {
+    var fzD = document.documentElement, fzS = localStorage, fzA = (JSON.parse(fzS.getItem('jawna.settings') || 'null') || {}).appearance || {};
+    if (fzA.palette === 'custom') { var fzC = JSON.parse(fzS.getItem('jawna.custompal') || 'null'); if (window.JawnaLab && JawnaLab.on('themeplus') && fzC && fzC.plus) fzC = fzC.plus; if (fzC && fzC.css) {
+      var fzE = document.createElement('style'); fzE.id = 'fawz-custompal'; fzE.textContent = fzC.css; document.head.appendChild(fzE); fzD.removeAttribute('data-oled');
+      if (fzD.hasAttribute('data-own-theme')) fzD.setAttribute('data-qtheme', 'custom'); else { fzD.setAttribute('data-pal', 'custom'); fzD.setAttribute('data-theme', fzC.dark ? 'dark' : 'light'); }
+    } }
+    var fzK = window.FawzFontPlus ? FawzFontPlus.resolve(parseFloat(fzS.getItem('jawna.textscale')) || 1) : Math.max(0.85, Math.min(1.4, parseFloat(fzS.getItem('jawna.textscale')) || 1));
+    if (Math.abs(fzK - 1) > 0.001) {
+      fzD.style.fontSize = (112.5 * fzK).toFixed(2) + '%'; fzD.style.setProperty('--fz', String(fzK)); fzD.setAttribute('data-fz', '');
+      window.fawzFz = window.fawzFz || (function () { var seen = typeof WeakSet === 'function' ? new WeakSet() : null, hooked = false;
+      function walk(rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i], s = r.style; if (s && !(seen && seen.has(r))) { if (seen) seen.add(r); var v = s.getPropertyValue('font-size'); if (v && /\dpx/.test(v) && !/var\(|em\b|%|v[wh]\b|vmin|vmax/.test(v)) s.setProperty('font-size', 'calc(' + v + ' * var(--fz, 1))', s.getPropertyPriority('font-size')); } if (r.cssRules) try { walk(r.cssRules); } catch (e) {} } }
+      return function fz() { var dd = document; if (!hooked) { hooked = true; dd.addEventListener('load', function (e) { var t = e.target; if (t && (t.tagName === 'LINK' || t.tagName === 'STYLE')) fz(); }, true); dd.addEventListener('DOMContentLoaded', fz); window.addEventListener('load', fz); }
+        for (var j = 0; j < dd.styleSheets.length; j++) { try { walk(dd.styleSheets[j].cssRules); } catch (e) {} } }; })();
+      window.fawzFz(); if (window.requestAnimationFrame) requestAnimationFrame(window.fawzFz);
+    }
+  } catch (_) {}
+})();
+</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script id="jawna-ipad-fit">(function(){try{var d=document,n=navigator,s=screen,m=d.querySelector('meta[name=viewport]');if(!m||d.getElementById('jawna-ipad-fit-on')|| 1)return;var base=m.getAttribute('content')||'';if(!/width=device-width/.test(base))return;if(!(n.maxTouchPoints>1&&/iPad|Macintosh|Android/.test(n.userAgent)&&Math.min(s.width,s.height)>=700))return;var t=d.createElement('meta');t.id='jawna-ipad-fit-on';d.head.appendChild(t);function fit(){var sw=Math.min(s.width,s.height),sh=Math.max(s.width,s.height),land=typeof orientation=='number'?Math.abs(orientation)==90:matchMedia('(orientation: landscape)').matches,tbl=d.documentElement.classList.contains('uno-open'),w=land?(tbl?Math.max(700,Math.round(sh/1.44)):1024):(tbl?Math.max(480,Math.round(sw/1.7)):Math.max(600,Math.round(sw/1.45))),dev=land?sh:sw;if(w>=dev){if(m.getAttribute('content')!==base)m.setAttribute('content',base);d.documentElement.removeAttribute('data-tablet-fit');return;}var c=base.replace(/width=device-width/,'width='+w).replace(/,?\s*initial-scale=[\d.]+/,'').replace(/,?\s*maximum-scale=[\d.]+/,'').replace(/^,/,'');if(m.getAttribute('content')!==c)m.setAttribute('content',c);var a=land?'land':'port';if(d.documentElement.getAttribute('data-tablet-fit')!==a)d.documentElement.setAttribute('data-tablet-fit',a);}fit();addEventListener('orientationchange',function(){setTimeout(fit,50);});var lastT=null;new MutationObserver(function(){var x=d.documentElement.classList.contains('uno-open');if(x!==lastT){lastT=x;fit();}}).observe(d.documentElement,{attributes:true,attributeFilter:['class']});var mq=matchMedia('(orientation: landscape)');mq.addListener&&mq.addListener(function(){setTimeout(fit,50);});}catch(e){}})();</script>
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="description" content="الأحاديث الصحيحة مرقمة ومحكوم عليها من الجامع الكامل في الحديث الصحيح، مع البحث والمفضلة والعلامات والفهرس حسب الأبواب، مجانًا في تطبيق المطوع.">
+  <link rel="canonical" href="https://jawna.app/islam/hadith/">
+  <title>الأحاديث · المطوع</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jawna.app/islam/hadith/">
+<meta property="og:site_name" content="المطوع">
+<meta property="og:title" content="البحث في الأحاديث الصحيحة | المطوع">
+<meta property="og:description" content="الأحاديث الصحيحة مرقمة ومحكوم عليها من الجامع الكامل في الحديث الصحيح، مع البحث والمفضلة والعلامات والفهرس حسب الأبواب، مجانًا في تطبيق المطوع.">
+<meta property="og:image" content="https://jawna.app/islam/icons/icon-512.png?v=12268ee51255">
+<meta property="og:image:alt" content="أيقونة تطبيق المطوع">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="البحث في الأحاديث الصحيحة | المطوع">
+<meta name="twitter:description" content="الأحاديث الصحيحة مرقمة ومحكوم عليها من الجامع الكامل في الحديث الصحيح، مع البحث والمفضلة والعلامات والفهرس حسب الأبواب، مجانًا في تطبيق المطوع.">
+<meta name="twitter:image" content="https://jawna.app/islam/icons/icon-512.png?v=12268ee51255">
+<meta name="twitter:image:alt" content="أيقونة تطبيق المطوع">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jawna.app/islam/hadith/#page","name":"البحث في الأحاديث الصحيحة | المطوع","description":"الأحاديث الصحيحة مرقمة ومحكوم عليها من الجامع الكامل في الحديث الصحيح، مع البحث والمفضلة والعلامات والفهرس حسب الأبواب، مجانًا في تطبيق المطوع.","url":"https://jawna.app/islam/hadith/","inLanguage":"ar","isPartOf":{"@id":"https://jawna.app/#website"},"publisher":{"@type":"Organization","@id":"https://jawna.app/#org","name":"JAWNA","url":"https://jawna.app/"},"about":{"@type":"WebApplication","@id":"https://jawna.app/islam/#app","url":"https://jawna.app/islam/","name":"المطوع","alternateName":["Al Mutawwa","فوز","Fawz"],"isAccessibleForFree":true,"applicationCategory":"LifestyleApplication"}}</script>
+
+  <link rel="manifest" href="/islam/manifest.webmanifest">
+  <link rel="icon" href="/islam/icons/favicon.svg?v=f529e70fe71e08e3dc7bda7cc20dd6757f47198419a5d7712944d00da41d063b" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/islam/icons/apple-touch-icon.png?v=86f634649e3b32ed1297569aa7bf03b66ea1b8f09a3c74765e8c9b25f4739ad7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="المطوع">
+  <script>   
+(function (root) {
+  var d = root.document; if (!d || !root.sessionStorage || (root.FawzQuick && root.FawzQuick.on())) return;
+  var SN = 'jawna.tabs.snap', CAP = 2500, BUSY = '[aria-busy="true"],[class*="skel"],[class*="shimmer"]';
+  function read() { try { var o = JSON.parse(root.sessionStorage.getItem(SN) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function look() { var h = d.documentElement; return [h.getAttribute('lang'), h.getAttribute('dir'), h.getAttribute('data-theme'), h.getAttribute('data-textsize'), Math.round(root.innerWidth)].join('|'); }
+  function seen(e) { var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < root.innerHeight && r.right > 0 && r.left < root.innerWidth; }
+  function busy(list) { for (var i = 0; i < list.length; i++) if (seen(list[i])) return true; return false; }
+  function key() { return root.location.pathname + root.location.search + root.location.hash; }
+  root.__fawzSnap = { SN: SN, BUSY: BUSY, read: read, look: look, busy: busy, key: key, on: false, hash: null };
+  root.addEventListener('hashchange', function () { if (root.__fawzSnap.hash) root.__fawzSnap.hash(); });  
+  var s, el = null, mo = null, mo2 = null, t0, fix = null;
+  try {
+    if (d.body) return;  
+    var nav = root.performance && root.performance.getEntriesByType ? root.performance.getEntriesByType('navigation')[0] : null;
+    if (nav && nav.type === 'reload') return;
+    s = read()[key()]; if (!s || !s.h || Date.now() - s.t > 6 * 3600e3) return;
+    if ((JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {})[key()]) return;  
+  } catch (e) { return; }
+  root.__fawzSnap.on = true; t0 = root.performance.now();
+  function inSnap(x) { return el && x && x.nodeType === 1 && el.contains(x); }
+  function shield() {  
+    var D = root.Document.prototype, E = root.Element.prototype, qs = D.querySelector, qa = D.querySelectorAll, gi = D.getElementById, eqs = E.querySelector, eqa = E.querySelectorAll;
+    function one(orig, all) { return function (sel) { var x = orig.call(this, sel); if (!inSnap(x)) return x; var l = all.call(this, sel); for (var i = 0; i < l.length; i++) if (!inSnap(l[i])) return l[i]; return null; }; }
+    function many(all) { return function (sel) { var l = all.call(this, sel), i; for (i = 0; i < l.length; i++) if (inSnap(l[i])) break; if (i === l.length) return l; return Array.prototype.filter.call(l, function (x) { return !inSnap(x); }); }; }
+    var dq = one(qs, qa), dqa = many(qa), q1 = one(eqs, eqa), qn = many(eqa);
+    D.querySelector = dq; D.querySelectorAll = dqa;
+    D.getElementById = function (id) { var x = gi.call(this, id); if (!inSnap(x)) return x; var l = qa.call(this, '[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === id && !inSnap(l[i])) return l[i]; return null; };
+    E.querySelector = function (sel) { return this === el || inSnap(this) ? eqs.call(this, sel) : q1.call(this, sel); };
+    E.querySelectorAll = function (sel) { return this === el || inSnap(this) ? eqa.call(this, sel) : qn.call(this, sel); };
+    fix = function () { D.querySelector = qs; D.querySelectorAll = qa; D.getElementById = gi; E.querySelector = eqs; E.querySelectorAll = eqa; };
+  }
+  function done() {
+    if (!root.__fawzSnap.on) return; root.__fawzSnap.on = false;
+    if (mo) mo.disconnect(); if (mo2) mo2.disconnect();
+    if (fix) fix(); if (el && el.parentNode) el.parentNode.removeChild(el); el = null;
+    d.removeEventListener('pointerdown', done, true);
+  }
+  function ready() {  
+    if (d.readyState === 'loading') return false;
+    if (busy(d.querySelectorAll(BUSY))) return false;
+    el.style.visibility = 'hidden'; var txt = d.body.innerText || ''; el.style.visibility = '';
+    if (txt.length < Math.min(s.n * 0.6, s.n - 40)) return false;
+    if (!s.dash && /-{1,2}:-{2}/.test(txt)) return false;
+    return true;
+  }
+  function fast() { try { var f = JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {}; f[key()] = 1; root.sessionStorage.setItem(SN + '.fast', JSON.stringify(f)); } catch (e) {} }
+  function watch() {
+    var holds = false, held = false, n = 0;
+    (function tick() {
+      if (!root.__fawzSnap.on) return;
+      if (root.performance.now() - t0 > CAP) return done();
+      if (!holds && d.readyState !== 'loading') { holds = true; var h = (root.fawzHolds || []).map(function (p) { return Promise.resolve(p).catch(function () {}); }); Promise.all(h).then(function () { held = true; }); }
+      if (held && (n++ % 2 === 0) && ready()) { if (n === 1 && !(root.fawzHolds || []).length) fast(); return root.requestAnimationFrame(function () { root.requestAnimationFrame(done); }); }
+      root.requestAnimationFrame(tick);
+    })();
+  }
+  function mount() {
+    if (el || !d.body || !root.__fawzSnap.on) return;
+    if (s.look !== look()) { done(); return; }
+    var old = false  , y0 = old ? s.y || 0 : 0;  
+    if (y0 !== (s.y || 0) && s.y > root.innerHeight * .4) { done(); return; }  
+    el = d.createElement('div'); el.id = 'fawz-snap'; el.setAttribute('aria-hidden', 'true'); el.setAttribute('inert', '');
+    var clear = function (v) { return !v || v === 'transparent' || /,\s*0\)$/.test(v); }, bg = root.getComputedStyle(d.body).backgroundColor;  
+    if (clear(bg)) bg = root.getComputedStyle(d.documentElement).backgroundColor; if (clear(bg)) bg = 'Canvas';
+    el.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:' + bg;
+    el.innerHTML = '<div style="position:relative;box-sizing:border-box;min-height:100%;margin-left:' + s.l + 'px;width:' + s.w + 'px;padding:' + s.pad + '">' + s.h + '</div>';
+    shield();
+    d.body.appendChild(el);
+    var place = function () { try { el.scrollTop = y0; (old && s.sc || []).forEach(function (a) { var l = el.querySelectorAll('[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === a[0]) { l[i].scrollTop = a[1]; l[i].scrollLeft = a[2]; break; } }); } catch (e) {} };
+    place();
+    var toEnd = function () { if (el && d.body && d.body.lastElementChild !== el) { d.body.appendChild(el); place(); } };  
+    mo2 = new MutationObserver(function () { if (d.readyState !== 'loading') toEnd(); });  
+    d.addEventListener('readystatechange', toEnd, { once: true });
+    mo2.observe(d.body, { childList: true });
+    d.addEventListener('pointerdown', done, true);
+    watch();
+  }
+  mo = new MutationObserver(function () { if (d.body) { mo.disconnect(); mount(); } });
+  mo.observe(d.documentElement, { childList: true });
+  root.addEventListener('pageshow', function (e) { if (e.persisted) done(); });
+})(window);
+</script>
+  <script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer></script>
+  <link rel="preload" href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/islam/ui/jawna-ui.css?v=76cb07f5ec42">
+  <script> try{if(localStorage.getItem('jawna-hadith-snap-print35-narrators'))document.documentElement.classList.add('h-snap-pre')}catch(e){}</script><style>.h-snap-pre #loading{visibility:hidden}</style>
+  <link rel="stylesheet" href="/hadith/hadith.css?v=0707e4a431a7">
+  <script src="/islam/sync.js?v=f7c108048418" defer></script>
+  <script src="/islam/ui/jawna-ui.js?v=ff70495ab2a4" defer></script>
+  <script src="/islam/quran-media/art.js?v=0d0348bec66e" defer></script>
+  <script id="h-translator" src="/islam/i18n/jawna-tr.js?v=cc1d93126218" defer></script>
+  <link rel="stylesheet" href="/islam/learn/learn.css?v=0e87938f0a47"><script src="/islam/learn/library.js?v=4a7ae7237d25" defer></script><script src="/islam/search/fzfind.js?v=b9562616a33b" defer></script><script src="/hadith/hadith.js?v=f20b682e8fae" defer></script>
+  <script src="/islam/reminders/reminders-runtime.js?v=28de5caa27b1" defer></script>
+  <script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
+  <script src="/islam/today/streak.js?v=a0932e8f1a8e" defer></script>
+
+<style id="jawna-nozoom-css">
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:where(body,body *){touch-action:pan-x pan-y} 
+:where(.uno,.uno *,.pc,.pc *,canvas):not(input,textarea,select,[contenteditable],[contenteditable] *){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+@media (pointer:coarse){input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=button],[type=submit]),select,textarea{font-size:max(16px,1em)!important}}
+</style>
+<script id="jawna-nozoom-js">document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script>
+
+  
+  <link rel="stylesheet" href="/islam/ui/fawz-defaults.css?v=908508b5f1ab" data-fawz-comfort-defaults><link rel="stylesheet" href="/islam/ui/fawz-ipad.css?v=ac515d5f55b9" media="(min-width:768px) and (min-height:600px)" data-fawz-ipad>
+
+
+<link rel="stylesheet" href="/islam/cards/card.css?v=25d1ee4acbe8">
+<script src="/islam/cards/card.js?v=6a36423f0935" defer></script>
+<style>
+.h-card .h-title[dir=ltr],.h-card .h-ch[dir=ltr]{direction:ltr;text-align:start}
+.h-card .h-title[dir=rtl],.h-card .h-ch[dir=rtl]{direction:rtl;text-align:start}
+</style>
+  <link rel="describedby" type="application/json" href="/islam/hadith/source-provenance.json?v=28229769ebb9">
+</head>
+<body class="j-app h-page">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="h-heart-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="h-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.2c2 0 3.2 1 4.4 2.8l2.6 4c1.2 1.9 2.4 3.2 4.6 3.2H21"/><path d="M3 17h3.2c1.4 0 2.4-.6 3.3-1.6M14.4 8.6c.9-1 2-1.6 3.4-1.6H21"/><path d="m18.3 4.3 2.7 2.7-2.7 2.7M18.3 14.3l2.7 2.7-2.7 2.7"/></symbol>
+    <symbol id="h-list" viewBox="0 0 24 24"><path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><circle cx="5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="5" cy="17.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="h-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="h-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="h-check-read" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.6"/></symbol>
+    <symbol id="h-do" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.7 2.7L16.2 9.6"/></symbol>
+    <symbol id="h-avoid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.8 18.2 18.2 5.8"/></symbol>
+    <symbol id="h-star-fill" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+    <symbol id="h-topics" viewBox="0 0 24 24"><path d="M4 5.5h7l9 9-5.5 5.5-9-9V5.5z" transform="translate(-.5 -.5)"/><circle cx="7.8" cy="8.8" r="1.4"/></symbol>
+    <symbol id="h-hash" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 4 8 20M16 4l-2 16"/></symbol>
+  </svg>
+
+  <header class="j-nav" id="nav">
+    <div class="j-nav__bar">
+      <div class="j-nav__lead">
+        <button class="j-icon-btn" id="btn-random" type="button" aria-label="حديث عشوائي" title="حديث عشوائي"><svg class="ji" aria-hidden="true"><use href="#h-shuffle"/></svg></button>
+      </div>
+      <div class="h-navmid"><button class="j-nav__title h-navtitle" id="nav-title" type="button" aria-label="العودة إلى الأعلى">الأحاديث</button><p class="h-sub h-sub--bar" id="sub" aria-live="off">الجامع الكامل في الحديث الصحيح</p></div>
+      <div class="j-nav__trail">
+        <button class="j-icon-btn" id="btn-toc" type="button" aria-label="الفهرس والانتقال" title="الفهرس"><svg class="ji" aria-hidden="true"><use href="#h-list"/></svg></button>
+        <button class="j-icon-btn h-optbtn" id="btn-opts" type="button" aria-label="خيارات العرض والتصفية" title="خيارات العرض"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-textformat"/></svg><i class="h-dot" id="opts-dot" hidden></i></button>
+        <button class="j-icon-btn h-morebtn" id="btn-more" type="button" aria-haspopup="dialog" aria-label="المزيد من الخيارات" title="المزيد"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-ellipsis"/></svg><i class="h-dot" id="more-dot" hidden></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="j-main">
+    <div class="j-nav-spacer"></div>
+    <h1 class="h-vh">الأحاديث</h1>
+
+    <div class="h-bar" id="bar">
+      <div class="h-bar__in">
+        <label class="j-search h-search">
+          <svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-search"/></svg>
+          <input id="search" type="search" inputmode="search" enterkeyhint="search" placeholder="ابحث بكلمة أو برقم الحديث" autocomplete="off" aria-label="البحث في الأحاديث">
+          <button class="j-search__clear" type="button" aria-label="مسح البحث" hidden><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-xmark"/></svg></button>
+        </label>
+        
+        <div class="j-seg h-seg h-seg--icons" id="views" aria-label="المكتبة">
+          <button type="button" data-value="all" aria-checked="true" aria-label="الكل" title="الكل"><svg class="ji" aria-hidden="true" focusable="false"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-grid"/></svg></button>
+          <button type="button" data-value="prac" aria-checked="false" aria-label="عملي" title="عملي"><svg class="ji" aria-hidden="true" focusable="false"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-checklist"/></svg></button>
+          <button type="button" data-value="fav" aria-checked="false" aria-label="المفضلة" title="المفضلة"><svg class="ji" aria-hidden="true" focusable="false"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-heart"/></svg></button>
+          <button type="button" data-value="marks" aria-checked="false" aria-label="العلامات" title="العلامات"><svg class="ji" aria-hidden="true" focusable="false"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-bookmark"/></svg></button>
+          <button type="button" data-value="hidden" aria-checked="false" aria-label="المخفية" title="المخفية"><svg class="ji" aria-hidden="true" focusable="false"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-eye-slash"/></svg></button>
+        </div>
+        <div class="p-ctl" id="pctl" hidden>
+          <div class="p-ctl__row">
+            <div class="j-seg p-type" id="p-type" aria-label="نوع الإرشاد">
+              <button type="button" data-value="" aria-checked="true">الكل</button>
+              <button type="button" data-value="do" aria-checked="false">افعل</button>
+              <button type="button" data-value="avoid" aria-checked="false">اجتنب</button>
+            </div>
+            <button class="p-sort" id="p-sort" type="button" aria-haspopup="dialog"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-updown"/></svg><span id="p-sort-l">الأهم أولًا</span></button>
+          </div>
+          <div class="j-chips p-topics" id="p-topics" role="group" aria-label="المواضيع"></div>
+        </div>
+        <div class="h-chips" id="chips" hidden></div>
+      </div>
+      <i class="h-prog" id="prog" aria-hidden="true"></i>
+    </div>
+
+    <p class="h-count" id="count" role="status" aria-live="polite"></p>
+    <div id="h-trnote" class="h-count h-trnote h-trt" data-no-i18n hidden></div>
+    <script> (function(){try{var r=document.documentElement,s=JSON.parse(localStorage.getItem('jawna.settings')||'{}'),l=String(s.ui&&s.ui.lang||r.lang||'ar').toLowerCase().split('-')[0],tr=s.content&&typeof s.content.tr==='string'?s.content.tr:localStorage.getItem('jawna.content.tr')||(l==='en'?'en':'');var v='all';try{v=(JSON.parse(sessionStorage.getItem('jawna.hadith.ui'))||{}).v||'all';}catch(e){}if((v==='all'||v==='prac')&&l!=='ar'&&!tr&&localStorage.getItem('jawna.hadith.trnote.'+l)!=='x')r.setAttribute('data-h-trnote-pending','');}catch(e){}})();</script>
+    <div id="feed">
+    <div id="resume"></div>
+
+    <div id="loading" class="h-skel" aria-label="جارٍ تحميل الأحاديث">
+      <div class="j-card h-skelcard"><span class="j-skel" style="width:30%;height:14px"></span><span class="j-skel j-skel--text"></span><span class="j-skel j-skel--text"></span><span class="j-skel j-skel--text" style="width:72%"></span></div>
+      <div class="j-card h-skelcard"><span class="j-skel" style="width:24%;height:14px"></span><span class="j-skel j-skel--text"></span><span class="j-skel j-skel--text" style="width:86%"></span></div>
+      <div class="j-card h-skelcard"><span class="j-skel" style="width:34%;height:14px"></span><span class="j-skel j-skel--text"></span><span class="j-skel j-skel--text"></span><span class="j-skel j-skel--text" style="width:58%"></span></div>
+    </div>
+    <div id="error" class="j-empty j-empty--error" hidden>
+      <div class="j-empty__icon"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-wifi-off"/></svg></div>
+      <p class="j-empty__title">تعذّر تحميل الأحاديث</p>
+      <p class="j-empty__text">نحاول مرة أخرى تلقائيًا. تأكد من الاتصال بالإنترنت.</p>
+      <button id="retry" class="j-btn j-btn--secondary j-btn--md" type="button">إعادة المحاولة الآن</button>
+    </div>
+    <div id="empty" class="j-empty" hidden></div>
+
+    <div class="h-sentinel h-sentinel--top" id="top-sentinel" hidden><span class="h-spin" aria-hidden="true"></span></div>
+    <ol id="list" class="h-list"></ol>
+    <script>
+     
+     
+    (function (list) {
+      var folds = new Map();
+      function show(button, open) {
+        var tr = button.dataset.act === 'trmore', en = document.documentElement.lang === 'en';
+        var box = button.closest(tr ? '.h-tr' : '.h-card');
+        box.classList.toggle(tr ? 'is-full' : 'is-open', open);
+        button.setAttribute('aria-expanded', String(open));
+        if (tr) button.textContent = en ? (open ? 'Less' : 'More') : (open ? 'أقل' : 'المزيد');
+        else button.textContent = en ? (open ? 'Show less' : 'Read more') : (open ? 'عرض أقل' : 'اقرأ المزيد');
+      }
+      function toggle(e) {
+        if (!list.hasAttribute('data-snap')) return;
+        var b = e.target.closest('button[data-act="expand"], button[data-act="trmore"]');
+        if (!b) return;
+        var row = b.closest('.h-card'), n = +row.dataset.n;
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        var read = (open && b.dataset.act === 'expand') || (folds.has(n) && folds.get(n).read);
+        folds.set(n, { open: open, read: read });
+        show(b, open);
+        if (!open) {
+          var top = row.getBoundingClientRect().top, bar = document.getElementById('bar');
+          if (top < bar.getBoundingClientRect().bottom)
+            window.scrollBy(0, top - document.getElementById('nav').offsetHeight - bar.offsetHeight - 12);
+        }
+      }
+      list.addEventListener('click', toggle);
+       
+       
+      list.restorePreviewFolds = function (focus, commit) {
+        folds.forEach(function (choice, n) {
+          var li = document.getElementById('h' + n);
+          if (!li || !list.contains(li)) { if (commit) folds.delete(n); return; }
+          var b = li.querySelector('.h-readmore') || li.querySelector('.h-tr__more');
+          if (b) {
+            show(b, choice.open);
+            if (focus === n) b.focus({ preventScroll: true });
+          }
+          if (commit) {
+             
+            if (b || !choice.open) folds.delete(n);
+            commit(n, choice, b);
+          }
+        });
+        if (commit) {
+          list.removeEventListener('click', toggle);
+          delete list.restorePreviewFolds;
+        }
+      };
+    })(document.getElementById('list'));
+    </script>
+    <div class="h-sentinel" id="bottom-sentinel" hidden><span class="h-spin" aria-hidden="true"></span></div>
+    <button id="more" class="j-btn j-btn--gray j-btn--block h-more-btn" type="button" hidden>عرض المزيد</button>
+    <div id="h-fzall" class="h-fzall" hidden></div>
+    </div>
+<script id="jawna-hadith-fast"> (function(){var R0=document.documentElement;try{if(R0.hasAttribute('data-h-trnote-pending'))return;
+var d=document,ls=localStorage,S=JSON.parse(ls.getItem('jawna-hadith-snap-print35-narrators')||'null');if(!S||S.v!==1||!S.slots||/^#\d+$/.test(location.hash))return;
+var st=null;try{st=JSON.parse(sessionStorage.getItem('jawna.hadith.ui'));}catch(e){}
+if(st&&typeof st!=='object')st=null;if(st&&(st.v==='prac'||st.tp))return;if(!st){var L0=parseInt(ls.getItem('jawna.hadith.last')||'',36);if(L0&&S.slots['all||||'+L0])st={v:'all',n:L0,y:1,off:d.getElementById('nav').getBoundingClientRect().height+d.getElementById('bar').offsetHeight+12};} 
+var v=st&&st.v||'all',n=st&&st.n&&st.y?st.n:0,key=[v,st&&st.q||'',st&&st.g!=null?String(st.g):'',st&&st.b!=null?String(st.b):'',n].join('|');
+var s=S.slots[key];function g(k){return ls.getItem('jawna.hadith.'+k)||'';}
+var prefs=JSON.parse(ls.getItem('jawna.settings')||'{}')||{},ui=prefs.ui&&prefs.ui.lang||'ar';
+var tr=prefs.content&&typeof prefs.content.tr==='string'?prefs.content.tr:ls.getItem('jawna.content.tr')||(!prefs.content&&ui==='en'?'en':'');
+if(!s||s.env!==[g('opt'),g('hide'),g('length'),g('fs'),ui,tr].join('|'))return;
+var L=d.getElementById('list'),$=function(i){return d.getElementById(i);},R=d.documentElement;
+R.style.setProperty('--h-fs','calc(19px * var(--fz,1) * var(--fawz-legacy,1))');if(s.tr)R.classList.add('h-has-tr');
+L.innerHTML=s.html; function readableText(text) { var words = {"﵀":"رحمه الله","﵁":"رضي الله عنه","﵂":"رضي الله عنها","﵃":"رضي الله عنهم","﵄":"رضي الله عنهما","﵅":"رضي الله عنهن","﵆":"صلى الله عليه وآله","﵇":"عليه السلام","﵈":"عليهم السلام","﵉":"عليهما السلام","﵊":"عليه الصلاة والسلام","﵋":"قدس سره","﵌":"صلى الله عليه وآله وسلم","﵍":"عليها السلام","﵎":"تبارك وتعالى","﵏":"رحمهم الله","﷾":"سبحانه وتعالى","﷿":"عز وجل"}; return String(text == null ? '' : text).replace(/[ \t]*[-–—][ \t]*([\uFD40-\uFD4F\uFDFA\uFDFB\uFDFE\uFDFF])[ \t]*[-–—][ \t]*/g, ' $1 ').replace(/[\uFD40-\uFD4F\uFDFE\uFDFF]/g, function (c) { return words[c]; }); }var walker=d.createTreeWalker(L,NodeFilter.SHOW_TEXT),node;while((node=walker.nextNode()))node.nodeValue=readableText(node.nodeValue); Array.prototype.forEach.call(L.querySelectorAll('.h-card'),function(li){var title=li.querySelector('.h-title'),head=li.querySelector('.h-head');if(title&&head&&title.parentNode!==head)head.insertBefore(title,head.querySelector('.h-state'));});L.setAttribute('data-snap','');$('loading').hidden=true;
+if(s.resume)$('resume').innerHTML=s.resume;if(s.sub)$('sub').textContent=s.sub;
+$('count').textContent=s.count||'';$('count').hidden=!s.count;
+if(s.title)$('nav-title').textContent=s.title;
+$('top-sentinel').hidden=!s.up;$('bottom-sentinel').hidden=!s.down;
+if(st&&st.q){$('search').value=st.q;}
+if(v!=='all'){var bs=$('views').querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-checked',String(bs[i].getAttribute('data-value')===v));}
+if(n){try{history.scrollRestoration='manual';}catch(e){}var li=$('h'+n);if(li){scrollTo(0,Math.max(0,li.getBoundingClientRect().top+scrollY-(st.off||0)));
+var bar=$('bar'),stuck=bar.getBoundingClientRect().top<=$('nav').getBoundingClientRect().height+.5;bar.classList.toggle('is-stuck',stuck);d.body.classList.toggle('h-stuck',stuck);}}
+}catch(e){}finally{R0.classList.remove('h-snap-pre');}})();</script>
+
+    <section id="prac" class="p-pane" hidden aria-label="الإرشادات العملية">
+      <div id="p-hero"></div>
+      <ol id="p-list" class="p-list"></ol>
+      <div class="h-sentinel" id="p-sentinel" hidden><span class="h-spin" aria-hidden="true"></span></div>
+      <div id="p-empty" class="j-empty" hidden></div>
+      <p class="p-note"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-info"/></svg><span>التصنيف والعناوين مساعدة آلية للتنظيم؛ النص الأصلي للحديث لم يُغيَّر.</span></p>
+    </section>
+
+    <footer class="h-foot">
+      <p>المصدر: <a id="source" href="https://app.turath.io/book/47" rel="noopener">الجامع الكامل في الحديث الصحيح الشامل المرتب على أبواب الفقه</a> · محمد ضياء الرحمن الأعظمي</p>
+      <header class="top" hidden></header>
+    </footer>
+  </main>
+
+  <nav class="j-tabbar" aria-label="أقسام التطبيق" data-tn="6" data-tden="1" style="--tn:6" hidden>
+    <a href="/islam/quran/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/quran-v1.webp?v=fbaf014c9b01" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">القرآن</span></a>
+    <a href="/islam/prayer/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/prayer-v1.webp?v=f2e1395a0110" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الصلاة</span></a>
+    <a href="/islam/adhkar/" data-match="/islam/adhkar/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/adhkar-v1.webp?v=83cd09038ac3" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الأذكار</span></a>
+    <a href="/islam/hadith/" aria-current="page"><span class="fz-tab-salawat" aria-hidden="true" data-no-i18n>ﷺ</span><span class="fz-tab-label">الحديث</span></a>
+    <a href="/islam/adhkar/#tasbih"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/tasbih-v1.webp?v=fb8c45ec78ff" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">السبحة</span></a>
+    <a href="/islam/settings/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/settings-v1.webp?v=fb2616b01cff" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الإعدادات</span></a>
+  </nav>
+<script id="fawz-hadith-first"> (function(){try{var L=localStorage,D=document;if(D.documentElement.hasAttribute('data-h-trnote-pending')||D.getElementById('list').hasAttribute('data-snap')||location.hash||sessionStorage.getItem('jawna.hadith.ui'))return;for(var i=0;i<L.length;i++)if(L.key(i).indexOf('jawna.hadith.')===0)return;var s=JSON.parse(L.getItem('jawna.settings')||'null');if(s&&((s.hadith&&s.hadith.length&&s.hadith.length!=='short')||(s.content&&s.content.tr)))return;if(L.getItem('jawna.content.tr')||(D.documentElement.lang==='en'&&!(s&&s.content&&s.content.tr==='')))return;var p=JSON.parse(D.getElementById('h-first-screen').textContent),list=D.getElementById('list');list.innerHTML=p.cards;list.setAttribute('data-snap','');D.getElementById('loading').hidden=true;D.getElementById('count').hidden=true;D.getElementById('bottom-sentinel').hidden=false;D.getElementById('sub').textContent=p.sub;D.getElementById('nav-title').textContent=p.title;}catch(e){}})();</script>
+<script id="h-first-tr">
+
+
+(function () {
+  var boot = document.currentScript, root = document.documentElement;
+  var list = document.getElementById('list');
+  function eligible() {
+    if (!boot.isConnected || location.hash || list.hasAttribute('data-snap') ||
+        root.hasAttribute('data-h-trnote-pending') || sessionStorage.getItem('jawna.hadith.ui')) return false;
+    for (var i = 0; i < localStorage.length; i++)
+      if (/^jawna\.hadith\.(?!fs$)/.test(localStorage.key(i))) return false;  
+    var s = JSON.parse(localStorage.getItem('jawna.settings') || '{}');
+    return !s.hadith || !s.hadith.length || s.hadith.length === 'short';
+  }
+  function paint(code, book, tr, e, pill) {
+    var screen = JSON.parse(document.getElementById('h-first-screen').textContent);
+    var en = root.lang === 'en' && JSON.parse(document.getElementById('h-first-en').textContent);
+    var tpl = document.createElement('template');
+    tpl.innerHTML = screen.cards;
+     
+    var cards = tpl.content.querySelectorAll('.h-card');
+    for (var i = 0; i < cards.length; i++) {
+      var li = cards[i];
+      if (i >= 3) { li.remove(); continue; }
+      var n = +li.dataset.n, text = book[n];
+      if (!text || (tr && (tr.flagged(e, 'h:' + n) || !tr.usable(e, text)))) return;
+      var title = li.querySelector('.h-title'), original = li.querySelector('.h-text');
+      li.querySelector('.h-head').insertBefore(title, li.querySelector('.h-state'));
+      if (en) { title.textContent = en.h[n]; title.lang = 'en'; title.dir = 'ltr'; }
+      original.lang = 'ar'; original.dir = 'rtl'; original.translate = false;
+      original.setAttribute('data-no-i18n', ''); original.setAttribute('data-keep-digits', '');
+      original.textContent = original.textContent.replace(/-ﷺ-/g, 'ﷺ');
+      var acts = li.querySelector('.h-acts');
+      if (!acts.querySelector('.h-hide')) { var hide = acts.querySelector('[data-act="share"]').cloneNode(true);
+      hide.classList.add('h-hide'); hide.dataset.act = 'hide'; hide.setAttribute('aria-label', 'إخفاء من القائمة');
+      var icon = hide.querySelector('use');
+      icon.setAttribute('href', icon.getAttribute('href').replace('#i-share', '#i-eye-slash'));
+      acts.insertBefore(hide, acts.querySelector('.j-spacer')); }
+      var box = document.createElement('div'), clamp = text.length > 170;
+      box.className = clamp ? 'h-tr is-clamp' : 'h-tr';
+      box.innerHTML = '<p class="h-tr__text jtr-text" translate="no" data-no-i18n data-keep-digits' + (tr ? tr.attrs(e) : ' dir="ltr" lang="en"') + '></p>' +
+        '<div class="h-tr__foot">' + (clamp ? '<button class="h-tr__more" type="button" data-act="trmore" aria-expanded="false">المزيد</button>' : '') +
+        (tr ? tr.pillHTML(e, (book._he || []).indexOf(n) >= 0 ? 'he' : 'hadith', 0, n) : pill) + '</div>';
+      if (text.indexOf('\uFD3F') >= 0 && !/[\u0600-\u06FF]/.test(text.replace(/\uFD3F[^\uFD3E]*\uFD3E/g, '')))
+        text = text.replace(/[\uFD3F\uFD3E]/g, function (c) { return c === '\uFD3F' ? '\uFD3E' : '\uFD3F'; });
+      box.firstChild.textContent = text;
+      if (en) {
+        li.querySelector('.h-num').textContent = n;
+        var grade = li.querySelector('.h-grade');
+        if (grade) grade.textContent = grade.classList.contains('g-muttafaq') ? 'Agreed upon' : 'Sahih';
+        var more = li.querySelector('.h-readmore');
+        if (more) more.textContent = 'Read more';
+        if (clamp) box.querySelector('.h-tr__more').textContent = 'More';
+      }
+      li.insertBefore(box, acts);
+    }
+    root.classList.add('h-has-tr');
+    list.setAttribute('data-snap', ''); list.setAttribute('data-tr-preview', code);
+    list.appendChild(tpl.content);
+    document.getElementById('loading').hidden = true;
+    document.getElementById('count').hidden = true;
+    document.getElementById('bottom-sentinel').hidden = false;
+    document.getElementById('sub').textContent = en ? JSON.parse(document.getElementById('h-head').textContent).n.toLocaleString('en') + ' hadith' : screen.sub;
+    document.getElementById('nav-title').textContent = en ? en.books[0].replace(/^\d+ - /, '') : screen.title;
+    var bar = document.getElementById('bar');
+    var stuck = bar.getBoundingClientRect().top <= document.getElementById('nav').getBoundingClientRect().height + 0.5;
+    bar.classList.toggle('is-stuck', stuck);
+    document.body.classList.toggle('h-stuck', stuck);
+     
+     
+    if (en && !tr) {
+      document.getElementById('search').placeholder = 'Search words or a number';
+       
+      if (!document.getElementById('jtr-css')) {
+        var style = document.createElement('style');
+        style.textContent = ".jtr-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.jtr-ic--sm{width:14px;height:14px}.jtr-text{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;font-size:var(--jtr-fs,16px);line-height:1.62;letter-spacing:0;text-align:start;white-space:pre-line;overflow-wrap:anywhere;font-kerning:normal}.jtr-pill{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:26px;margin:0;padding:3px 10px;border:0;border-radius:999px;background:var(--j-fill-3,var(--s-fill,rgba(118,118,128,.12)));color:var(--j-label-2,var(--s-ink2,var(--muted,#6c6c70)));font:600 12px/1.3 \"Noto Naskh Arabic\",\"Geeza Pro\",\"Segoe UI\",Tahoma,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,transform .15s}";
+        document.head.appendChild(style);
+        document.getElementById('h-translator').addEventListener('load', function () { style.remove(); });
+      }
+      root.removeAttribute('data-i18n-wait');
+    }
+  }
+   
+   
+  try {
+    var stamp = root.getAttribute('data-h-first-en');
+    root.removeAttribute('data-h-first-en');
+    if (stamp && eligible()) {
+      var first = JSON.parse(document.getElementById('h-first-en-book').textContent);
+      if (stamp === first.index) paint('en', first.book, null, null, first.pill);
+    }
+  } catch (_) {}
+  function preview() {
+    var tr = window.JawnaTr, code = tr && tr.lang();
+    if (!code || !eligible()) return;
+    tr.entry(code).then(function (e) {
+      if (!e || !e.items.hadith || e.items.hadith.partial) return;
+      return tr.hadithBook(e, 0).then(function (book) {
+        if (eligible() && tr.lang() === code) paint(code, book, tr, e);
+      });
+    }).catch(function () {});
+  }
+  document.getElementById('h-translator').addEventListener('load', function () {
+    try { preview(); } catch (_) {}
+  });
+})();
+</script>
+</body>
+</html>

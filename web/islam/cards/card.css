@@ -1,0 +1,21 @@
+/* Original signs from Noto Naskh Arabic, Copyright 2022 The Noto Project Authors. SIL OFL 1.1 is embedded in the font. */
+@font-face{font-family:"Fawz Source Signs";src:url("/islam/cards/source-signs-697434ab7933.woff2") format("woff2");font-weight:100 900;unicode-range:U+FD40,U+FD41,U+FD42,U+FD43,U+FD44,U+FD47,U+FD48,U+FD49,U+FD4A,U+FD4C,U+FD4D,U+FD4E,U+FDFB,U+FDFE,U+FDFF}
+@font-face{font-family:"Fawz Card Quran";src:url("/quran/fonts/amiri-quran.woff2") format("woff2");font-display:swap}
+.fz-card-dialog{color:var(--j-label,#151714);background:var(--j-surface,#faf9f5);border:0;border-radius:18px 18px 0 0;padding:0;width:min(100%,32rem);max-width:100%;margin:auto auto 0;max-height:90vh;max-height:90dvh;box-shadow:0 -4px 36px #0004}
+.fz-card-dialog::backdrop{background:#0009}
+.fz-card-inner{padding:14px 16px max(16px,env(safe-area-inset-bottom));display:grid;gap:10px;min-width:0}
+.fz-card-toolbar,.fz-card-formats,.fz-card-actions,.fz-card-pages{display:flex;align-items:center;gap:8px}
+.fz-card-toolbar{justify-content:space-between}.fz-card-toolbar h2{font:inherit;font-size:1.1rem;font-weight:700;margin:0}
+.fz-card-dialog button,.fz-card-dialog select{color:inherit;font:inherit;cursor:pointer;min-height:42px;border:1px solid #8886;border-radius:10px;padding:6px 12px;background:transparent}
+.fz-card-dialog button:disabled{opacity:.45;cursor:default}.fz-card-dialog button:focus-visible,.fz-card-dialog select:focus-visible{outline:3px solid #33996c;outline-offset:2px}
+.fz-card-toolbar button{font:1.5rem/1 sans-serif;min-width:44px}.fz-card-formats{flex-wrap:wrap}.fz-card-formats button{flex:1}
+.fz-card-formats button[aria-pressed=true]{background:#163d30;color:#fff;border-color:#163d30}
+.fz-card-dialog select{max-width:100%;width:100%;background:var(--j-surface,#faf9f5)}.fz-card-dialog select option{color:CanvasText;background:Canvas}
+.fz-card-preview{display:grid;place-items:center;min-height:90px;background:#7772;border-radius:12px;padding:8px}.fz-card-preview canvas{max-width:100%;max-height:min(43dvh,480px);width:auto;height:auto;display:block}
+.fz-card-actions{flex-wrap:wrap}.fz-card-actions button{flex:1}.fz-card-actions .fz-card-share{background:#17543e;color:#fff;border-color:#17543e}
+.fz-card-pages{justify-content:center;direction:ltr}.fz-card-pages button{min-width:44px}.fz-card-pages[hidden],.fz-card-dialog [hidden]{display:none!important}
+.fz-card-note{font-size:.85rem;line-height:1.5;margin:0;color:inherit}
+@media(min-width:700px){.fz-card-dialog{margin:auto;border-radius:18px}}
+@media(max-height:540px){.fz-card-preview canvas{max-height:30dvh}}
+
+.fz-card-backdrop{position:fixed;inset:0;background:#0009;z-index:2147483600}.fz-card-legacy{position:fixed;inset:auto 0 0;z-index:2147483601;overflow:auto}

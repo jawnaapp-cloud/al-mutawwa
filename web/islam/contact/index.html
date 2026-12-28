@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script>
+  <meta charset="utf-8">
+<script id="fawz-early-appearance"> 
+(function () {
+  'use strict';
+  var d = document.documentElement, raw = null, st;
+  try { st = localStorage; raw = JSON.parse(st.getItem('jawna.settings') || 'null'); } catch (_) {}
+  var a = raw && raw.appearance || {}, lang = raw && raw.ui && raw.ui.lang;
+  if (typeof lang !== 'string' || !/^[a-z]{2}$/.test(lang)) {
+    lang = 'ar';
+    if (!(raw && typeof raw === 'object')) try {
+      var l = (navigator.languages && navigator.languages[0] || navigator.language || '').toLowerCase();
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      lang = /^ar\b/.test(l) || /^(Asia\/(Dubai|Riyadh|Qatar|Bahrain|Kuwait|Muscat|Aden|Baghdad|Amman|Damascus|Beirut|Gaza|Hebron)|Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott|Mogadishu|Djibouti))$/.test(tz) ? 'ar' : 'en';
+    } catch (_) {}
+  }
+  d.lang = lang; d.dir = /^(ar|ur|fa|ps|ku|sd|ug|pa)$/.test(lang) ? 'rtl' : 'ltr';
+  try { var tl = st && st.getItem('jawna.tabs.look'); d.setAttribute('data-tablook', tl === 'both' || tl === 'words' ? tl : 'icons');   } catch (_) {}  
+   
+  try {
+    var P = ["auto","white","paper","sepia","mint","rose","lavender","night","black","navy","emerald","dusk"], DK = ["night","black","navy","emerald","dusk"], pal = P.indexOf(a.palette) >= 0 ? a.palette : null; if (pal === 'auto' && !(st && st.getItem('jawna.blackdef'))) pal = 'black';  
+    if (!pal) {
+      var q = st && st.getItem('jawna.quran.theme'); if (q === 'light') q = 'paper'; else if (q === 'dark') q = 'night'; if (P.indexOf(q) < 0) q = null;
+      var t0 = raw && raw.appearance && typeof raw.appearance.theme === 'string' ? a.theme : null, ap = t0 === 'dark' ? (a.black === true ? 'black' : 'night') : t0 === 'system' ? 'auto' : null;
+      if (q && q !== 'auto') pal = ap === 'black' && q === 'night' ? 'black' : (!ap || ap === 'auto' || (DK.indexOf(q) >= 0) === (DK.indexOf(ap) >= 0)) ? q : ap;
+      else pal = ap || 'black';  
+    }
+    var sysDark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (pal === 'black' || (pal === 'auto' && a.black === true && sysDark)) d.setAttribute('data-oled', '');
+    if (d.hasAttribute('data-own-theme')) { if (pal !== 'auto') d.setAttribute('data-qtheme', pal); }
+    else {
+      if (pal !== 'auto') { d.setAttribute('data-pal', pal); d.setAttribute('data-theme', DK.indexOf(pal) >= 0 ? 'dark' : 'light'); }
+      var tint = ['emerald', 'teal', 'blue', 'indigo', 'gold', 'rose'].indexOf(a.tint) >= 0 ? a.tint : 'gold';
+      if (tint !== 'emerald') d.setAttribute('data-tint', tint);
+    }
+  } catch (_) {}
+  if (lang !== 'ar') {  
+    d.setAttribute('data-i18n-wait', ''); try { var iw = document.createElement('style'); iw.textContent = 'html[data-i18n-wait] body>:not(#fawz-snap){visibility:hidden}'; document.head.appendChild(iw); } catch (_) {}
+    setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
+  }
+  if (lang === 'en') {
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
+    if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
+  }
+   
+  try {
+    var fzD = document.documentElement, fzS = localStorage, fzA = (JSON.parse(fzS.getItem('jawna.settings') || 'null') || {}).appearance || {};
+    if (fzA.palette === 'custom') { var fzC = JSON.parse(fzS.getItem('jawna.custompal') || 'null'); if (window.JawnaLab && JawnaLab.on('themeplus') && fzC && fzC.plus) fzC = fzC.plus; if (fzC && fzC.css) {
+      var fzE = document.createElement('style'); fzE.id = 'fawz-custompal'; fzE.textContent = fzC.css; document.head.appendChild(fzE); fzD.removeAttribute('data-oled');
+      if (fzD.hasAttribute('data-own-theme')) fzD.setAttribute('data-qtheme', 'custom'); else { fzD.setAttribute('data-pal', 'custom'); fzD.setAttribute('data-theme', fzC.dark ? 'dark' : 'light'); }
+    } }
+    var fzK = window.FawzFontPlus ? FawzFontPlus.resolve(parseFloat(fzS.getItem('jawna.textscale')) || 1) : Math.max(0.85, Math.min(1.4, parseFloat(fzS.getItem('jawna.textscale')) || 1));
+    if (Math.abs(fzK - 1) > 0.001) {
+      fzD.style.fontSize = (112.5 * fzK).toFixed(2) + '%'; fzD.style.setProperty('--fz', String(fzK)); fzD.setAttribute('data-fz', '');
+      window.fawzFz = window.fawzFz || (function () { var seen = typeof WeakSet === 'function' ? new WeakSet() : null, hooked = false;
+      function walk(rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i], s = r.style; if (s && !(seen && seen.has(r))) { if (seen) seen.add(r); var v = s.getPropertyValue('font-size'); if (v && /\dpx/.test(v) && !/var\(|em\b|%|v[wh]\b|vmin|vmax/.test(v)) s.setProperty('font-size', 'calc(' + v + ' * var(--fz, 1))', s.getPropertyPriority('font-size')); } if (r.cssRules) try { walk(r.cssRules); } catch (e) {} } }
+      return function fz() { var dd = document; if (!hooked) { hooked = true; dd.addEventListener('load', function (e) { var t = e.target; if (t && (t.tagName === 'LINK' || t.tagName === 'STYLE')) fz(); }, true); dd.addEventListener('DOMContentLoaded', fz); window.addEventListener('load', fz); }
+        for (var j = 0; j < dd.styleSheets.length; j++) { try { walk(dd.styleSheets[j].cssRules); } catch (e) {} } }; })();
+      window.fawzFz(); if (window.requestAnimationFrame) requestAnimationFrame(window.fawzFz);
+    }
+  } catch (_) {}
+})();
+</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script id="jawna-ipad-fit">(function(){try{var d=document,n=navigator,s=screen,m=d.querySelector('meta[name=viewport]');if(!m||d.getElementById('jawna-ipad-fit-on')|| 1)return;var base=m.getAttribute('content')||'';if(!/width=device-width/.test(base))return;if(!(n.maxTouchPoints>1&&/iPad|Macintosh|Android/.test(n.userAgent)&&Math.min(s.width,s.height)>=700))return;var t=d.createElement('meta');t.id='jawna-ipad-fit-on';d.head.appendChild(t);function fit(){var sw=Math.min(s.width,s.height),sh=Math.max(s.width,s.height),land=typeof orientation=='number'?Math.abs(orientation)==90:matchMedia('(orientation: landscape)').matches,tbl=d.documentElement.classList.contains('uno-open'),w=land?(tbl?Math.max(700,Math.round(sh/1.44)):1024):(tbl?Math.max(480,Math.round(sw/1.7)):Math.max(600,Math.round(sw/1.45))),dev=land?sh:sw;if(w>=dev){if(m.getAttribute('content')!==base)m.setAttribute('content',base);d.documentElement.removeAttribute('data-tablet-fit');return;}var c=base.replace(/width=device-width/,'width='+w).replace(/,?\s*initial-scale=[\d.]+/,'').replace(/,?\s*maximum-scale=[\d.]+/,'').replace(/^,/,'');if(m.getAttribute('content')!==c)m.setAttribute('content',c);var a=land?'land':'port';if(d.documentElement.getAttribute('data-tablet-fit')!==a)d.documentElement.setAttribute('data-tablet-fit',a);}fit();addEventListener('orientationchange',function(){setTimeout(fit,50);});var lastT=null;new MutationObserver(function(){var x=d.documentElement.classList.contains('uno-open');if(x!==lastT){lastT=x;fit();}}).observe(d.documentElement,{attributes:true,attributeFilter:['class']});var mq=matchMedia('(orientation: landscape)');mq.addListener&&mq.addListener(function(){setTimeout(fit,50);});}catch(e){}})();</script>
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="description" content="تواصل مع فريق تطبيق المطوع لإرسال اقتراح أو الإبلاغ عن خطأ في القرآن أو مواقيت الصلاة أو الأحاديث، ونرد على الرسائل في أقرب وقت ممكن بإذن الله.">
+  <title>تواصل معي · Fawz</title>
+  <link rel="manifest" href="/islam/manifest.webmanifest">
+  <link rel="icon" href="/islam/icons/favicon.svg?v=f529e70fe71e08e3dc7bda7cc20dd6757f47198419a5d7712944d00da41d063b" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/islam/icons/apple-touch-icon.png?v=86f634649e3b32ed1297569aa7bf03b66ea1b8f09a3c74765e8c9b25f4739ad7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="المطوع">
+  <script>   
+(function (root) {
+  var d = root.document; if (!d || !root.sessionStorage || (root.FawzQuick && root.FawzQuick.on())) return;
+  var SN = 'jawna.tabs.snap', CAP = 2500, BUSY = '[aria-busy="true"],[class*="skel"],[class*="shimmer"]';
+  function read() { try { var o = JSON.parse(root.sessionStorage.getItem(SN) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function look() { var h = d.documentElement; return [h.getAttribute('lang'), h.getAttribute('dir'), h.getAttribute('data-theme'), h.getAttribute('data-textsize'), Math.round(root.innerWidth)].join('|'); }
+  function seen(e) { var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < root.innerHeight && r.right > 0 && r.left < root.innerWidth; }
+  function busy(list) { for (var i = 0; i < list.length; i++) if (seen(list[i])) return true; return false; }
+  function key() { return root.location.pathname + root.location.search + root.location.hash; }
+  root.__fawzSnap = { SN: SN, BUSY: BUSY, read: read, look: look, busy: busy, key: key, on: false, hash: null };
+  root.addEventListener('hashchange', function () { if (root.__fawzSnap.hash) root.__fawzSnap.hash(); });  
+  var s, el = null, mo = null, mo2 = null, t0, fix = null;
+  try {
+    if (d.body) return;  
+    var nav = root.performance && root.performance.getEntriesByType ? root.performance.getEntriesByType('navigation')[0] : null;
+    if (nav && nav.type === 'reload') return;
+    s = read()[key()]; if (!s || !s.h || Date.now() - s.t > 6 * 3600e3) return;
+    if ((JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {})[key()]) return;  
+  } catch (e) { return; }
+  root.__fawzSnap.on = true; t0 = root.performance.now();
+  function inSnap(x) { return el && x && x.nodeType === 1 && el.contains(x); }
+  function shield() {  
+    var D = root.Document.prototype, E = root.Element.prototype, qs = D.querySelector, qa = D.querySelectorAll, gi = D.getElementById, eqs = E.querySelector, eqa = E.querySelectorAll;
+    function one(orig, all) { return function (sel) { var x = orig.call(this, sel); if (!inSnap(x)) return x; var l = all.call(this, sel); for (var i = 0; i < l.length; i++) if (!inSnap(l[i])) return l[i]; return null; }; }
+    function many(all) { return function (sel) { var l = all.call(this, sel), i; for (i = 0; i < l.length; i++) if (inSnap(l[i])) break; if (i === l.length) return l; return Array.prototype.filter.call(l, function (x) { return !inSnap(x); }); }; }
+    var dq = one(qs, qa), dqa = many(qa), q1 = one(eqs, eqa), qn = many(eqa);
+    D.querySelector = dq; D.querySelectorAll = dqa;
+    D.getElementById = function (id) { var x = gi.call(this, id); if (!inSnap(x)) return x; var l = qa.call(this, '[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === id && !inSnap(l[i])) return l[i]; return null; };
+    E.querySelector = function (sel) { return this === el || inSnap(this) ? eqs.call(this, sel) : q1.call(this, sel); };
+    E.querySelectorAll = function (sel) { return this === el || inSnap(this) ? eqa.call(this, sel) : qn.call(this, sel); };
+    fix = function () { D.querySelector = qs; D.querySelectorAll = qa; D.getElementById = gi; E.querySelector = eqs; E.querySelectorAll = eqa; };
+  }
+  function done() {
+    if (!root.__fawzSnap.on) return; root.__fawzSnap.on = false;
+    if (mo) mo.disconnect(); if (mo2) mo2.disconnect();
+    if (fix) fix(); if (el && el.parentNode) el.parentNode.removeChild(el); el = null;
+    d.removeEventListener('pointerdown', done, true);
+  }
+  function ready() {  
+    if (d.readyState === 'loading') return false;
+    if (busy(d.querySelectorAll(BUSY))) return false;
+    el.style.visibility = 'hidden'; var txt = d.body.innerText || ''; el.style.visibility = '';
+    if (txt.length < Math.min(s.n * 0.6, s.n - 40)) return false;
+    if (!s.dash && /-{1,2}:-{2}/.test(txt)) return false;
+    return true;
+  }
+  function fast() { try { var f = JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {}; f[key()] = 1; root.sessionStorage.setItem(SN + '.fast', JSON.stringify(f)); } catch (e) {} }
+  function watch() {
+    var holds = false, held = false, n = 0;
+    (function tick() {
+      if (!root.__fawzSnap.on) return;
+      if (root.performance.now() - t0 > CAP) return done();
+      if (!holds && d.readyState !== 'loading') { holds = true; var h = (root.fawzHolds || []).map(function (p) { return Promise.resolve(p).catch(function () {}); }); Promise.all(h).then(function () { held = true; }); }
+      if (held && (n++ % 2 === 0) && ready()) { if (n === 1 && !(root.fawzHolds || []).length) fast(); return root.requestAnimationFrame(function () { root.requestAnimationFrame(done); }); }
+      root.requestAnimationFrame(tick);
+    })();
+  }
+  function mount() {
+    if (el || !d.body || !root.__fawzSnap.on) return;
+    if (s.look !== look()) { done(); return; }
+    var old = !!nav && nav.type === 'back_forward', y0 = old ? s.y || 0 : 0;  
+    if (y0 !== (s.y || 0) && s.y > root.innerHeight * .4) { done(); return; }  
+    el = d.createElement('div'); el.id = 'fawz-snap'; el.setAttribute('aria-hidden', 'true'); el.setAttribute('inert', '');
+    var clear = function (v) { return !v || v === 'transparent' || /,\s*0\)$/.test(v); }, bg = root.getComputedStyle(d.body).backgroundColor;  
+    if (clear(bg)) bg = root.getComputedStyle(d.documentElement).backgroundColor; if (clear(bg)) bg = 'Canvas';
+    el.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:' + bg;
+    el.innerHTML = '<div style="position:relative;box-sizing:border-box;min-height:100%;margin-left:' + s.l + 'px;width:' + s.w + 'px;padding:' + s.pad + '">' + s.h + '</div>';
+    shield();
+    d.body.appendChild(el);
+    var place = function () { try { el.scrollTop = y0; (old && s.sc || []).forEach(function (a) { var l = el.querySelectorAll('[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === a[0]) { l[i].scrollTop = a[1]; l[i].scrollLeft = a[2]; break; } }); } catch (e) {} };
+    place();
+    var toEnd = function () { if (el && d.body && d.body.lastElementChild !== el) { d.body.appendChild(el); place(); } };  
+    mo2 = new MutationObserver(function () { if (d.readyState !== 'loading') toEnd(); });  
+    d.addEventListener('readystatechange', toEnd, { once: true });
+    mo2.observe(d.body, { childList: true });
+    d.addEventListener('pointerdown', done, true);
+    watch();
+  }
+  mo = new MutationObserver(function () { if (d.body) { mo.disconnect(); mount(); } });
+  mo.observe(d.documentElement, { childList: true });
+  root.addEventListener('pageshow', function (e) { if (e.persisted) done(); });
+})(window);
+</script>
+  <script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer></script>
+  <link rel="stylesheet" href="/islam/ui/jawna-ui.css?v=76cb07f5ec42">
+  
+  <script src="/islam/ui/jawna-ui.js?v=ff70495ab2a4" defer></script>
+  <script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
+
+<style id="jawna-nozoom-css">
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:where(body,body *){touch-action:pan-x pan-y} 
+:where(.uno,.uno *,.pc,.pc *,canvas):not(input,textarea,select,[contenteditable],[contenteditable] *){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+@media (pointer:coarse){input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=button],[type=submit]),select,textarea{font-size:max(16px,1em)!important}}
+</style>
+<script id="jawna-nozoom-js">document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script>
+
+  
+  <script src="/islam/sync.js?v=f7c108048418" defer></script>
+  <link rel="stylesheet" href="/islam/ui/fawz-defaults.css?v=908508b5f1ab" data-fawz-comfort-defaults><link rel="stylesheet" href="/islam/ui/fawz-ipad.css?v=ac515d5f55b9" media="(min-width:768px) and (min-height:600px)" data-fawz-ipad>
+
+<style id="fawz-privacy-anchor25">#privacy,#h-data{scroll-margin-top:calc(64px + env(safe-area-inset-top))}</style>
+
+
+
+<link rel="stylesheet" href="/islam/contact/contact.css?v=d4131f58a140"><script src="/islam/contact/contact.js?v=dff6688596f3" defer></script>
+</head>
+<body class="support-page" data-no-i18n>
+  <header class="support-top"><a id="contact-back" href="/islam/settings/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span id="contact-back-t">الإعدادات</span></a><h1 id="contact-title">تواصل معي</h1><span class="support-mark" aria-hidden="true"><img src="/islam/icons/apple-touch-icon.png?v=86f634649e3b32ed1297569aa7bf03b66ea1b8f09a3c74765e8c9b25f4739ad7" width="30" height="30" alt="" style="display:block;border-radius:8px"></span></header>
+  <main class="support-main">
+    <div class="support-ways">
+      <a href="mailto:support@jawna.app"><svg class="sw-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span id="email-label">البريد الإلكتروني</span><small dir="ltr">support@jawna.app</small></a>
+    </div>
+    <p class="support-intro" id="contact-intro">أرسل رسالتك هنا. سيظهر الرد في هذه المحادثة، دون تسجيل دخول.</p>
+    <details class="support-name" id="name-details"><summary id="name-summary">اسمك (اختياري)</summary><form id="name-form"><label for="contact-name" id="name-label">كيف أناديك؟</label><div><input id="contact-name" maxlength="40" autocomplete="given-name" dir="auto"><button type="submit" id="name-save">حفظ</button></div></form></details>
+    <div class="support-chat" id="contact-chat" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0"><button type="button" id="contact-older" hidden>رسائل أقدم</button><p id="contact-empty">يسعدني سماع اقتراحك أو مساعدتك.</p><div id="contact-messages"></div></div>
+    <p class="support-status" id="contact-status" role="status" hidden></p>
+    <form class="support-compose" id="contact-form"><label class="support-sr" for="contact-message" id="message-label">رسالتك</label><textarea id="contact-message" maxlength="1000" rows="1" dir="auto" placeholder="اكتب رسالتك…" enterkeyhint="enter" aria-describedby="contact-count"></textarea><button type="submit" id="contact-send" disabled aria-label="إرسال"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19 0-14M6 11l6-6 6 6"/></svg></button><small id="contact-count" dir="ltr">0 / 1000</small></form>
+  </main>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no, viewport-fit=cover">
+<style>html{touch-action:pan-x pan-y}</style>
+<script>document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script>
+  <meta name="color-scheme" content="light dark">
+  <title>بدون اتصال · المطوع</title>
+  <style>
+    :root{--bg:#f2f2f7;--card:#fff;--ink:#000;--muted:#3c3c4399;--tint:#0d4a37;--line:#3c3c4329}
+    @media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#fff;--muted:#ebebf599;--tint:#3fbf8f;--line:#54545899}}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Arabic","Noto Naskh Arabic",system-ui,sans-serif}
+    main{max-width:30rem;margin:0 auto;padding:calc(env(safe-area-inset-top) + 40px) 16px 40px;text-align:center}
+    img{width:76px;height:76px;border-radius:18px}
+    h1{font-size:1.3rem;margin:14px 0 6px}
+    p{color:var(--muted);line-height:1.7;margin:0 0 18px}
+    ul{list-style:none;padding:0;margin:0;background:var(--card);border-radius:14px;text-align:start;overflow:hidden}
+    li a{display:block;padding:14px 16px;color:var(--ink);text-decoration:none;border-bottom:.5px solid var(--line)}
+    li:last-child a{border-bottom:0}
+    small{display:block;margin-top:18px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/islam/icons/icon-192.png" alt="">
+    <h1>أنت غير متصل بالإنترنت</h1>
+    <p>هذه الميزة تحتاج اتصالًا (التلاوات الصوتية، المساجد القريبة، التسميع الذكي). كل ما يلي يعمل بدون إنترنت:</p>
+    <ul>
+      <li><a href="/islam/prayer/">مواقيت الصلاة</a></li>
+      <li><a href="/islam/quran/">القرآن الكريم والتفاسير</a></li>
+      <li><a href="/islam/hadith/">الأحاديث</a></li>
+      <li><a href="/islam/adhkar/">الأذكار</a></li>
+      <li><a href="/islam/qibla/">القبلة</a></li>
+      <li><a href="/islam/alarm/">المنبّه</a></li>
+      <li><a href="/islam/adhkar/#tasbih">السبحة</a></li>
+      <li><a href="/islam/settings/">الإعدادات</a></li>
+    </ul>
+    <small>You are offline. Audio recitations, nearby mosques and AI recitation check need a connection; everything above works offline.</small>
+  </main>
+</body>
+</html>

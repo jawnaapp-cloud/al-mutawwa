@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script>
+  <meta charset="utf-8">
+<script id="fawz-early-appearance"> 
+(function () {
+  'use strict';
+  var d = document.documentElement, raw = null, st;
+  try { st = localStorage; raw = JSON.parse(st.getItem('jawna.settings') || 'null'); } catch (_) {}
+  var a = raw && raw.appearance || {}, lang = raw && raw.ui && raw.ui.lang;
+  if (typeof lang !== 'string' || !/^[a-z]{2}$/.test(lang)) {
+    lang = 'ar';
+    if (!(raw && typeof raw === 'object')) try {
+      var l = (navigator.languages && navigator.languages[0] || navigator.language || '').toLowerCase();
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      lang = /^ar\b/.test(l) || /^(Asia\/(Dubai|Riyadh|Qatar|Bahrain|Kuwait|Muscat|Aden|Baghdad|Amman|Damascus|Beirut|Gaza|Hebron)|Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott|Mogadishu|Djibouti))$/.test(tz) ? 'ar' : 'en';
+    } catch (_) {}
+  }
+  d.lang = lang; d.dir = /^(ar|ur|fa|ps|ku|sd|ug|pa)$/.test(lang) ? 'rtl' : 'ltr';
+  try { var tl = st && st.getItem('jawna.tabs.look'); d.setAttribute('data-tablook', tl === 'both' || tl === 'words' ? tl : 'icons');   } catch (_) {}  
+   
+  try {
+    var P = ["auto","white","paper","sepia","mint","rose","lavender","night","black","navy","emerald","dusk"], DK = ["night","black","navy","emerald","dusk"], pal = P.indexOf(a.palette) >= 0 ? a.palette : null; if (pal === 'auto' && !(st && st.getItem('jawna.blackdef'))) pal = 'black';  
+    if (!pal) {
+      var q = st && st.getItem('jawna.quran.theme'); if (q === 'light') q = 'paper'; else if (q === 'dark') q = 'night'; if (P.indexOf(q) < 0) q = null;
+      var t0 = raw && raw.appearance && typeof raw.appearance.theme === 'string' ? a.theme : null, ap = t0 === 'dark' ? (a.black === true ? 'black' : 'night') : t0 === 'system' ? 'auto' : null;
+      if (q && q !== 'auto') pal = ap === 'black' && q === 'night' ? 'black' : (!ap || ap === 'auto' || (DK.indexOf(q) >= 0) === (DK.indexOf(ap) >= 0)) ? q : ap;
+      else pal = ap || 'black';  
+    }
+    var sysDark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (pal === 'black' || (pal === 'auto' && a.black === true && sysDark)) d.setAttribute('data-oled', '');
+    if (d.hasAttribute('data-own-theme')) { if (pal !== 'auto') d.setAttribute('data-qtheme', pal); }
+    else {
+      if (pal !== 'auto') { d.setAttribute('data-pal', pal); d.setAttribute('data-theme', DK.indexOf(pal) >= 0 ? 'dark' : 'light'); }
+      var tint = ['emerald', 'teal', 'blue', 'indigo', 'gold', 'rose'].indexOf(a.tint) >= 0 ? a.tint : 'gold';
+      if (tint !== 'emerald') d.setAttribute('data-tint', tint);
+    }
+  } catch (_) {}
+   
+  d.setAttribute('data-p-wait', ''); try { var pw = document.createElement('style'); pw.textContent = 'html[data-p-wait] body>:not(#fawz-snap){visibility:hidden;content-visibility:hidden}'; document.head.appendChild(pw); } catch (_) {}
+  document.addEventListener('DOMContentLoaded', function () { d.removeAttribute('data-p-wait'); }); setTimeout(function () { d.removeAttribute('data-p-wait'); }, 3000);  
+  if (lang !== 'ar') {    
+    d.setAttribute('data-i18n-wait', ''); try { var iw = document.createElement('style'); iw.textContent = 'html[data-i18n-wait] body>:not(#fawz-snap){visibility:hidden}'; document.head.appendChild(iw); } catch (_) {}
+    setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
+  }
+  if (lang === 'en') {
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
+    if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
+  }
+   
+  try {
+    var fzD = document.documentElement, fzS = localStorage, fzA = (JSON.parse(fzS.getItem('jawna.settings') || 'null') || {}).appearance || {};
+    if (fzA.palette === 'custom') { var fzC = JSON.parse(fzS.getItem('jawna.custompal') || 'null'); if (fzC && fzC.css) {
+      var fzE = document.createElement('style'); fzE.id = 'fawz-custompal'; fzE.textContent = fzC.css; document.head.appendChild(fzE); fzD.removeAttribute('data-oled');
+      if (fzD.hasAttribute('data-own-theme')) fzD.setAttribute('data-qtheme', 'custom'); else { fzD.setAttribute('data-pal', 'custom'); fzD.setAttribute('data-theme', fzC.dark ? 'dark' : 'light'); }
+    } }
+    var fzK = Math.max(0.85, Math.min(1.4, parseFloat(fzS.getItem('jawna.textscale')) || 1));
+    if (Math.abs(fzK - 1) > 0.001) {
+      fzD.style.fontSize = (112.5 * fzK).toFixed(2) + '%'; fzD.style.setProperty('--fz', String(fzK)); fzD.setAttribute('data-fz', '');
+      window.fawzFz = window.fawzFz || (function () { var seen = typeof WeakSet === 'function' ? new WeakSet() : null, hooked = false;
+      function walk(rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i], s = r.style; if (s && !(seen && seen.has(r))) { if (seen) seen.add(r); var v = s.getPropertyValue('font-size'); if (v && /\dpx/.test(v) && !/var\(|em\b|%|v[wh]\b|vmin|vmax/.test(v)) s.setProperty('font-size', 'calc(' + v + ' * var(--fz, 1))', s.getPropertyPriority('font-size')); } if (r.cssRules) try { walk(r.cssRules); } catch (e) {} } }
+      return function fz() { var dd = document; if (!hooked) { hooked = true; dd.addEventListener('load', function (e) { var t = e.target; if (t && (t.tagName === 'LINK' || t.tagName === 'STYLE')) fz(); }, true); dd.addEventListener('DOMContentLoaded', fz); window.addEventListener('load', fz); }
+        for (var j = 0; j < dd.styleSheets.length; j++) { try { walk(dd.styleSheets[j].cssRules); } catch (e) {} } }; })();
+      window.fawzFz(); if (window.requestAnimationFrame) requestAnimationFrame(window.fawzFz);
+    }
+  } catch (_) {}
+})();
+</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script id="jawna-ipad-fit">(function(){try{var d=document,n=navigator,s=screen,m=d.querySelector('meta[name=viewport]');if(!m||d.getElementById('jawna-ipad-fit-on')|| 1)return;var base=m.getAttribute('content')||'';if(!/width=device-width/.test(base))return;if(!(n.maxTouchPoints>1&&/iPad|Macintosh|Android/.test(n.userAgent)&&Math.min(s.width,s.height)>=700))return;var t=d.createElement('meta');t.id='jawna-ipad-fit-on';d.head.appendChild(t);function fit(){var sw=Math.min(s.width,s.height),sh=Math.max(s.width,s.height),land=typeof orientation=='number'?Math.abs(orientation)==90:matchMedia('(orientation: landscape)').matches,tbl=d.documentElement.classList.contains('uno-open'),w=land?(tbl?Math.max(700,Math.round(sh/1.44)):1024):(tbl?Math.max(480,Math.round(sw/1.7)):Math.max(600,Math.round(sw/1.45))),dev=land?sh:sw;if(w>=dev){if(m.getAttribute('content')!==base)m.setAttribute('content',base);d.documentElement.removeAttribute('data-tablet-fit');return;}var c=base.replace(/width=device-width/,'width='+w).replace(/,?\s*initial-scale=[\d.]+/,'').replace(/,?\s*maximum-scale=[\d.]+/,'').replace(/^,/,'');if(m.getAttribute('content')!==c)m.setAttribute('content',c);var a=land?'land':'port';if(d.documentElement.getAttribute('data-tablet-fit')!==a)d.documentElement.setAttribute('data-tablet-fit',a);}fit();addEventListener('orientationchange',function(){setTimeout(fit,50);});var lastT=null;new MutationObserver(function(){var x=d.documentElement.classList.contains('uno-open');if(x!==lastT){lastT=x;fit();}}).observe(d.documentElement,{attributes:true,attributeFilter:['class']});var mq=matchMedia('(orientation: landscape)');mq.addListener&&mq.addListener(function(){setTimeout(fit,50);});}catch(e){}})();</script>
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="description" content="منبه المطوع للاستيقاظ لصلاة الفجر: مهام تمنع الغفوة، وأصوات تلاوة وأذان بأصوات مختارة، وتنبيه عند دخول وقت كل صلاة حسب موقعك، مجانًا وبلا إعلانات.">
+  <title>المنبّه · المطوع</title>
+  <link rel="manifest" href="/islam/manifest.webmanifest">
+  <link rel="icon" href="/islam/icons/favicon.svg?v=f529e70fe71e08e3dc7bda7cc20dd6757f47198419a5d7712944d00da41d063b" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/islam/icons/apple-touch-icon.png?v=86f634649e3b32ed1297569aa7bf03b66ea1b8f09a3c74765e8c9b25f4739ad7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="المطوع">
+  <script>   
+(function (root) {
+  var d = root.document; if (!d || !root.sessionStorage || (root.FawzQuick && root.FawzQuick.on())) return;
+  var SN = 'jawna.tabs.snap', CAP = 2500, BUSY = '[aria-busy="true"],[class*="skel"],[class*="shimmer"]';
+  function read() { try { var o = JSON.parse(root.sessionStorage.getItem(SN) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function look() { var h = d.documentElement; return [h.getAttribute('lang'), h.getAttribute('dir'), h.getAttribute('data-theme'), h.getAttribute('data-textsize'), Math.round(root.innerWidth)].join('|'); }
+  function seen(e) { var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < root.innerHeight && r.right > 0 && r.left < root.innerWidth; }
+  function busy(list) { for (var i = 0; i < list.length; i++) if (seen(list[i])) return true; return false; }
+  function key() { return root.location.pathname + root.location.search + root.location.hash; }
+  root.__fawzSnap = { SN: SN, BUSY: BUSY, read: read, look: look, busy: busy, key: key, on: false, hash: null };
+  root.addEventListener('hashchange', function () { if (root.__fawzSnap.hash) root.__fawzSnap.hash(); });  
+  var s, el = null, mo = null, mo2 = null, t0, fix = null;
+  try {
+    if (d.body) return;  
+    var nav = root.performance && root.performance.getEntriesByType ? root.performance.getEntriesByType('navigation')[0] : null;
+    if (nav && nav.type === 'reload') return;
+    s = read()[key()]; if (!s || !s.h || Date.now() - s.t > 6 * 3600e3) return;
+    if ((JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {})[key()]) return;  
+  } catch (e) { return; }
+  root.__fawzSnap.on = true; t0 = root.performance.now();
+  function inSnap(x) { return el && x && x.nodeType === 1 && el.contains(x); }
+  function shield() {  
+    var D = root.Document.prototype, E = root.Element.prototype, qs = D.querySelector, qa = D.querySelectorAll, gi = D.getElementById, eqs = E.querySelector, eqa = E.querySelectorAll;
+    function one(orig, all) { return function (sel) { var x = orig.call(this, sel); if (!inSnap(x)) return x; var l = all.call(this, sel); for (var i = 0; i < l.length; i++) if (!inSnap(l[i])) return l[i]; return null; }; }
+    function many(all) { return function (sel) { var l = all.call(this, sel), i; for (i = 0; i < l.length; i++) if (inSnap(l[i])) break; if (i === l.length) return l; return Array.prototype.filter.call(l, function (x) { return !inSnap(x); }); }; }
+    var dq = one(qs, qa), dqa = many(qa), q1 = one(eqs, eqa), qn = many(eqa);
+    D.querySelector = dq; D.querySelectorAll = dqa;
+    D.getElementById = function (id) { var x = gi.call(this, id); if (!inSnap(x)) return x; var l = qa.call(this, '[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === id && !inSnap(l[i])) return l[i]; return null; };
+    E.querySelector = function (sel) { return this === el || inSnap(this) ? eqs.call(this, sel) : q1.call(this, sel); };
+    E.querySelectorAll = function (sel) { return this === el || inSnap(this) ? eqa.call(this, sel) : qn.call(this, sel); };
+    fix = function () { D.querySelector = qs; D.querySelectorAll = qa; D.getElementById = gi; E.querySelector = eqs; E.querySelectorAll = eqa; };
+  }
+  function done() {
+    if (!root.__fawzSnap.on) return; root.__fawzSnap.on = false;
+    if (mo) mo.disconnect(); if (mo2) mo2.disconnect();
+    if (fix) fix(); if (el && el.parentNode) el.parentNode.removeChild(el); el = null;
+    d.removeEventListener('pointerdown', done, true);
+  }
+  function ready() {  
+    if (d.readyState === 'loading') return false;
+    if (busy(d.querySelectorAll(BUSY))) return false;
+    el.style.visibility = 'hidden'; var txt = d.body.innerText || ''; el.style.visibility = '';
+    if (txt.length < Math.min(s.n * 0.6, s.n - 40)) return false;
+    if (!s.dash && /-{1,2}:-{2}/.test(txt)) return false;
+    return true;
+  }
+  function fast() { try { var f = JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {}; f[key()] = 1; root.sessionStorage.setItem(SN + '.fast', JSON.stringify(f)); } catch (e) {} }
+  function watch() {
+    var holds = false, held = false, n = 0;
+    (function tick() {
+      if (!root.__fawzSnap.on) return;
+      if (root.performance.now() - t0 > CAP) return done();
+      if (!holds && d.readyState !== 'loading') { holds = true; var h = (root.fawzHolds || []).map(function (p) { return Promise.resolve(p).catch(function () {}); }); Promise.all(h).then(function () { held = true; }); }
+      if (held && (n++ % 2 === 0) && ready()) { if (n === 1 && !(root.fawzHolds || []).length) fast(); return root.requestAnimationFrame(function () { root.requestAnimationFrame(done); }); }
+      root.requestAnimationFrame(tick);
+    })();
+  }
+  function mount() {
+    if (el || !d.body || !root.__fawzSnap.on) return;
+    if (s.look !== look()) { done(); return; }
+    var old = !!nav && nav.type === 'back_forward', y0 = old ? s.y || 0 : 0;  
+    if (y0 !== (s.y || 0) && s.y > root.innerHeight * .4) { done(); return; }  
+    el = d.createElement('div'); el.id = 'fawz-snap'; el.setAttribute('aria-hidden', 'true'); el.setAttribute('inert', '');
+    var clear = function (v) { return !v || v === 'transparent' || /,\s*0\)$/.test(v); }, bg = root.getComputedStyle(d.body).backgroundColor;  
+    if (clear(bg)) bg = root.getComputedStyle(d.documentElement).backgroundColor; if (clear(bg)) bg = 'Canvas';
+    el.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:' + bg;
+    el.innerHTML = '<div style="position:relative;box-sizing:border-box;min-height:100%;margin-left:' + s.l + 'px;width:' + s.w + 'px;padding:' + s.pad + '">' + s.h + '</div>';
+    shield();
+    d.body.appendChild(el);
+    var place = function () { try { el.scrollTop = y0; (old && s.sc || []).forEach(function (a) { var l = el.querySelectorAll('[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === a[0]) { l[i].scrollTop = a[1]; l[i].scrollLeft = a[2]; break; } }); } catch (e) {} };
+    place();
+    var toEnd = function () { if (el && d.body && d.body.lastElementChild !== el) { d.body.appendChild(el); place(); } };  
+    mo2 = new MutationObserver(function () { if (d.readyState !== 'loading') toEnd(); });  
+    d.addEventListener('readystatechange', toEnd, { once: true });
+    mo2.observe(d.body, { childList: true });
+    d.addEventListener('pointerdown', done, true);
+    watch();
+  }
+  mo = new MutationObserver(function () { if (d.body) { mo.disconnect(); mount(); } });
+  mo.observe(d.documentElement, { childList: true });
+  root.addEventListener('pageshow', function (e) { if (e.persisted) done(); });
+})(window);
+</script>
+  <script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer></script>
+  <link rel="preload" href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/islam/ui/jawna-ui.css?v=76cb07f5ec42">
+  <link rel="stylesheet" href="/alarm/alarm.css?v=5d223e131406">
+  <script src="/islam/ui/jawna-ui.js?v=ff70495ab2a4" defer></script>
+  <script src="/islam/alarm/adhan-options.js?v=eceb4390c140" defer></script>
+  <script src="/alarm/adhan.min.js?v=7a1a69cd4f59c04e6b41d0f0b6d51178d2c8fe18f41b82dffee1641676aa7822" defer></script>
+  <script src="/alarm/alarm-core.js?v=d17961cbbc64" defer></script>
+  <script src="/islam/ui/jawna-quran-meta.js?v=7aae95ca7e4d4f52782ca0031335b510e99358b0612d25f7d007edf1e1e677d4" defer></script>
+  <script src="/islam/alarm/alarm-sounds.js?v=83950f115e40" defer></script>
+  <script src="/islam/alarm/mission-settings.js?v=a7d90ef195ba" defer></script>
+  <script src="/alarm/alarm.js?v=4d7987ac1a76" defer blocking="render" data-jawna-fawz-alarm-firstpaint></script>
+  <script src="/islam/reminders/reminders-runtime.js?v=28de5caa27b1" defer></script>
+  <script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
+
+<style id="jawna-nozoom-css">
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:where(body,body *){touch-action:pan-x pan-y} 
+:where(.uno,.uno *,.pc,.pc *,canvas):not(input,textarea,select,[contenteditable],[contenteditable] *){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+@media (pointer:coarse){input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=button],[type=submit]),select,textarea{font-size:max(16px,1em)!important}}
+</style>
+<script id="jawna-nozoom-js">document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script>
+
+  
+  <script src="/islam/sync.js?v=f7c108048418" defer></script>
+  <link rel="stylesheet" href="/islam/ui/fawz-defaults.css?v=908508b5f1ab" data-fawz-comfort-defaults><link rel="stylesheet" href="/islam/ui/fawz-ipad.css?v=ac515d5f55b9" media="(min-width:768px) and (min-height:600px)" data-fawz-ipad>
+
+
+<style id="fawz-sunnahtab"> .p-switch{grid-template-columns:repeat(3,1fr)}</style>
+<style id="fawz-alarmmerge">#home > .p-switch{display:none!important}</style>
+<script src="/islam/settings/alerts/alerts.js?v=1aa84b659aa9" defer></script>
+</head>
+<body class="j-app a-page">
+  <div class="j-pattern" aria-hidden="true"></div>
+
+  <header class="j-nav">
+    <div class="j-nav__bar">
+      <div class="j-nav__lead"><a class="j-back" href="/islam/home/"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-left"/></svg><span>القائمة</span></a></div><script> (function(){try{if(!(function(){try{var v=sessionStorage.getItem('fz.from')||'';var m=/^prayer:(\d+)$/.exec(v);return !!m&&Date.now()-m[1]<15000}catch(e){return false}})())return;var a=document.querySelector('.j-nav__lead .j-back');if(!a)return;a.href='/islam/prayer/';var en=false;try{en=(JSON.parse(localStorage.getItem('jawna.settings'))||{}).ui.lang==='en'}catch(_){}a.querySelector('span').textContent=en?'Prayer times':'مواقيت الصلاة';}catch(e){}})();</script>
+      <div class="j-nav__title" aria-hidden="true">المنبّه</div>
+      <div class="j-nav__trail">
+        <button class="j-icon-btn" id="add-top" type="button" aria-label="منبه جديد"><svg class="ji ji-lg" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-plus"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="j-main">
+    <a class="j-row" id="alert-setup-banner" data-no-i18n hidden href="/islam/settings/alerts/" style="color:#b77900">إعداد التنبيهات</a>
+    <div class="j-nav-spacer"></div>
+    <div class="j-largetitle-wrap p-head">
+      <h1 class="j-largetitle">المنبّه</h1>
+      <p class="j-subtitle">استيقظ على القرآن، مع مهمة تتأكد من استيقاظك</p>
+    </div>
+
+    <nav class="p-switch" aria-label="الصلاة والمنبّه">
+      <a href="/islam/prayer/">المواقيت</a>
+      <a href="/islam/alarm/" aria-current="page">المنبّه</a>
+      <a href="/islam/prayer/#sunnah" id="sn-tab" data-no-i18n>السنن</a>
+    </nav>
+    <script> (function(){var d=document,s={},t=d.getElementById('sn-tab');if(!t)return;try{s=JSON.parse(localStorage.getItem('jawna.settings'))||{};}catch(_){}if((s.ui&&s.ui.lang==='en')||d.documentElement.lang==='en')t.textContent='Sunnah';if(d.body.classList.contains('p-page')&&location.hash==='#sunnah'){d.body.classList.add('p-sn-on');var n=t.parentNode.querySelector('a[aria-current]');if(n)n.removeAttribute('aria-current');t.setAttribute('aria-current','page');}})();</script>
+
+    <div id="alarm-tabs" class="alarm-tabs" role="tablist" aria-label="المنبهات والتذكيرات" data-i18n-aria="المنبهات والتذكيرات" data-no-i18n>
+      <button id="reminders-tab" role="tab" aria-controls="reminders-panel" aria-selected="true" type="button">التذكيرات</button>
+      <button id="alarms-tab" role="tab" aria-controls="alarms-panel" aria-selected="false" type="button">المنبهات</button>
+    </div>
+    <div id="alarms-panel" role="tabpanel" aria-labelledby="alarms-tab" hidden>
+    <div id="alarm-access-warning" class="j-notice" hidden data-no-i18n></div>
+    <section class="p-hero a-hero j-rise" aria-live="polite">
+      <svg class="p-hero__star" viewBox="0 0 200 200" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width=".7">
+          <path d="M100 8l27 65 65 27-65 27-27 65-27-65-65-27 65-27z"/>
+          <path d="M35 35h130v130H35z"/><path d="M35 35h130v130H35z" transform="rotate(45 100 100)"/>
+          <circle cx="100" cy="100" r="46"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="92"/>
+        </g>
+      </svg>
+      <div class="p-hero__glow" aria-hidden="true"></div>
+      <div class="p-hero__top"><span class="p-hero__eyebrow next-label">المنبه القادم</span></div>
+      <div class="p-hero__main">
+        <div>
+          <p id="next-time" class="a-hero__time next-time">لا يوجد</p>
+          <p id="next-in" class="a-hero__in next-in"></p>
+        </div>
+        <span class="a-hero__icon" aria-hidden="true"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-alarm"/></svg></span>
+      </div>
+    </section>
+
+    <section id="web-note" class="j-notice a-note" hidden>
+      <svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-moon"/></svg>
+      <div class="a-note__body"><b>في المتصفح</b><p>يرن المنبه والصفحة مفتوحة فقط، وتطبيق المطوع يرن دائمًا. ابدأ وضع النوم والجهاز على الشاحن.</p></div>
+      <button id="sleep" class="j-btn j-btn--primary j-btn--sm" type="button">وضع النوم</button>
+    </section>
+
+    <section class="j-section" aria-labelledby="alarms-h">
+      <h2 class="j-section-header" id="alarms-h">المنبهات</h2>
+      <ul id="alarms" class="j-list alarms"></ul>
+      <button id="add" class="j-btn j-btn--secondary j-btn--block a-add" type="button"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-plus"/></svg>منبه جديد</button>
+    </section>
+    </div><div id="reminders-panel" role="tabpanel" aria-labelledby="reminders-tab">
+    <section class="j-section" aria-label="التذكيرات">
+      <ul class="j-list has-icons"><li><a class="j-row" href="/islam/reminders/"><span class="j-row__icon" style="--c:var(--j-c-red)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-bell"/></svg></span><span class="j-row__body"><span class="j-row__title">التذكيرات</span><span class="j-row__sub">الأذكار والورد والكهف والصيام</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li></ul>
+    </section>
+
+    <section class="j-section place" aria-labelledby="adhan-h">
+      <h2 class="j-section-header" id="adhan-h">الأذان عند دخول الوقت</h2>
+      <div id="today" class="j-list has-icons today" role="group" aria-label="الأذان لكل صلاة" hidden data-jawna-fawz-prayer-dedupe></div>
+      <ul class="j-list has-icons" style="margin-top:12px">
+        <li><a class="j-row" href="/islam/prayer/"><span class="j-row__icon" style="--c:var(--j-c-emerald)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-bell"/></svg></span><span class="j-row__body"><span class="j-row__title">الأذان لكل صلاة</span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li>
+        <li hidden><button class="j-row" id="locate" type="button"><span class="j-row__icon" style="--c:var(--j-c-blue)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-location"/></svg></span><span class="j-row__body"><span class="j-row__title">المواقيت لـ</span></span><span class="j-row__value" id="place-name">الإمارات</span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></button></li>
+      </ul>
+      <div id="adhan-options"></div>
+      <p class="j-section-footer">الطريقة والمذهب وتعديل الدقائق من <a href="/islam/settings/#h-prayer">الإعدادات</a>.</p>
+    </section>
+    <section id="reminder-sounds" class="j-section" data-no-i18n></section>
+    </div>
+    <script>
+
+(function(){var d=document,ls=null;try{ls=localStorage;}catch(_){}
+function g(k){try{return ls&&ls.getItem(k);}catch(_){return null;}}
+function s(k,v){try{ls&&ls.setItem(k,v);}catch(_){}}
+function fromHash(){var h=(location.hash||'').slice(1).toLowerCase();return /^(alarms?|wake(-?up)?|mission|sleep)$/.test(h)?'alarms':/^(reminders?|adhan|athan|azan|prayers?|alerts?|sounds?|notifications?)$/.test(h)?'reminders':null;}
+var p=g('fawz.alarm.pick'),t=/[?&]ring\b/.test(location.search)?'alarms':fromHash()||(p==='alarms'||p==='reminders'?p:'reminders');
+s('fawz.alarm.tab',t);
+function show(v){['alarms','reminders'].forEach(function(k){var P=d.getElementById(k+'-panel'),B=d.getElementById(k+'-tab');if(P)P.hidden=v!==k;if(B){B.setAttribute('aria-selected',String(v===k));B.tabIndex=v===k?0:-1;}});var a=d.getElementById('add-top');if(a)a.hidden=v!=='alarms';}
+show(t);
+function count(){var n=0;try{(JSON.parse(g('jawna-alarms'))||[]).forEach(function(a){if(a&&a.enabled&&!a.test)n++;});}catch(_){}
+  var b=d.getElementById('alarms-tab');if(!b)return;var c=b.querySelector('.a-tab-n');
+  if(!n){if(c)c.remove();return;}if(!c){c=d.createElement('span');c.className='a-tab-n';c.setAttribute('aria-hidden','true');b.appendChild(c);}c.textContent=String(n);}
+window.FawzAlarmCount=count;
+var w=d.getElementById('alarm-tabs');
+if(w){w.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[role=tab]');if(b){s('fawz.alarm.pick',b.id==='alarms-tab'?'alarms':'reminders');setTimeout(count,0);}});
+  w.addEventListener('keydown',function(){setTimeout(function(){var b=w.querySelector('[aria-selected=true]');if(b)s('fawz.alarm.pick',b.id==='alarms-tab'?'alarms':'reminders');count();},0);});}
+addEventListener('hashchange',function(){var v=fromHash();if(v){if(window.FawzAlarmTab)FawzAlarmTab(v);else show(v);}});
+addEventListener('storage',function(e){if(e.key==='jawna-alarms')count();});
+d.addEventListener('DOMContentLoaded',function(){count();setTimeout(count,400);});
+addEventListener('pageshow',count);
+})();</script>
+  </main>
+
+  <section id="sleep-screen" class="sleep" hidden>
+    <p id="sleep-clock" class="sleep-clock"></p>
+    <p id="sleep-next" class="sleep-next"></p>
+    <p class="sleep-tip">اترك الصفحة مفتوحة. لا تقفل الشاشة.</p>
+    <button id="sleep-exit" class="j-btn" type="button">إنهاء وضع النوم</button>
+  </section>
+
+  <dialog id="editor" class="editor" aria-labelledby="editor-title">
+    <form id="form" method="dialog">
+      <div class="editor__main">
+      <header class="editor__bar">
+        <button id="cancel" class="j-btn j-btn--ghost" type="button" style="justify-self:start">إلغاء</button>
+        <h2 id="editor-title">منبه جديد</h2>
+        <button id="save" class="j-btn j-btn--ghost" type="submit">حفظ</button>
+      </header>
+      <div class="editor__body" tabindex="-1" autofocus>
+        <div class="j-seg" role="radiogroup" aria-label="نوع المنبه">
+          <button id="k-time" type="button" role="radio" data-value="time" aria-checked="true">وقت محدد</button>
+          <button id="k-prayer" type="button" role="radio" data-value="prayer" aria-checked="false">مع الصلاة</button>
+        </div>
+        <label id="time-row" class="time-field"><span class="sr">الوقت</span><input id="f-time" type="time" value="04:30"></label>
+
+        <div id="prayer-row" class="a-rel" hidden>
+          <div class="a-when" aria-live="polite">
+            <p class="a-when__time"><bdi dir="ltr"><span id="when-time">--:--</span><small id="when-ampm"></small></bdi></p>
+            <p class="a-when__text" id="offset-summary">عند الفجر</p>
+            <p class="a-when__sub" id="prayer-today"></p>
+          </div>
+
+          <h3 class="j-section-header">بالنسبة إلى</h3>
+          <div id="f-anchors" class="a-anchors" role="radiogroup" aria-label="الوقت المرجعي"></div>
+
+          <h3 class="j-section-header">متى</h3>
+          <div class="a-offset">
+            <div id="f-dir" class="j-seg j-seg--lg" role="radiogroup" aria-label="قبل أو عند أو بعد">
+              <button type="button" role="radio" data-value="before" aria-checked="false">قبل</button>
+              <button type="button" role="radio" data-value="at" aria-checked="true">عند</button>
+              <button type="button" role="radio" data-value="after" aria-checked="false">بعد</button>
+            </div>
+            <div id="dur-box" class="a-dur">
+              <div class="a-dur__inner">
+                <div class="a-dur__row">
+                  <span class="a-dur__label" id="hours-l">الساعات</span>
+                  <div class="a-stepper" id="f-hours" role="group" aria-labelledby="hours-l">
+                    <button type="button" data-step="-1" aria-label="ساعة أقل"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-minus"/></svg></button>
+                    <output id="hours-out" aria-live="polite">٠</output>
+                    <button type="button" data-step="1" aria-label="ساعة أكثر"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-plus"/></svg></button>
+                  </div>
+                </div>
+                <div class="a-dur__row">
+                  <span class="a-dur__label" id="mins-l">الدقائق</span>
+                  <div class="a-stepper" id="f-minutes" role="group" aria-labelledby="mins-l">
+                    <button type="button" data-step="-1" aria-label="٥ دقائق أقل"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-minus"/></svg></button>
+                    <input id="f-mins" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="الدقائق، اكتب أي رقم من ٠ إلى ٥٩">
+                    <button type="button" data-step="1" aria-label="٥ دقائق أكثر"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-plus"/></svg></button>
+                  </div>
+                </div>
+                <div id="f-quick" class="a-quick" role="group" aria-label="مدد سريعة"></div>
+              </div>
+            </div>
+          </div>
+          <p class="j-section-footer">يتبع المنبه وقت الصلاة كل يوم. الليل من المغرب إلى الفجر، وثلثه الأخير وقت قيام الليل.</p>
+        </div>
+
+        <fieldset class="days j-section">
+          <legend class="j-section-header">التكرار</legend>
+          <div id="f-days" class="chips"></div>
+        </fieldset>
+
+        <div class="j-section">
+          <h3 class="j-section-header">الاسم والصوت</h3>
+          <ul class="j-list">
+            <li><label class="j-row"><span class="j-row__title">الاسم</span><input id="f-label" type="text" maxlength="40" placeholder="اختياري"></label></li>
+            <li><button class="j-row a-sound-row" id="sound-open" type="button"><span class="j-row__title">الصوت</span><span class="a-sound-row__val"><span id="sound-name"></span><span id="sound-sub"></span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></button></li>
+            <li><label class="j-row check"><span class="j-row__body"><span class="j-row__title">رفع الصوت تدريجيًا</span><span class="j-row__sub">يبدأ هادئًا ويكتمل خلال ٣٠ ثانية</span></span><input id="f-ramp" class="j-switch is-tinted" type="checkbox" role="switch" checked></label></li>
+          </ul>
+        </div>
+
+        <div class="j-section">
+          <h3 class="j-section-header">الإيقاف</h3>
+          <ul class="j-list">
+            <li><label class="j-row"><span class="j-row__title">مهمة الإيقاف</span><select id="f-mission">
+              <option value="ayah">أكمل الآية</option>
+              <option value="dua">اكتب دعاء الاستيقاظ</option>
+              <option value="math">مسائل حساب</option>
+              <option value="shake">هزّ الجوال</option>
+              <option value="none">بدون</option>
+
+            </select></label></li>
+            <li><label class="j-row"><span class="j-row__title">العدد</span><select id="f-count"></select></label></li>
+            <li id="level-row"><label class="j-row"><span class="j-row__title">الصعوبة</span><select id="f-level">
+              <option value="1">سهل</option><option value="2">متوسط</option><option value="3">صعب</option>
+            </select></label></li>
+            <li><label class="j-row"><span class="j-row__title">الغفوة</span><select id="f-snooze">
+              <option value="0">بدون غفوة</option><option value="5">٥ دقائق</option><option value="10">١٠ دقائق</option>
+            </select></label></li>
+          </ul>
+        </div>
+
+        <div class="j-section">
+          <button id="try" class="j-btn j-btn--gray j-btn--block j-btn--md a-try" type="button"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-play"/></svg>تجربة المنبه الآن</button>
+          <p class="j-section-footer">يعرض شاشة الرنين بالصوت والمهمة كما ستكون، دون أن يغيّر المنبه.</p>
+        </div>
+
+        <button id="delete" class="j-btn j-btn--destructive j-btn--block" type="button">حذف المنبه</button>
+      </div>
+      </div>
+
+      <div id="sound-page" class="editor__sub" hidden>
+        <header class="editor__bar">
+          <button id="sound-back" class="j-back" type="button"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-left"/></svg><span>رجوع</span></button>
+          <h2 id="sound-title">الصوت</h2>
+          <span></span>
+        </header>
+        <div class="editor__body" tabindex="-1">
+          <p class="a-webnote" id="sound-note"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-info"/></svg><span>في المتصفح يرن المنبه والصفحة مفتوحة فقط، وتطبيق المطوع يرن دائمًا.</span></p>
+
+          <section class="j-section">
+            <h3 class="j-section-header">القرآن الكريم</h3>
+            <ul class="j-list has-icons a-reciter">
+              <li><label class="j-row"><span class="j-row__icon" style="--c:var(--j-c-emerald)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-headphones"/></svg></span><span class="j-row__title">القارئ</span><select id="f-reciter"></select></label></li>
+            </ul>
+            <ul class="j-list a-snds" id="snd-quran" role="radiogroup" aria-label="التلاوات"></ul>
+          </section>
+
+          <section class="j-section" id="adhan-sec" hidden>
+            <h3 class="j-section-header">الأذان</h3>
+            <ul class="j-list a-snds" id="snd-adhan" role="radiogroup" aria-label="الأذان"></ul>
+          </section>
+
+          <section class="j-section">
+            <h3 class="j-section-header">أصوات الطبيعة</h3>
+            <ul class="j-list a-snds has-icons" id="snd-nature" role="radiogroup" aria-label="أصوات الطبيعة"></ul>
+            <p class="j-section-footer">تُولَّد على جهازك بلا ملفات، ولا موسيقى فيها ولا آلات.</p>
+          </section>
+
+          <section class="j-section">
+            <h3 class="j-section-header">ملفك</h3>
+            <ul class="j-list a-snds has-icons" id="snd-own" role="radiogroup" aria-label="ملفك"></ul>
+            <input id="f-own" class="sr" type="file" accept="audio/*" tabindex="-1" aria-hidden="true">
+            <p class="j-section-footer">ملف صوتي من جهازك، مثل تسجيل أذان تحبه. يبقى على جهازك.</p>
+          </section>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <section id="ring" class="ring" hidden role="dialog" aria-modal="true" tabindex="-1" aria-label="مهمة المنبه" aria-live="assertive">
+    <div class="ring__glow" aria-hidden="true"></div>
+    <p class="ring__eyebrow">المطوع</p>
+    <p id="ring-time" class="ring-time"></p>
+    <p id="ring-label" class="ring-label"></p>
+    <p id="ring-sound" class="ring-sound"></p><p id="ring-retry" class="ring-retry" hidden></p>
+    <div id="mission" class="mission"></div>
+    <div class="ring-foot">
+      <button id="snooze" class="ghost" type="button" hidden></button>
+    </div>
+  </section>
+
+  <section id="after" class="after" hidden>
+    <span class="after__icon" aria-hidden="true"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-sun"/></svg></span>
+    <h2 id="after-title">صباح الخير</h2>
+    <p id="after-dua" class="dua">الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور</p>
+    <p class="after__src">رواه البخاري</p>
+    <button id="after-close" class="j-btn j-btn--primary j-btn--block" type="button">تم</button>
+  </section>
+
+  <nav class="j-tabbar" aria-label="أقسام التطبيق" data-tn="6" data-tden="1" style="--tn:6" hidden>
+    <a href="/islam/quran/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/quran-v1.webp?v=fbaf014c9b01" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">القرآن</span></a>
+    <a href="/islam/prayer/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/prayer-v1.webp?v=f2e1395a0110" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الصلاة</span></a>
+    <a href="/islam/adhkar/" data-match="/islam/adhkar/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/adhkar-v1.webp?v=83cd09038ac3" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الأذكار</span></a>
+    <a href="/islam/hadith/"><span class="fz-tab-salawat" aria-hidden="true" data-no-i18n>ﷺ</span><span class="fz-tab-label">الحديث</span></a>
+    <a href="/islam/adhkar/#tasbih"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/tasbih-v1.webp?v=fb8c45ec78ff" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">السبحة</span></a>
+    <a href="/islam/settings/"><img class="fz-tab-art" loading="lazy" src="/islam/ui/tab-art/settings-v1.webp?v=fb2616b01cff" alt="" aria-hidden="true" width="40" height="40" decoding="sync"><span class="fz-tab-label">الإعدادات</span></a>
+  </nav>
+</body>
+</html>

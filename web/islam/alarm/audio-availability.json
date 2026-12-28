@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "adhan": {
+    "src": "/alarm/adhan.mp3",
+    "type": "audio/mpeg"
+  }
+}

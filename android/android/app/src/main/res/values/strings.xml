@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">المطوع</string>
+    <string name="title_activity_main">المطوع</string>
+    <string name="package_name">app.jawna.fawz</string>
+    <string name="custom_url_scheme">app.jawna.fawz</string>
+</resources>

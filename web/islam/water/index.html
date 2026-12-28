@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>html{touch-action:pan-x pan-y}</style>
+<script>document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script><meta name="robots" content="noindex,follow"><title>الماء · Water</title>
+<script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script><script>if(!JawnaLab.on('water'))location.replace('/islam/home/');</script>
+<script id="fawz-early-appearance"> 
+(function () {
+  'use strict';
+  var d = document.documentElement, raw = null, st;
+  try { st = localStorage; raw = JSON.parse(st.getItem('jawna.settings') || 'null'); } catch (_) {}
+  var a = raw && raw.appearance || {}, lang = raw && raw.ui && raw.ui.lang;
+  if (typeof lang !== 'string' || !/^[a-z]{2}$/.test(lang)) {
+    lang = 'ar';
+    if (!(raw && typeof raw === 'object')) try {
+      var l = (navigator.languages && navigator.languages[0] || navigator.language || '').toLowerCase();
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      lang = /^ar\b/.test(l) || /^(Asia\/(Dubai|Riyadh|Qatar|Bahrain|Kuwait|Muscat|Aden|Baghdad|Amman|Damascus|Beirut|Gaza|Hebron)|Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott|Mogadishu|Djibouti))$/.test(tz) ? 'ar' : 'en';
+    } catch (_) {}
+  }
+  d.lang = lang; d.dir = /^(ar|ur|fa|ps|ku|sd|ug|pa)$/.test(lang) ? 'rtl' : 'ltr';
+  try { var tl = st && st.getItem('jawna.tabs.look'); d.setAttribute('data-tablook', tl === 'both' || tl === 'words' ? tl : 'icons');   } catch (_) {}  
+   
+  try {
+    var P = ["auto","white","paper","sepia","mint","rose","lavender","night","black","navy","emerald","dusk"], DK = ["night","black","navy","emerald","dusk"], pal = P.indexOf(a.palette) >= 0 ? a.palette : null; if (pal === 'auto' && !(st && st.getItem('jawna.blackdef'))) pal = 'black';  
+    if (!pal) {
+      var q = st && st.getItem('jawna.quran.theme'); if (q === 'light') q = 'paper'; else if (q === 'dark') q = 'night'; if (P.indexOf(q) < 0) q = null;
+      var t0 = raw && raw.appearance && typeof raw.appearance.theme === 'string' ? a.theme : null, ap = t0 === 'dark' ? (a.black === true ? 'black' : 'night') : t0 === 'system' ? 'auto' : null;
+      if (q && q !== 'auto') pal = ap === 'black' && q === 'night' ? 'black' : (!ap || ap === 'auto' || (DK.indexOf(q) >= 0) === (DK.indexOf(ap) >= 0)) ? q : ap;
+      else pal = ap || 'black';  
+    }
+    var sysDark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (pal === 'black' || (pal === 'auto' && a.black === true && sysDark)) d.setAttribute('data-oled', '');
+    if (d.hasAttribute('data-own-theme')) { if (pal !== 'auto') d.setAttribute('data-qtheme', pal); }
+    else {
+      if (pal !== 'auto') { d.setAttribute('data-pal', pal); d.setAttribute('data-theme', DK.indexOf(pal) >= 0 ? 'dark' : 'light'); }
+      var tint = ['emerald', 'teal', 'blue', 'indigo', 'gold', 'rose'].indexOf(a.tint) >= 0 ? a.tint : 'gold';
+      if (tint !== 'emerald') d.setAttribute('data-tint', tint);
+    }
+  } catch (_) {}
+  if (lang !== 'ar') {  
+    d.setAttribute('data-i18n-wait', ''); try { var iw = document.createElement('style'); iw.textContent = 'html[data-i18n-wait] body>:not(#fawz-snap){visibility:hidden}'; document.head.appendChild(iw); } catch (_) {}
+    setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
+  }
+  if (lang === 'en') {
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
+    if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
+  }
+   
+  try {
+    var fzD = document.documentElement, fzS = localStorage, fzA = (JSON.parse(fzS.getItem('jawna.settings') || 'null') || {}).appearance || {};
+    if (fzA.palette === 'custom') { var fzC = JSON.parse(fzS.getItem('jawna.custompal') || 'null'); if (window.JawnaLab && JawnaLab.on('themeplus') && fzC && fzC.plus) fzC = fzC.plus; if (fzC && fzC.css) {
+      var fzE = document.createElement('style'); fzE.id = 'fawz-custompal'; fzE.textContent = fzC.css; document.head.appendChild(fzE); fzD.removeAttribute('data-oled');
+      if (fzD.hasAttribute('data-own-theme')) fzD.setAttribute('data-qtheme', 'custom'); else { fzD.setAttribute('data-pal', 'custom'); fzD.setAttribute('data-theme', fzC.dark ? 'dark' : 'light'); }
+    } }
+    var fzK = window.FawzFontPlus ? FawzFontPlus.resolve(parseFloat(fzS.getItem('jawna.textscale')) || 1) : Math.max(0.85, Math.min(1.4, parseFloat(fzS.getItem('jawna.textscale')) || 1));
+    if (Math.abs(fzK - 1) > 0.001) {
+      fzD.style.fontSize = (112.5 * fzK).toFixed(2) + '%'; fzD.style.setProperty('--fz', String(fzK)); fzD.setAttribute('data-fz', '');
+      window.fawzFz = window.fawzFz || (function () { var seen = typeof WeakSet === 'function' ? new WeakSet() : null, hooked = false;
+      function walk(rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i], s = r.style; if (s && !(seen && seen.has(r))) { if (seen) seen.add(r); var v = s.getPropertyValue('font-size'); if (v && /\dpx/.test(v) && !/var\(|em\b|%|v[wh]\b|vmin|vmax/.test(v)) s.setProperty('font-size', 'calc(' + v + ' * var(--fz, 1))', s.getPropertyPriority('font-size')); } if (r.cssRules) try { walk(r.cssRules); } catch (e) {} } }
+      return function fz() { var dd = document; if (!hooked) { hooked = true; dd.addEventListener('load', function (e) { var t = e.target; if (t && (t.tagName === 'LINK' || t.tagName === 'STYLE')) fz(); }, true); dd.addEventListener('DOMContentLoaded', fz); window.addEventListener('load', fz); }
+        for (var j = 0; j < dd.styleSheets.length; j++) { try { walk(dd.styleSheets[j].cssRules); } catch (e) {} } }; })();
+      window.fawzFz(); if (window.requestAnimationFrame) requestAnimationFrame(window.fawzFz);
+    }
+  } catch (_) {}
+})();
+</script>
+<link rel="stylesheet" href="/islam/ui/jawna-ui.css?v=76cb07f5ec42"><link rel="stylesheet" href="/islam/water/water.css?v=7638f81964a9">
+<script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer></script><script src="/islam/ui/jawna-ui.js?v=ff70495ab2a4" defer></script><script src="/alarm/adhan.min.js?v=7a1a69cd4f59c04e6b41d0f0b6d51178d2c8fe18f41b82dffee1641676aa7822" defer></script><script src="/islam/reminders/reminders-runtime.js?v=28de5caa27b1" defer></script><script src="/islam/water/water.js?v=72eb369435fc" defer></script><script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
+<script src="/islam/sync.js?v=f7c108048418" defer></script>
+</head><body><main id="water" hidden><header class="w-head"><a class="j-back" href="/islam/home/"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-left"/></svg><span data-ar="القائمة" data-en="Menu">القائمة</span></a><h1 data-ar="الماء" data-en="Water">الماء</h1><span aria-hidden="true">💧</span></header>
+<section class="j-card progress" aria-live="polite"><div id="ring" role="img"><div><strong id="total"></strong><span id="goal-text"></span></div></div><p data-ar="كوب صغير، عادة طيبة" data-en="A small glass, a good habit">كوب صغير، عادة طيبة</p></section>
+<section><h2 data-ar="مع الصلوات" data-en="With your prayers">مع الصلوات</h2><div id="cups" class="cups"></div><p data-ar="كل كوب 250 مل · اضغط مرة أخرى للتراجع" data-en="250 ml per glass · tap again to undo">كل كوب 250 مل · اضغط مرة أخرى للتراجع</p></section>
+<section class="j-card"><h2 data-ar="إضافة ماء" data-en="Add water">إضافة ماء</h2><div class="quick"><button type="button" data-add="250">+250</button><button type="button" data-add="500">+500</button></div><form id="custom"><label for="amount" data-ar="كمية مخصصة (مل)" data-en="Custom amount (ml)">كمية مخصصة (مل)</label><div class="quick"><input id="amount" type="number" inputmode="numeric" min="1" max="5000" placeholder="330" required><button data-ar="إضافة" data-en="Add">إضافة</button></div></form></section>
+<section><h2 data-ar="اليوم" data-en="Today">اليوم</h2><ul id="entries"></ul></section><section class="j-card"><h2 data-ar="آخر 7 أيام" data-en="Last 7 days">آخر 7 أيام</h2><div id="week"></div></section>
+<details class="j-card"><summary data-ar="الهدف والتذكيرات" data-en="Goal and reminders">الهدف والتذكيرات</summary><form id="options"><label for="weight" data-ar="الوزن (كغ)" data-en="Weight (kg)">الوزن (كغ)</label><input id="weight" type="number" min="10" max="400" step="0.1"><label class="w-sw"><span data-ar="الصيف: إضافة 500 مل" data-en="Summer: add 500 ml">الصيف: إضافة 500 مل</span><input id="summer" type="checkbox" class="j-switch" role="switch"></label><label for="manual" data-ar="هدف يدوي (مل، اختياري)" data-en="Manual goal (ml, optional)">هدف يدوي (مل، اختياري)</label><input id="manual" type="number" min="250" max="15000" step="50"><p data-ar="تقدير عام: الوزن × 33، مقرب إلى 50 مل. اتبع إرشادات طبيبك إذا حدد لك السوائل." data-en="General estimate: weight × 33, rounded to 50 ml. Follow your clinician’s advice if you have a fluid limit.">تقدير عام: الوزن × 33، مقرب إلى 50 مل. اتبع إرشادات طبيبك إذا حدد لك السوائل.</p><label class="w-sw"><span data-ar="تذكيرات الماء" data-en="Water reminders">تذكيرات الماء</span><input id="reminders" type="checkbox" class="j-switch" role="switch"></label><div id="slots"></div><p data-ar="قبل الأذان بـ15 دقيقة أو بعده بـ10 دقائق. يؤخر التنبيه حتى انتهاء نافذة الصلاة عند الحاجة." data-en="15 minutes before or 10 minutes after adhan. Reminders move later when needed to avoid the prayer window.">قبل الأذان بـ15 دقيقة أو بعده بـ10 دقائق. يؤخر التنبيه حتى انتهاء نافذة الصلاة عند الحاجة.</p><button data-ar="حفظ" data-en="Save">حفظ</button><p id="status" role="status"></p></form></details>
+<section class="j-card"><h2 data-ar="من سنن الشرب" data-en="Sunnah of drinking">من سنن الشرب</h2><p data-ar="التسمية، الشرب جالساً، ثلاثة أنفاس خارج الإناء، والحمد بعده." data-en="Say Bismillah, drink sitting down, pause for three breaths away from the vessel, and praise Allah afterwards.">التسمية، الشرب جالساً، ثلاثة أنفاس خارج الإناء، والحمد بعده.</p><small data-ar="صحيح مسلم: 2026، 2028، 2734؛ صحيح البخاري: 5376" data-en="Sahih Muslim: 2026, 2028, 2734; Sahih al-Bukhari: 5376">صحيح مسلم: 2026، 2028، 2734؛ صحيح البخاري: 5376</small></section></main></body></html>

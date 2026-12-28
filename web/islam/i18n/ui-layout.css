@@ -1,0 +1,110 @@
+ 
+.j-row__body,.j-row__title,.j-row__sub,.j-section-header,.j-section-footer{min-width:0;overflow-wrap:anywhere}
+.look__pal{min-width:0}
+.look__pal small{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.jtr-pill{max-width:100%;height:auto;white-space:normal;text-align:start}
+.jtr-pill span{min-width:0;overflow-wrap:anywhere}
+.jtr-info__meta{overflow-wrap:anywhere}
+.jtr-edition{display:block;width:100%;min-height:44px;margin:0 0 16px;font:inherit;color:inherit;background:var(--j-surface,#fff);border:1px solid var(--j-separator,#aaa);border-radius:8px}
+.j-row__title{white-space:normal;overflow:visible;text-overflow:clip}
+html:not([lang="ar"]):not([lang="en"]) .j-row__title{white-space:normal;overflow:visible;text-overflow:clip;height:auto}
+ 
+html:not([lang="ar"]):not([lang="en"]) .hero__times{grid-template-columns:repeat(5,minmax(0,1fr))}
+html:not([lang="ar"]):not([lang="en"]) .hero__times li{min-width:0;overflow-wrap:break-word}
+ 
+html:not([lang="ar"]):not([lang="en"]) .hero__times b{letter-spacing:-.01em}
+html:not([lang="ar"]):not([lang="en"]):not([data-text-large]) .hero__times b{font-size:clamp(11px,3.4vw,var(--j-fs-footnote))}  
+html:not([lang="ar"]):not([lang="en"]) #fz-menu .fz-imgtile .fzd-l,
+html:not([lang="ar"]):not([lang="en"]) a.fzmt .fzd-l{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.2!important}
+html:not([lang="ar"]):not([lang="en"]) .ad-tabs button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:auto;overflow-wrap:normal}
+html:not([lang="ar"]):not([lang="en"]) .j-row__value{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+@media(max-width:360px){
+ html:not([lang="ar"]):not([lang="en"]) .hero__times{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ html:not([lang="ar"]):not([lang="en"]) #fz-menu.fz-menu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+html:not([lang="ar"]):not([lang="en"]) .qr-next b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+@media(max-width:360px){
+ html:not([lang="ar"]):not([lang="en"]) .hero__main{flex-wrap:wrap}
+ html:not([lang="ar"]):not([lang="en"]) .hero__count{min-width:0;max-width:100%}
+}
+html:not([lang="ar"]):not([lang="en"]) .qm-card__near{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;height:auto}
+ 
+@media(min-width:361px){html:not([lang="ar"]):not([lang="en"]):not([data-text-large]) .j-nav__bar{grid-template-columns:minmax(min-content,1fr) minmax(0,auto) minmax(min-content,1fr)}}
+html:not([lang="ar"]):not([lang="en"]) .j-nav__title{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;min-width:0;line-height:1.25}
+@media(max-width:360px){
+ html:not([lang="ar"]):not([lang="en"]) .j-nav{height:auto;min-height:44px;grid-template-columns:minmax(0,1fr) auto}
+ html:not([lang="ar"]):not([lang="en"]) .j-nav__title{grid-column:1/-1;grid-row:2;text-align:center;padding-bottom:6px;max-width:100%;width:100%}
+ html:not([lang="ar"]):not([lang="en"]) #sn-tab{min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ html:not([lang="ar"]):not([lang="en"]){--j-nav-h:88px}
+ html:not([lang="ar"]):not([lang="en"]) .j-nav__bar{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:44px auto}
+ html:not([lang="ar"]):not([lang="en"]) .j-nav__lead{min-width:0}
+ html:not([lang="ar"]):not([lang="en"]) .j-nav__trail{grid-column:2;grid-row:1}
+}
+html:not([lang="ar"]):not([lang="en"]) .p-switch>a{display:block;align-content:center;text-align:center;min-width:0;flex:1 1 0;white-space:normal;overflow-wrap:anywhere;hyphens:auto;line-height:1.25}
+ 
+@media (max-width:640px) {
+  html:not([lang="ar"]):not([lang="en"]) :is(.p-switch > a, #tabs.j-seg > button, #gold-mode > button, #silver-mode > button) {
+    height:auto;
+    padding-inline:4px;
+    white-space:normal;
+    hyphens:auto;
+    overflow-wrap:anywhere;
+    line-height:1.25;
+  }
+}
+html:not([lang="ar"]):not([lang="en"]) .j-back{min-width:0;max-width:100%;white-space:normal}
+html:not([lang="ar"]):not([lang="en"]) .j-back span{min-width:0;overflow-wrap:normal}
+@media(max-width:360px){
+ html:not([lang="ar"]):not([lang="en"]) .streak-top{flex-wrap:wrap}
+ html:not([lang="ar"]):not([lang="en"]) .streak-n{flex-wrap:wrap;min-width:48px}
+ html:not([lang="ar"]):not([lang="en"]) .best{max-width:100%;box-sizing:border-box}
+ html:not([lang="ar"]):not([lang="en"]) .week{gap:2px}
+ html:not([lang="ar"]):not([lang="en"]) .week i{width:min(100%,24px);height:auto;aspect-ratio:1}
+ html:not([lang="ar"]):not([lang="en"]) .actions{flex-wrap:wrap}
+ html:not([lang="ar"]):not([lang="en"]) .act{flex:1 1 28%;overflow-wrap:normal}
+ html:not([lang="ar"]):not([lang="en"]) .card-head{flex-wrap:wrap}
+ html:not([lang="ar"]):not([lang="en"]) .quiz,
+ html:not([lang="ar"]):not([lang="en"]) .qq,
+ html:not([lang="ar"]):not([lang="en"]) .choice,
+ html:not([lang="ar"]):not([lang="en"]) .fl-quizbtn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;height:auto;box-sizing:border-box}
+}
+@media(max-width:360px){
+ html:not([lang="ar"]):not([lang="en"]) .choice>span:last-child,
+ html:not([lang="ar"]):not([lang="en"]) .card-head .j-card__eyebrow{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ html:not([lang="ar"]):not([lang="en"]) .week li{min-width:0;text-align:center;overflow-wrap:normal;word-break:keep-all;font-size:11px;letter-spacing:-.01em}  
+}
+
+ 
+.p-hero__btn{flex-basis:max-content}
+ 
+html[data-text-large] .cat.is-hero .cat__txt{margin-left:18px}
+html[data-text-large] .cat__txt>b, html[data-text-large] .cat__txt>small{min-width:0;max-width:100%;overflow-wrap:break-word}
+ 
+@media (min-width:361px) {
+  html:not([lang="ar"]):not([lang="en"]):not([data-text-large]) .j-nav__bar:has(> .j-nav__lead .j-back):has(> .j-nav__trail:empty) {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(0, 1fr);
+  }
+  html:not([lang="ar"]):not([lang="en"]):not([data-text-large]) .j-nav__bar:has(> .j-nav__trail:empty) .j-back {
+    max-width: min(46vw, 240px);
+    line-height: 1.14;
+  }
+  html:not([lang="ar"]):not([lang="en"]):not([data-text-large]) .j-nav__bar:has(> .j-nav__lead .j-back):has(> .j-nav__trail:empty) > .j-nav__title {
+    line-height: 1.14;
+  }
+}
+ 
+html:not([lang="ar"]):not([lang="en"]) .j-row__body{flex-basis:auto}
+html:not([lang="ar"]):not([lang="en"]) .j-row:has(>.j-row__value)>.j-row__body{min-width:auto}
+html:not([lang="ar"]):not([lang="en"]) .j-row__body,html:not([lang="ar"]):not([lang="en"]) .j-row__title,html:not([lang="ar"]):not([lang="en"]) .j-row__sub{overflow-wrap:break-word}
+html:not([lang="ar"]):not([lang="en"]) .j-row__value{min-width:auto;flex:0 1 auto;overflow-wrap:break-word}
+ 
+html:not([lang="ar"]):not([lang="en"]) #ram-content :is(#ram-suhoor,#ram-iftar,#ram-taraweeh)>.j-row__body{flex:1 1 auto;min-width:auto}
+html:not([lang="ar"]):not([lang="en"]) #ram-content :is(#ram-suhoor,#ram-iftar,#ram-taraweeh)>.j-row__value{flex:0 1 auto;min-width:auto;white-space:normal;overflow-wrap:break-word;text-align:end;max-width:45%}
+ 
+html:not([lang="ar"]):not([lang="en"]) #settings .sp-row{flex-wrap:wrap;row-gap:8px}
+html:not([lang="ar"]):not([lang="en"]) #settings .sp-row>.seg2{flex:1 1 100%}
+html:not([lang="ar"]):not([lang="en"]) #settings .sp-row>.seg2>button{white-space:normal;min-width:0;line-height:1.2}

@@ -1,0 +1,4 @@
+module FawzPrayerModel {
+    header "fawz_solar.h"
+    export *
+}

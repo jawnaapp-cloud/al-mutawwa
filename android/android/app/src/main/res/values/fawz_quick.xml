@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <string name="fawz_quick_qibla">القبلة</string>
+    <string name="fawz_quick_adhkar">الأذكار</string>
+    <string name="fawz_quick_tasbih">السبحة</string>
+    <string name="fawz_quick_quran">القرآن</string>
+    <string name="fawz_quick_morning">أذكار الصباح</string>
+    <string name="fawz_quick_evening">أذكار المساء</string>
+    <string name="fawz_quick_sleep">أذكار النوم</string>
+    <string name="fawz_quick_glass">إضافة كوب ماء</string>
+</resources>

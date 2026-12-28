@@ -1,0 +1,54 @@
+{
+  "appId": "app.jawna.fawz",
+  "appName": "المطوع",
+  "webDir": "www",
+  "loggingBehavior": "debug",
+  "backgroundColor": "#f2f2f7",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "localhost",
+    "iosScheme": "capacitor"
+  },
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "allowsLinkPreview": false,
+    "preferredContentMode": "mobile",
+    "webContentsDebuggingEnabled": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": false
+    },
+    "CapacitorCookies": {
+      "enabled": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_fawz",
+      "iconColor": "#0d4a37",
+      "presentationOptions": [
+        "banner",
+        "list",
+        "sound"
+      ]
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "updateUrl": "",
+      "statsUrl": "",
+      "channelUrl": "",
+      "appReadyTimeout": 15000,
+      "responseTimeout": 30,
+      "resetWhenUpdate": true,
+      "autoDeleteFailed": true,
+      "autoDeletePrevious": true,
+      "shakeMenu": false,
+      "allowModifyUrl": false
+    }
+  }
+}

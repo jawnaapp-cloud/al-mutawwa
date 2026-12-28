@@ -1,0 +1,14 @@
+{
+  "name": "al-mutawwa",
+  "version": "1.2.23",
+  "private": true,
+  "type": "module",
+  "description": "Al Mutawwa: an Islamic app for the web, Android and iPhone. Quran reading, prayer times, qibla, tasbih, zakat, calendar and alarms.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "setup:tilawa": "node scripts/setup-tilawa.mjs",
+    "fetch:quranenc": "node scripts/fetch-quranenc.mjs"
+  }
+}

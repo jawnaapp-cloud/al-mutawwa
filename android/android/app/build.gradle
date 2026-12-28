@@ -1,0 +1,92 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "app.jawna.fawz"
+     
+    packagingOptions { jniLibs { excludes += ['lib/x86/libonnxruntime.so', 'lib/x86_64/libonnxruntime.so', 'lib/x86/libonnxruntime4j_jni.so', 'lib/x86_64/libonnxruntime4j_jni.so'] } }
+    aaptOptions { noCompress 'onnx' }
+     
+    ndkVersion "27.0.12077973"
+    externalNativeBuild {
+        cmake {
+            path file('../../native/android/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "app.jawna.fawz"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 37
+        versionName "1.2.23"
+        ndk { abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64' }
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+              
+              
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+     
+     
+    def fawzSigning = providers.gradleProperty('fawzSigning').orElse('').get()
+    signingConfigs {
+        if (fawzSigning) {
+            release {
+                def p = new Properties(); new File(fawzSigning).withInputStream { p.load(it) }
+                storeFile new File(p['storeFile']); storePassword p['storePassword']
+                keyAlias p['keyAlias']; keyPassword p['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (fawzSigning) signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.6.1'  
+    implementation 'androidx.media3:media3-session:1.6.1'  
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.22.0'  
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+ 
+ 
+ 
+def firebaseJson = file('google-services.json')
+if (firebaseJson.exists()) {
+    def fb = new groovy.json.JsonSlurper().parse(firebaseJson)
+    def client = fb.client.find { it.client_info?.android_client_info?.package_name == android.defaultConfig.applicationId }
+    if (client == null) throw new GradleException("google-services.json has no Android app for ${android.defaultConfig.applicationId}")
+    android.defaultConfig.resValue 'string', 'google_app_id', client.client_info.mobilesdk_app_id
+    android.defaultConfig.resValue 'string', 'gcm_defaultSenderId', String.valueOf(fb.project_info.project_number)
+    android.defaultConfig.resValue 'string', 'project_id', fb.project_info.project_id
+    android.defaultConfig.resValue 'string', 'google_api_key', client.api_key[0].current_key
+    android.defaultConfig.resValue 'string', 'google_crash_reporting_api_key', client.api_key[0].current_key
+    if (fb.project_info.storage_bucket) android.defaultConfig.resValue 'string', 'google_storage_bucket', fb.project_info.storage_bucket
+    println "Firebase push: on (${fb.project_info.project_id})"
+} else {
+    println 'Firebase push: off (no app/google-services.json)'
+}

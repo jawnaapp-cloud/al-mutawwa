@@ -1,0 +1,21 @@
+#family{max-width:720px;margin-inline:auto;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+#family .j-largetitle{overflow-wrap:anywhere}
+#family .ram-card{margin-inline:0}  
+#family .ram-actions{margin-block:10px 0}
+#family .j-btn{height:auto;min-height:44px;min-width:44px;white-space:normal;text-align:center;line-height:1.4;padding-block:.55em;overflow-wrap:anywhere}
+#family .fc-row{padding-block:13px;border-block-start:1px solid var(--j-separator,#aaa5)}
+#family h3{font-size:inherit;margin:0}
+#family .j-section-footer{line-height:1.5;margin-block:5px 10px}
+#family label{display:block;margin-block:12px}
+#family input,#family select,#family textarea{display:block;box-sizing:border-box;max-width:100%;margin-block:5px;min-height:44px;font:inherit;color:inherit;background:var(--j-bg,transparent);border:1px solid var(--j-separator,#888);border-radius:8px;padding:6px 10px}
+#family textarea{width:100%;direction:ltr}
+#family progress{display:block;width:100%;height:9px;accent-color:var(--j-accent,#23634b);margin-block:8px 12px}
+ 
+#family progress{-webkit-appearance:none;appearance:none;border:0;border-radius:5px;background:var(--j-fill-3,rgba(120,120,128,.24));overflow:hidden}#family progress::-webkit-progress-bar{background:transparent}#family progress::-webkit-progress-value{background:var(--j-accent,#23634b);border-radius:5px}#family progress::-moz-progress-bar{background:var(--j-accent,#23634b);border-radius:5px}
+#family button:focus-visible,#family a:focus-visible,#family input:focus-visible,#family select:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.j-nav__bar>img{border-radius:7px;margin-inline-start:auto;object-fit:cover}
+#family #title:focus{outline:none}
+#family details summary{cursor:pointer;min-height:44px;align-content:center}
+#family [hidden]{display:none!important}
+#family input{width:100%}  
+#family select{min-width:96px}

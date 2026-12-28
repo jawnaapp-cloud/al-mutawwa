@@ -1,0 +1,92 @@
+
+
+:root{--j-maxw:880px;--j-gutter:32px}
+:root:has(>body.j-app){font-size:118.75%}  
+
+ 
+@media (orientation:landscape) and (min-width:1024px){
+  :root{--fz-rail:100px;--j-maxw:1120px}
+  .j-tabbar{top:0;bottom:0;inset-inline-start:0;inset-inline-end:auto;width:var(--fz-rail);display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px;padding:calc(var(--j-safe-t) + 22px) 0 calc(var(--j-safe-b) + 16px);box-shadow:none;border-inline-end:.5px solid var(--j-separator)}
+  .j-tabbar a{flex:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;height:auto;min-height:76px;margin:0 10px;padding:8px 4px;border-radius:16px;font-size:var(--j-fs-footnote);line-height:1.2;text-align:center}
+  .j-tabbar a .ji{width:28px;height:28px}
+  .j-tabbar a[aria-current="page"]{background:var(--j-tint-soft)}
+  .j-app{padding-bottom:calc(var(--j-safe-b) + 32px)}
+   
+  .j-app:has(.j-tabbar:not([hidden])){padding-inline-start:var(--fz-rail)}
+  .j-app:has(.j-tabbar:not([hidden])) .j-nav{inset-inline-start:var(--fz-rail)}
+  .j-app .j-toast{bottom:calc(var(--j-safe-b) + 24px)}
+}
+
+ 
+@media (min-width:900px){
+  .p-page .j-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:28px;align-items:start;grid-auto-flow:row dense}
+  .p-page .j-main>*{grid-column:1/-1;min-width:0}
+  .p-page .j-main>.p-hero,.p-page .j-main>.p-sound{grid-column:1}
+  .p-page .j-main>.j-section:has(#times){grid-column:2;grid-row:span 4;margin-top:0}
+  .p-page .j-main>.p-qibla{grid-column:1}
+}
+
+ 
+.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ad-names{grid-template-columns:repeat(4,minmax(0,1fr))}
+.akp .akp-body>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+.akp .zx{font-size:calc(var(--zs) * 1.12 * var(--akp-k,1))}
+.akp .zx.zq-only{font-size:calc(var(--zs) * 1.18 * var(--akp-k,1))}
+.akp .tap{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+@media (orientation:landscape) and (min-width:1024px){
+  .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ad-names{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+
+ 
+@media (orientation:landscape) and (min-width:1024px){
+  .h-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+  .h-list>.h-card{display:flex;flex-direction:column}
+  .h-list>.h-card>.h-acts{margin-top:auto}  
+  .h-list>:not(.h-card){grid-column:1/-1}
+}
+
+ 
+.j-tiles{gap:14px}
+@media (orientation:landscape) and (min-width:1024px){
+  .j-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+ 
+ 
+ 
+.paged.q-spread main{max-width:none;left:max(44px,env(safe-area-inset-left));right:max(44px,env(safe-area-inset-right));margin:0;padding:0}
+.paged.q-spread .pages{column-rule:1px solid color-mix(in srgb,var(--ink,#3a2a1a) 16%,transparent)}
+.q-spread .runhead{max-width:none;padding-left:max(44px,env(safe-area-inset-left));padding-right:max(44px,env(safe-area-inset-right))}
+
+
+
+@media (orientation:landscape) and (min-width:1000px){
+  html:root[data-fz-today]{--j-maxw:1120px}
+  [data-fz-today] #home#home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:28px;align-items:start}
+  [data-fz-today] #home#home>*{grid-column:1/-1;min-width:0}
+  [data-fz-today] #home#home>.t-hero{grid-column:1;grid-row:1}
+  [data-fz-today] #home#home>.t-streak{grid-column:1;grid-row:2}
+  [data-fz-today] #home#home>#salah{grid-column:1;grid-row:3;margin-top:0}
+  [data-fz-today] #home#home>#learn-today{grid-column:1;grid-row:4}
+  [data-fz-today] #home#home>section[data-fz-todo]{grid-column:2;grid-row:1/span 4;margin-top:0}
+  [data-fz-today] #home#home>#verse-card{grid-column:2;grid-row:5}
+  [data-fz-today] #home#home>#hadith-card{grid-column:2;grid-row:6}
+  [data-fz-today] #home#home>.foot{grid-row:7}
+}
+
+
+
+@media (orientation:landscape) and (min-width:1000px){
+  html:root:has(#prayer-settings-entry){--j-maxw:1120px}
+  .j-main:has(>#prayer-settings-entry){columns:2;column-gap:28px}
+  .j-main:has(>#prayer-settings-entry)>*{break-inside:avoid}
+  .j-main:has(>#prayer-settings-entry)>.ss-keep{column-span:all}
+}
+
+
+
+@media (orientation:portrait) and (min-width:768px) and (min-height:1000px){
+  html.akp-on .akp-pg>.z{flex:1 1 auto;align-self:stretch;max-height:none}
+  html.akp-on .akp-body{flex:1 1 auto}
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="8dp" android:layoutDirection="rtl" android:background="@drawable/fawz_w_sc_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="3dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="9dp" android:background="@drawable/fawz_w_sc_tile">
+            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/fawz_sc_quran" android:importantForAccessibility="no" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="القرآن"
+                android:textColor="@color/fawz_sc_ink" android:textSize="13sp" android:textStyle="bold" /></LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="3dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="9dp" android:background="@drawable/fawz_w_sc_tile">
+            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/fawz_sc_adhkar" android:importantForAccessibility="no" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="الأذكار"
+                android:textColor="@color/fawz_sc_ink" android:textSize="13sp" android:textStyle="bold" /></LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="3dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="9dp" android:background="@drawable/fawz_w_sc_tile">
+            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/fawz_sc_tasbih" android:importantForAccessibility="no" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="السبحة"
+                android:textColor="@color/fawz_sc_ink" android:textSize="13sp" android:textStyle="bold" /></LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="3dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="9dp" android:background="@drawable/fawz_w_sc_tile">
+            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/fawz_sc_qibla" android:importantForAccessibility="no" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="القبلة"
+                android:textColor="@color/fawz_sc_ink" android:textSize="13sp" android:textStyle="bold" /></LinearLayout></LinearLayout>
+</LinearLayout>

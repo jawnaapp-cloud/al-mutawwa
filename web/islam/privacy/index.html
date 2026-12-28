@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script>
+  <meta charset="utf-8">
+<script id="fawz-early-appearance"> 
+(function () {
+  'use strict';
+  var d = document.documentElement, raw = null, st;
+  try { st = localStorage; raw = JSON.parse(st.getItem('jawna.settings') || 'null'); } catch (_) {}
+  var a = raw && raw.appearance || {}, lang = raw && raw.ui && raw.ui.lang;
+  if (typeof lang !== 'string' || !/^[a-z]{2}$/.test(lang)) {
+    lang = 'ar';
+    if (!(raw && typeof raw === 'object')) try {
+      var l = (navigator.languages && navigator.languages[0] || navigator.language || '').toLowerCase();
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      lang = /^ar\b/.test(l) || /^(Asia\/(Dubai|Riyadh|Qatar|Bahrain|Kuwait|Muscat|Aden|Baghdad|Amman|Damascus|Beirut|Gaza|Hebron)|Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott|Mogadishu|Djibouti))$/.test(tz) ? 'ar' : 'en';
+    } catch (_) {}
+  }
+  d.lang = lang; d.dir = /^(ar|ur|fa|ps|ku|sd|ug|pa)$/.test(lang) ? 'rtl' : 'ltr';
+  try { var tl = st && st.getItem('jawna.tabs.look'); d.setAttribute('data-tablook', tl === 'both' || tl === 'words' ? tl : 'icons');   } catch (_) {}  
+   
+  try {
+    var P = ["auto","white","paper","sepia","mint","rose","lavender","night","black","navy","emerald","dusk"], DK = ["night","black","navy","emerald","dusk"], pal = P.indexOf(a.palette) >= 0 ? a.palette : null; if (pal === 'auto' && !(st && st.getItem('jawna.blackdef'))) pal = 'black';  
+    if (!pal) {
+      var q = st && st.getItem('jawna.quran.theme'); if (q === 'light') q = 'paper'; else if (q === 'dark') q = 'night'; if (P.indexOf(q) < 0) q = null;
+      var t0 = raw && raw.appearance && typeof raw.appearance.theme === 'string' ? a.theme : null, ap = t0 === 'dark' ? (a.black === true ? 'black' : 'night') : t0 === 'system' ? 'auto' : null;
+      if (q && q !== 'auto') pal = ap === 'black' && q === 'night' ? 'black' : (!ap || ap === 'auto' || (DK.indexOf(q) >= 0) === (DK.indexOf(ap) >= 0)) ? q : ap;
+      else pal = ap || 'black';  
+    }
+    var sysDark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (pal === 'black' || (pal === 'auto' && a.black === true && sysDark)) d.setAttribute('data-oled', '');
+    if (d.hasAttribute('data-own-theme')) { if (pal !== 'auto') d.setAttribute('data-qtheme', pal); }
+    else {
+      if (pal !== 'auto') { d.setAttribute('data-pal', pal); d.setAttribute('data-theme', DK.indexOf(pal) >= 0 ? 'dark' : 'light'); }
+      var tint = ['emerald', 'teal', 'blue', 'indigo', 'gold', 'rose'].indexOf(a.tint) >= 0 ? a.tint : 'gold';
+      if (tint !== 'emerald') d.setAttribute('data-tint', tint);
+    }
+  } catch (_) {}
+  if (lang !== 'ar') {  
+    d.setAttribute('data-i18n-wait', ''); try { var iw = document.createElement('style'); iw.textContent = 'html[data-i18n-wait] body>:not(#fawz-snap){visibility:hidden}'; document.head.appendChild(iw); } catch (_) {}
+    setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
+  }
+  if (lang === 'en') {
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
+    if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
+  }
+   
+  try {
+    var fzD = document.documentElement, fzS = localStorage, fzA = (JSON.parse(fzS.getItem('jawna.settings') || 'null') || {}).appearance || {};
+    if (fzA.palette === 'custom') { var fzC = JSON.parse(fzS.getItem('jawna.custompal') || 'null'); if (window.JawnaLab && JawnaLab.on('themeplus') && fzC && fzC.plus) fzC = fzC.plus; if (fzC && fzC.css) {
+      var fzE = document.createElement('style'); fzE.id = 'fawz-custompal'; fzE.textContent = fzC.css; document.head.appendChild(fzE); fzD.removeAttribute('data-oled');
+      if (fzD.hasAttribute('data-own-theme')) fzD.setAttribute('data-qtheme', 'custom'); else { fzD.setAttribute('data-pal', 'custom'); fzD.setAttribute('data-theme', fzC.dark ? 'dark' : 'light'); }
+    } }
+    var fzK = window.FawzFontPlus ? FawzFontPlus.resolve(parseFloat(fzS.getItem('jawna.textscale')) || 1) : Math.max(0.85, Math.min(1.4, parseFloat(fzS.getItem('jawna.textscale')) || 1));
+    if (Math.abs(fzK - 1) > 0.001) {
+      fzD.style.fontSize = (112.5 * fzK).toFixed(2) + '%'; fzD.style.setProperty('--fz', String(fzK)); fzD.setAttribute('data-fz', '');
+      window.fawzFz = window.fawzFz || (function () { var seen = typeof WeakSet === 'function' ? new WeakSet() : null, hooked = false;
+      function walk(rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i], s = r.style; if (s && !(seen && seen.has(r))) { if (seen) seen.add(r); var v = s.getPropertyValue('font-size'); if (v && /\dpx/.test(v) && !/var\(|em\b|%|v[wh]\b|vmin|vmax/.test(v)) s.setProperty('font-size', 'calc(' + v + ' * var(--fz, 1))', s.getPropertyPriority('font-size')); } if (r.cssRules) try { walk(r.cssRules); } catch (e) {} } }
+      return function fz() { var dd = document; if (!hooked) { hooked = true; dd.addEventListener('load', function (e) { var t = e.target; if (t && (t.tagName === 'LINK' || t.tagName === 'STYLE')) fz(); }, true); dd.addEventListener('DOMContentLoaded', fz); window.addEventListener('load', fz); }
+        for (var j = 0; j < dd.styleSheets.length; j++) { try { walk(dd.styleSheets[j].cssRules); } catch (e) {} } }; })();
+      window.fawzFz(); if (window.requestAnimationFrame) requestAnimationFrame(window.fawzFz);
+    }
+  } catch (_) {}
+})();
+</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script id="jawna-ipad-fit">(function(){try{var d=document,n=navigator,s=screen,m=d.querySelector('meta[name=viewport]');if(!m||d.getElementById('jawna-ipad-fit-on')|| 1)return;var base=m.getAttribute('content')||'';if(!/width=device-width/.test(base))return;if(!(n.maxTouchPoints>1&&/iPad|Macintosh|Android/.test(n.userAgent)&&Math.min(s.width,s.height)>=700))return;var t=d.createElement('meta');t.id='jawna-ipad-fit-on';d.head.appendChild(t);function fit(){var sw=Math.min(s.width,s.height),sh=Math.max(s.width,s.height),land=typeof orientation=='number'?Math.abs(orientation)==90:matchMedia('(orientation: landscape)').matches,tbl=d.documentElement.classList.contains('uno-open'),w=land?(tbl?Math.max(700,Math.round(sh/1.44)):1024):(tbl?Math.max(480,Math.round(sw/1.7)):Math.max(600,Math.round(sw/1.45))),dev=land?sh:sw;if(w>=dev){if(m.getAttribute('content')!==base)m.setAttribute('content',base);d.documentElement.removeAttribute('data-tablet-fit');return;}var c=base.replace(/width=device-width/,'width='+w).replace(/,?\s*initial-scale=[\d.]+/,'').replace(/,?\s*maximum-scale=[\d.]+/,'').replace(/^,/,'');if(m.getAttribute('content')!==c)m.setAttribute('content',c);var a=land?'land':'port';if(d.documentElement.getAttribute('data-tablet-fit')!==a)d.documentElement.setAttribute('data-tablet-fit',a);}fit();addEventListener('orientationchange',function(){setTimeout(fit,50);});var lastT=null;new MutationObserver(function(){var x=d.documentElement.classList.contains('uno-open');if(x!==lastT){lastT=x;fit();}}).observe(d.documentElement,{attributes:true,attributeFilter:['class']});var mq=matchMedia('(orientation: landscape)');mq.addListener&&mq.addListener(function(){setTimeout(fit,50);});}catch(e){}})();</script>
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="description" content="سياسة خصوصية تطبيق المطوع: ما يبقى على جهازك وما يصل إلى الخادم ولماذا، دون إعلانات أو بيع للبيانات، وكيف تحذف بياناتك متى شئت. Al Mutawwa privacy.">
+  <title>سياسة الخصوصية · المطوع</title>
+  <link rel="manifest" href="/islam/manifest.webmanifest">
+  <link rel="icon" href="/islam/icons/favicon.svg?v=f529e70fe71e08e3dc7bda7cc20dd6757f47198419a5d7712944d00da41d063b" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/islam/icons/apple-touch-icon.png?v=86f634649e3b32ed1297569aa7bf03b66ea1b8f09a3c74765e8c9b25f4739ad7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="المطوع">
+  <script>   
+(function (root) {
+  var d = root.document; if (!d || !root.sessionStorage || (root.FawzQuick && root.FawzQuick.on())) return;
+  var SN = 'jawna.tabs.snap', CAP = 2500, BUSY = '[aria-busy="true"],[class*="skel"],[class*="shimmer"]';
+  function read() { try { var o = JSON.parse(root.sessionStorage.getItem(SN) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function look() { var h = d.documentElement; return [h.getAttribute('lang'), h.getAttribute('dir'), h.getAttribute('data-theme'), h.getAttribute('data-textsize'), Math.round(root.innerWidth)].join('|'); }
+  function seen(e) { var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < root.innerHeight && r.right > 0 && r.left < root.innerWidth; }
+  function busy(list) { for (var i = 0; i < list.length; i++) if (seen(list[i])) return true; return false; }
+  function key() { return root.location.pathname + root.location.search + root.location.hash; }
+  root.__fawzSnap = { SN: SN, BUSY: BUSY, read: read, look: look, busy: busy, key: key, on: false, hash: null };
+  root.addEventListener('hashchange', function () { if (root.__fawzSnap.hash) root.__fawzSnap.hash(); });  
+  var s, el = null, mo = null, mo2 = null, t0, fix = null;
+  try {
+    if (d.body) return;  
+    var nav = root.performance && root.performance.getEntriesByType ? root.performance.getEntriesByType('navigation')[0] : null;
+    if (nav && nav.type === 'reload') return;
+    s = read()[key()]; if (!s || !s.h || Date.now() - s.t > 6 * 3600e3) return;
+    if ((JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {})[key()]) return;  
+  } catch (e) { return; }
+  root.__fawzSnap.on = true; t0 = root.performance.now();
+  function inSnap(x) { return el && x && x.nodeType === 1 && el.contains(x); }
+  function shield() {  
+    var D = root.Document.prototype, E = root.Element.prototype, qs = D.querySelector, qa = D.querySelectorAll, gi = D.getElementById, eqs = E.querySelector, eqa = E.querySelectorAll;
+    function one(orig, all) { return function (sel) { var x = orig.call(this, sel); if (!inSnap(x)) return x; var l = all.call(this, sel); for (var i = 0; i < l.length; i++) if (!inSnap(l[i])) return l[i]; return null; }; }
+    function many(all) { return function (sel) { var l = all.call(this, sel), i; for (i = 0; i < l.length; i++) if (inSnap(l[i])) break; if (i === l.length) return l; return Array.prototype.filter.call(l, function (x) { return !inSnap(x); }); }; }
+    var dq = one(qs, qa), dqa = many(qa), q1 = one(eqs, eqa), qn = many(eqa);
+    D.querySelector = dq; D.querySelectorAll = dqa;
+    D.getElementById = function (id) { var x = gi.call(this, id); if (!inSnap(x)) return x; var l = qa.call(this, '[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === id && !inSnap(l[i])) return l[i]; return null; };
+    E.querySelector = function (sel) { return this === el || inSnap(this) ? eqs.call(this, sel) : q1.call(this, sel); };
+    E.querySelectorAll = function (sel) { return this === el || inSnap(this) ? eqa.call(this, sel) : qn.call(this, sel); };
+    fix = function () { D.querySelector = qs; D.querySelectorAll = qa; D.getElementById = gi; E.querySelector = eqs; E.querySelectorAll = eqa; };
+  }
+  function done() {
+    if (!root.__fawzSnap.on) return; root.__fawzSnap.on = false;
+    if (mo) mo.disconnect(); if (mo2) mo2.disconnect();
+    if (fix) fix(); if (el && el.parentNode) el.parentNode.removeChild(el); el = null;
+    d.removeEventListener('pointerdown', done, true);
+  }
+  function ready() {  
+    if (d.readyState === 'loading') return false;
+    if (busy(d.querySelectorAll(BUSY))) return false;
+    el.style.visibility = 'hidden'; var txt = d.body.innerText || ''; el.style.visibility = '';
+    if (txt.length < Math.min(s.n * 0.6, s.n - 40)) return false;
+    if (!s.dash && /-{1,2}:-{2}/.test(txt)) return false;
+    return true;
+  }
+  function fast() { try { var f = JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {}; f[key()] = 1; root.sessionStorage.setItem(SN + '.fast', JSON.stringify(f)); } catch (e) {} }
+  function watch() {
+    var holds = false, held = false, n = 0;
+    (function tick() {
+      if (!root.__fawzSnap.on) return;
+      if (root.performance.now() - t0 > CAP) return done();
+      if (!holds && d.readyState !== 'loading') { holds = true; var h = (root.fawzHolds || []).map(function (p) { return Promise.resolve(p).catch(function () {}); }); Promise.all(h).then(function () { held = true; }); }
+      if (held && (n++ % 2 === 0) && ready()) { if (n === 1 && !(root.fawzHolds || []).length) fast(); return root.requestAnimationFrame(function () { root.requestAnimationFrame(done); }); }
+      root.requestAnimationFrame(tick);
+    })();
+  }
+  function mount() {
+    if (el || !d.body || !root.__fawzSnap.on) return;
+    if (s.look !== look()) { done(); return; }
+    var old = !!nav && nav.type === 'back_forward', y0 = old ? s.y || 0 : 0;  
+    if (y0 !== (s.y || 0) && s.y > root.innerHeight * .4) { done(); return; }  
+    el = d.createElement('div'); el.id = 'fawz-snap'; el.setAttribute('aria-hidden', 'true'); el.setAttribute('inert', '');
+    var clear = function (v) { return !v || v === 'transparent' || /,\s*0\)$/.test(v); }, bg = root.getComputedStyle(d.body).backgroundColor;  
+    if (clear(bg)) bg = root.getComputedStyle(d.documentElement).backgroundColor; if (clear(bg)) bg = 'Canvas';
+    el.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:' + bg;
+    el.innerHTML = '<div style="position:relative;box-sizing:border-box;min-height:100%;margin-left:' + s.l + 'px;width:' + s.w + 'px;padding:' + s.pad + '">' + s.h + '</div>';
+    shield();
+    d.body.appendChild(el);
+    var place = function () { try { el.scrollTop = y0; (old && s.sc || []).forEach(function (a) { var l = el.querySelectorAll('[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === a[0]) { l[i].scrollTop = a[1]; l[i].scrollLeft = a[2]; break; } }); } catch (e) {} };
+    place();
+    var toEnd = function () { if (el && d.body && d.body.lastElementChild !== el) { d.body.appendChild(el); place(); } };  
+    mo2 = new MutationObserver(function () { if (d.readyState !== 'loading') toEnd(); });  
+    d.addEventListener('readystatechange', toEnd, { once: true });
+    mo2.observe(d.body, { childList: true });
+    d.addEventListener('pointerdown', done, true);
+    watch();
+  }
+  mo = new MutationObserver(function () { if (d.body) { mo.disconnect(); mount(); } });
+  mo.observe(d.documentElement, { childList: true });
+  root.addEventListener('pageshow', function (e) { if (e.persisted) done(); });
+})(window);
+</script>
+  <script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer></script>
+  <link rel="stylesheet" href="/islam/ui/jawna-ui.css?v=76cb07f5ec42">
+    <script src="/islam/ui/jawna-ui.js?v=ff70495ab2a4" defer></script>
+  <script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
+
+<style id="jawna-nozoom-css">
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:where(body,body *){touch-action:pan-x pan-y} 
+:where(.uno,.uno *,.pc,.pc *,canvas):not(input,textarea,select,[contenteditable],[contenteditable] *){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+@media (pointer:coarse){input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=button],[type=submit]),select,textarea{font-size:max(16px,1em)!important}}
+</style>
+<script id="jawna-nozoom-js">document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script>
+
+  
+  <script src="/islam/sync.js?v=f7c108048418" defer></script>
+  <link rel="stylesheet" href="/islam/ui/fawz-defaults.css?v=908508b5f1ab" data-fawz-comfort-defaults><link rel="stylesheet" href="/islam/ui/fawz-ipad.css?v=ac515d5f55b9" media="(min-width:768px) and (min-height:600px)" data-fawz-ipad>
+
+
+<style id="jawna-fawzprivacy-css"> 
+@media (min-width:900px){html:root{--j-maxw:780px}}  
+html[lang=en] .pp-ar,html:not([lang=en]) .pp-en{display:none!important}
+.pp .j-title1{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.pp article>.j-secondary{margin:4px 4px 12px;font-size:14px}
+.pp .pp-card{padding:14px 16px;margin:0 0 12px}
+.pp .pp-card h2{font-size:17px;font-weight:600;margin:0 0 6px}
+.pp .pp-card p,.pp .pp-card li{font-size:15px;line-height:1.6;margin:0 0 6px}
+.pp .pp-card ul{margin:0;padding-inline-start:1.2em}
+.pp .pp-card a{color:var(--j-tint,inherit)}
+.pp{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+ 
+.j-back>span{white-space:nowrap}
+</style>
+</head>
+<body class="j-app">
+  
+  <header class="j-nav">
+    <div class="j-nav__bar">
+      <div class="j-nav__lead"><a class="j-back" href="/islam/about/"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-left"/></svg><span class="pp-ar">عن التطبيق</span><span class="pp-en">About</span></a></div>
+      <div class="j-nav__title" aria-hidden="true"><span class="pp-ar">سياسة الخصوصية</span><span class="pp-en">Privacy Policy</span></div>
+      <div class="j-nav__trail"></div>
+    </div>
+  </header>
+
+  <main class="j-main pp" data-no-i18n>
+    <div class="j-nav-spacer"></div>
+
+    <article class="pp-ar">
+      <h1 class="j-title1">سياسة الخصوصية</h1>
+      <p class="j-secondary">تطبيق «المطوع» (app.jawna.fawz) وصفحات jawna.app/islam · آخر تحديث: ٢١ نوفمبر ٢٠٢٦</p>
+
+      <section class="j-card pp-card">
+        <h2>الخلاصة</h2>
+        <ul>
+          <li id="pp-share-counts" lang="ar" dir="rtl" data-no-i18n>لا إعلانات ولا ملفات ارتباط للتتبّع. نحسب إجمالي مشاركات الصور والزيارات من روابط البطاقات. لا تتضمن هذه الأعداد حسابك أو موقعك أو النص الذي شاركته. لا نبيع بياناتك ولا نشاركها للتسويق.</li>
+          <li>لا تحتاج إلى اسم أو بريد أو تسجيل دخول لاستخدام التطبيق.</li>
+          <li>موقعك يُستخدم على جهازك لحساب المواقيت والقبلة، ولا نحفظه عندنا.</li>
+          <li>صوتك في التسميع يُعالج ثم يُحذف فورًا، ولا يُحفظ أي تسجيل.</li>
+        </ul>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>من نحن</h2>
+        <p>يقدّم هذا التطبيق فريق «جونا» (Jawna). للتواصل في أي شأن يخص الخصوصية: <a href="mailto:support@jawna.app" dir="ltr">support@jawna.app</a>.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>ما يبقى على جهازك فقط</h2>
+        <p>موقعك المستخدم لمواقيت الصلاة والقبلة، والمنبّهات والتذكيرات، ونصوص القوائم والودجات الشخصية، وسجلات الروتين والوضوء، والصور التي تختارها، وملفات التلاوات التي تنزّلها. لا تُرسل هذه البيانات إلينا (عدا البحث عن المساجد، انظر أدناه).</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>ما يصل إلى خادمنا ولماذا</h2>
+        <ul>
+          <li><b>الحفظ التلقائي:</b> تُحفظ إعدادات القراءة وتقدّمك (مثل آخر آية ومفضلتك) على خادمنا تحت مفتاح عشوائي خاص بهذا التثبيت، ليس مرتبطًا باسمك أو بجهازك. تُحذف النسخة المحفوظة بعد ١٨٠ يومًا من عدم الاستخدام، ويمكنك حذفها أو إيقاف الحفظ في أي وقت من «عن التطبيق › البيانات».</li>
+          <li><b>المساجد القريبة:</b> عند البحث يُرسل موقعك الدقيق إلى خادمنا لإيجاد أقرب المساجد وحساب المسافات. يطلب خادمنا المساجد من OpenStreetMap (خوادم Overpass وNominatim)، ومن Google Places أيضًا إذا كنت تستخدم خريطة Google، باسمه هو لا باسمك. لا نسجّل هذه الطلبات لكل مستخدم ولا نربطها بك، ونحتفظ بنتائج كل منطقة مدة تصل إلى ٦٠ يومًا لتسريع البحث.</li>
+          <li><b>التسميع والحفظ بالتلاوة:</b> في تطبيق آيفون يمكن أن يعمل التعرّف في التسميع على جهازك. ويستخدم ميكروفون الحفظ خدمة التعرّف على الكلام في نظام هاتفك (قد تعالج Apple أو Google ذلك الصوت وفق سياستها). وعند استخدام وضع الخادم تُرسل مقاطع تلاوتك إلى خادمنا لتحويلها إلى نص ومقارنتها بالآيات، ثم تُحذف من الذاكرة فورًا ولا تُحفظ. إن فعّلت بنفسك خيار «السماح بمعالجة تسجيلي على أجهزة المتطوعين» (مغلق افتراضيًا) فقد يُعالج المقطع على جهاز متطوع موثوق، ويصله الصوت والنص المتوقع فقط دون أي معلومة عنك.</li>
+          <li><b>التلاوات والخطوط والمحتوى:</b> تُنقل ملفات التلاوة ونطق الكلمات والتفاسير عبر خادمنا، فلا تصل طلباتك مباشرة إلى مصادرها.</li>
+          <li><b>الحساب الاختياري:</b> إن سجّلت الدخول بحساب «جونا» لمزامنة بياناتك بين أجهزتك، نحفظ بيانات الحساب ومحتوى المزامنة حتى تحذفه أو تحذف حسابك.</li>
+        </ul>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>السجلات التقنية والشبكة</h2>
+        <p>يمرّ الاتصال عبر شبكة Cloudflare وخادمنا، ويُعالج عنوان IP مؤقتًا لتوصيل الصفحات والحماية من الإساءة (مثل حدود عدد الطلبات). لا نستخدمه لبناء ملفات عنك، ولا نحتفظ بالسجلات إلا للمدة اللازمة للتشغيل والأمان. كل الاتصالات مشفرة (HTTPS). وإذا تعطّلت صفحة، يرسل التطبيق ملاحظة خطأ قصيرة (نص الخطأ والملف والسطر والصفحة) دون حسابك أو موقعك أو ما تقرؤه، لنصلح الخلل.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>الأذونات</h2>
+        <ul>
+          <li><b>الموقع:</b> مواقيت الصلاة والقبلة والمساجد القريبة.</li>
+          <li><b>الميكروفون والتعرّف على الكلام:</b> التسميع والحفظ بالتلاوة، فقط عندما تضغط «ابدأ».</li>
+          <li><b>الإشعارات:</b> الأذان والتذكيرات التي تفعّلها بنفسك.</li>
+          <li><b>البوصلة والحركة:</b> اتجاه القبلة، وعدّاد السبحة بالهزّ إن فعّلته.</li>
+        </ul>
+        <p>يمكنك سحب أي إذن من إعدادات جهازك في أي وقت، وتبقى بقية التطبيق تعمل.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>جهات خارجية</h2>
+        <p>لا نشارك بياناتك مع أي جهة للإعلان أو التسويق. الجهات التي يمرّ عبرها جزء من الخدمة: Cloudflare (توصيل الشبكة)، وOpenStreetMap عبر Overpass وNominatim، وGoogle Places مع خريطة Google (بيانات المساجد، يطلبها خادمنا لا جهازك). وعند فتح الخريطة تُحمَّل صورها من مزوّد الخرائط الذي تختاره (خرائط Apple في آيفون، أو OpenStreetMap وصور Esri الفضائية، أو خرائط Google إن اخترتها)، وكأي خريطة يرى ذلك المزوّد عنوان IP والمنطقة المعروضة. مصادر المحتوى (Quran.com وEveryAyah وTanzil وغيرها) مذكورة في <a href="/islam/about/#credits">المصادر والتراخيص</a>، ولا تصلها بيانات عنك.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>الأطفال</h2>
+        <p>التطبيق مناسب لكل الأعمار ولا يتطلب حسابًا. لا نجمع عن قصد معلومات شخصية من الأطفال، وإن ظننت أن طفلًا أرسل إلينا بيانات فراسلنا لحذفها.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>حقوقك والحذف</h2>
+        <p>من «عن التطبيق › البيانات» يمكنك تصدير كل بياناتك، أو حذفها كلها من الجهاز ومن الحفظ التلقائي. ولأي طلب آخر (اطلاع أو تصحيح أو حذف) راسلنا على البريد أعلاه وسنرد خلال ٣٠ يومًا.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>التغييرات على هذه السياسة</h2>
+        <p>إذا غيّرنا هذه السياسة نحدّث تاريخ «آخر تحديث» أعلاه، وننبّه داخل التطبيق إن كان التغيير جوهريًا.</p>
+      </section>
+    </article>
+
+    <article class="pp-en" lang="en" dir="ltr">
+      <h1 class="j-title1">Privacy Policy</h1>
+      <p class="j-secondary">Al Mutawwa app (app.jawna.fawz) and jawna.app/islam · Last updated: 21 November 2026</p>
+
+      <section class="j-card pp-card">
+        <h2>Summary</h2>
+        <ul>
+          <li>No ads or tracking cookies. We count picture shares and visits from card links in aggregate. These counts do not include your account, location or the passage you shared. We never sell your data or share it for marketing.</li>
+          <li>You don't need a name, email or sign-in to use the app.</li>
+          <li>Your location is used on your device for prayer times and the qibla, and is not stored by us.</li>
+          <li>Your voice in recitation check is processed and deleted right away; no recording is kept.</li>
+        </ul>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>Who we are</h2>
+        <p>This app is provided by the Jawna team. For any privacy question, contact <a href="mailto:support@jawna.app">support@jawna.app</a>.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>What stays on your device only</h2>
+        <p>Your location used for prayer times and the qibla, alarms and reminders, custom list and widget text, routine and wudu logs, photos you pick, and recitations you download. None of this is sent to us (except the mosque search, see below).</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>What reaches our server, and why</h2>
+        <ul>
+          <li><b>Automatic saving:</b> reading settings and progress (such as your last verse and favourites) are saved on our server under a random key made for this install, not linked to your name or device. The saved copy is deleted after 180 days without use, and you can delete it or turn saving off any time in About › Data.</li>
+          <li><b>Nearby mosques:</b> when you search, your precise location is sent to our server to find the nearest mosques and their distances. Our server asks OpenStreetMap (Overpass and Nominatim servers), and Google Places too if you use the Google map, in its own name, not yours. We don't log these requests per user or link them to you, and we keep the results for each area for up to 60 days to make searches faster.</li>
+          <li><b>Recitation check and memorization:</b> in the iPhone app, recitation check can recognise speech on your device. The memorization microphone uses your phone's own speech recognition (Apple or Google may process that audio under their own policies). When server mode is used, your recitation clips are sent to our server to turn them into text and compare them with the verses, then removed from memory right away and never stored. If you turn on "Allow volunteer computers to process my recording" yourself (off by default), a clip may be processed on a trusted volunteer computer, which receives only the audio and the expected text, nothing about you.</li>
+          <li><b>Recitations, fonts and content:</b> recitation audio, word pronunciation and tafsir are delivered through our server, so your requests don't go to their sources directly.</li>
+          <li><b>Optional account:</b> if you sign in with a Jawna account to sync between your devices, we keep the account details and synced content until you delete them or your account.</li>
+        </ul>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>Technical logs and network</h2>
+        <p>Connections pass through Cloudflare and our server, and your IP address is processed briefly to deliver pages and prevent abuse (such as request limits). We don't use it to build a profile of you, and logs are kept only as long as needed for operation and security. All connections are encrypted (HTTPS). If a page fails, the app sends a short error note (error text, file and line, page) without your account, location or what you read, so we can fix it.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>Permissions</h2>
+        <ul>
+          <li><b>Location:</b> prayer times, qibla and nearby mosques.</li>
+          <li><b>Microphone and speech recognition:</b> recitation check and memorization, only when you tap Start.</li>
+          <li><b>Notifications:</b> the adhan and reminders you turn on yourself.</li>
+          <li><b>Compass and motion:</b> qibla direction, and shake-to-count tasbih if you turn it on.</li>
+        </ul>
+        <p>You can withdraw any permission in your device settings at any time; the rest of the app keeps working.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>Third parties</h2>
+        <p>We don't share your data with anyone for advertising or marketing. Services that carry part of the app: Cloudflare (network delivery), OpenStreetMap via Overpass and Nominatim, and Google Places with the Google map (mosque data, requested by our server, not your device). When you open the map, its images load from the map provider you choose (Apple Maps on iPhone, OpenStreetMap with Esri satellite imagery, or Google Maps if you pick it); like any map, that provider sees your IP address and the area shown. Content sources (Quran.com, EveryAyah, Tanzil and others) are listed in <a href="/islam/about/#credits">Sources and licences</a> and receive no data about you.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>Children</h2>
+        <p>The app is suitable for all ages and needs no account. We don't knowingly collect personal information from children; if you think a child sent us data, email us and we will delete it.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>Your rights and deletion</h2>
+        <p>In About › Data you can export all your data, or delete it all from the device and from automatic saving. For any other request (access, correction or deletion), email us at the address above and we will reply within 30 days.</p>
+      </section>
+
+      <section class="j-card pp-card">
+        <h2>Changes to this policy</h2>
+        <p>If we change this policy we update the "Last updated" date above, and show a notice in the app if the change is significant.</p>
+      </section>
+    </article>
+  </main>
+<script>
+(function () {
+  var note=document.getElementById('pp-share-counts'), arabic=note.textContent;
+  function localize() {
+    var s=window.JawnaSettings;
+    if(s&&s.lang()==='en'){document.title='Privacy policy · Al Mutawwa';return;}  
+    if(!s)return;
+    var value=s.t(arabic);
+    note.textContent=value;note.lang=value===arabic?'ar':s.lang();
+    note.dir=value===arabic?'rtl':document.documentElement.dir;
+  }
+  window.addEventListener('jawna:i18n-ready',localize);
+  document.addEventListener('DOMContentLoaded',localize);
+})();
+</script></body>
+</html>

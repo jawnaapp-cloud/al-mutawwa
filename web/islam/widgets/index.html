@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script>
+  
+  
+  <meta charset="utf-8">
+<script id="fawz-early-appearance"> 
+(function () {
+  'use strict';
+  var d = document.documentElement, raw = null, st;
+  try { st = localStorage; raw = JSON.parse(st.getItem('jawna.settings') || 'null'); } catch (_) {}
+  var a = raw && raw.appearance || {}, lang = raw && raw.ui && raw.ui.lang;
+  if (typeof lang !== 'string' || !/^[a-z]{2}$/.test(lang)) {
+    lang = 'ar';
+    if (!(raw && typeof raw === 'object')) try {
+      var l = (navigator.languages && navigator.languages[0] || navigator.language || '').toLowerCase();
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      lang = /^ar\b/.test(l) || /^(Asia\/(Dubai|Riyadh|Qatar|Bahrain|Kuwait|Muscat|Aden|Baghdad|Amman|Damascus|Beirut|Gaza|Hebron)|Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott|Mogadishu|Djibouti))$/.test(tz) ? 'ar' : 'en';
+    } catch (_) {}
+  }
+  d.lang = lang; d.dir = /^(ar|ur|fa|ps|ku|sd|ug|pa)$/.test(lang) ? 'rtl' : 'ltr';
+  try { var tl = st && st.getItem('jawna.tabs.look'); d.setAttribute('data-tablook', tl === 'both' || tl === 'words' ? tl : 'icons');   } catch (_) {}  
+   
+  try {
+    var P = ["auto","white","paper","sepia","mint","rose","lavender","night","black","navy","emerald","dusk"], DK = ["night","black","navy","emerald","dusk"], pal = P.indexOf(a.palette) >= 0 ? a.palette : null; if (pal === 'auto' && !(st && st.getItem('jawna.blackdef'))) pal = 'black';  
+    if (!pal) {
+      var q = st && st.getItem('jawna.quran.theme'); if (q === 'light') q = 'paper'; else if (q === 'dark') q = 'night'; if (P.indexOf(q) < 0) q = null;
+      var t0 = raw && raw.appearance && typeof raw.appearance.theme === 'string' ? a.theme : null, ap = t0 === 'dark' ? (a.black === true ? 'black' : 'night') : t0 === 'system' ? 'auto' : null;
+      if (q && q !== 'auto') pal = ap === 'black' && q === 'night' ? 'black' : (!ap || ap === 'auto' || (DK.indexOf(q) >= 0) === (DK.indexOf(ap) >= 0)) ? q : ap;
+      else pal = ap || 'black';  
+    }
+    var sysDark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (pal === 'black' || (pal === 'auto' && a.black === true && sysDark)) d.setAttribute('data-oled', '');
+    if (d.hasAttribute('data-own-theme')) { if (pal !== 'auto') d.setAttribute('data-qtheme', pal); }
+    else {
+      if (pal !== 'auto') { d.setAttribute('data-pal', pal); d.setAttribute('data-theme', DK.indexOf(pal) >= 0 ? 'dark' : 'light'); }
+      var tint = ['emerald', 'teal', 'blue', 'indigo', 'gold', 'rose'].indexOf(a.tint) >= 0 ? a.tint : 'gold';
+      if (tint !== 'emerald') d.setAttribute('data-tint', tint);
+    }
+  } catch (_) {}
+  if (lang !== 'ar') {  
+    d.setAttribute('data-i18n-wait', ''); try { var iw = document.createElement('style'); iw.textContent = 'html[data-i18n-wait] body>:not(#fawz-snap){visibility:hidden}'; document.head.appendChild(iw); } catch (_) {}
+    setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
+  }
+  if (lang === 'en') {
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
+    if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
+  }
+   
+  try {
+    var fzD = document.documentElement, fzS = localStorage, fzA = (JSON.parse(fzS.getItem('jawna.settings') || 'null') || {}).appearance || {};
+    if (fzA.palette === 'custom') { var fzC = JSON.parse(fzS.getItem('jawna.custompal') || 'null'); if (window.JawnaLab && JawnaLab.on('themeplus') && fzC && fzC.plus) fzC = fzC.plus; if (fzC && fzC.css) {
+      var fzE = document.createElement('style'); fzE.id = 'fawz-custompal'; fzE.textContent = fzC.css; document.head.appendChild(fzE); fzD.removeAttribute('data-oled');
+      if (fzD.hasAttribute('data-own-theme')) fzD.setAttribute('data-qtheme', 'custom'); else { fzD.setAttribute('data-pal', 'custom'); fzD.setAttribute('data-theme', fzC.dark ? 'dark' : 'light'); }
+    } }
+    var fzK = window.FawzFontPlus ? FawzFontPlus.resolve(parseFloat(fzS.getItem('jawna.textscale')) || 1) : Math.max(0.85, Math.min(1.4, parseFloat(fzS.getItem('jawna.textscale')) || 1));
+    if (Math.abs(fzK - 1) > 0.001) {
+      fzD.style.fontSize = (112.5 * fzK).toFixed(2) + '%'; fzD.style.setProperty('--fz', String(fzK)); fzD.setAttribute('data-fz', '');
+      window.fawzFz = window.fawzFz || (function () { var seen = typeof WeakSet === 'function' ? new WeakSet() : null, hooked = false;
+      function walk(rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i], s = r.style; if (s && !(seen && seen.has(r))) { if (seen) seen.add(r); var v = s.getPropertyValue('font-size'); if (v && /\dpx/.test(v) && !/var\(|em\b|%|v[wh]\b|vmin|vmax/.test(v)) s.setProperty('font-size', 'calc(' + v + ' * var(--fz, 1))', s.getPropertyPriority('font-size')); } if (r.cssRules) try { walk(r.cssRules); } catch (e) {} } }
+      return function fz() { var dd = document; if (!hooked) { hooked = true; dd.addEventListener('load', function (e) { var t = e.target; if (t && (t.tagName === 'LINK' || t.tagName === 'STYLE')) fz(); }, true); dd.addEventListener('DOMContentLoaded', fz); window.addEventListener('load', fz); }
+        for (var j = 0; j < dd.styleSheets.length; j++) { try { walk(dd.styleSheets[j].cssRules); } catch (e) {} } }; })();
+      window.fawzFz(); if (window.requestAnimationFrame) requestAnimationFrame(window.fawzFz);
+    }
+  } catch (_) {}
+})();
+</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>html{touch-action:pan-x pan-y}</style>
+<script>document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script>
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="description" content="ودجات الشاشة الرئيسية في تطبيق المطوع: الصلاة القادمة والمواقيت، والتاريخ الهجري، وآية اليوم، والأذكار، والسبحة، والختمة، والمواظبة اليومية.">
+  <title>الودجات · المطوع</title>
+  <link rel="manifest" href="/islam/manifest.webmanifest">
+  <link rel="icon" href="/islam/icons/favicon.svg?v=f529e70fe71e08e3dc7bda7cc20dd6757f47198419a5d7712944d00da41d063b" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/islam/icons/apple-touch-icon.png?v=86f634649e3b32ed1297569aa7bf03b66ea1b8f09a3c74765e8c9b25f4739ad7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="المطوع">
+  <script>   
+(function (root) {
+  var d = root.document; if (!d || !root.sessionStorage || (root.FawzQuick && root.FawzQuick.on())) return;
+  var SN = 'jawna.tabs.snap', CAP = 2500, BUSY = '[aria-busy="true"],[class*="skel"],[class*="shimmer"]';
+  function read() { try { var o = JSON.parse(root.sessionStorage.getItem(SN) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function look() { var h = d.documentElement; return [h.getAttribute('lang'), h.getAttribute('dir'), h.getAttribute('data-theme'), h.getAttribute('data-textsize'), Math.round(root.innerWidth)].join('|'); }
+  function seen(e) { var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < root.innerHeight && r.right > 0 && r.left < root.innerWidth; }
+  function busy(list) { for (var i = 0; i < list.length; i++) if (seen(list[i])) return true; return false; }
+  function key() { return root.location.pathname + root.location.search + root.location.hash; }
+  root.__fawzSnap = { SN: SN, BUSY: BUSY, read: read, look: look, busy: busy, key: key, on: false, hash: null };
+  root.addEventListener('hashchange', function () { if (root.__fawzSnap.hash) root.__fawzSnap.hash(); });  
+  var s, el = null, mo = null, mo2 = null, t0, fix = null;
+  try {
+    if (d.body) return;  
+    var nav = root.performance && root.performance.getEntriesByType ? root.performance.getEntriesByType('navigation')[0] : null;
+    if (nav && nav.type === 'reload') return;
+    s = read()[key()]; if (!s || !s.h || Date.now() - s.t > 6 * 3600e3) return;
+    if ((JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {})[key()]) return;  
+  } catch (e) { return; }
+  root.__fawzSnap.on = true; t0 = root.performance.now();
+  function inSnap(x) { return el && x && x.nodeType === 1 && el.contains(x); }
+  function shield() {  
+    var D = root.Document.prototype, E = root.Element.prototype, qs = D.querySelector, qa = D.querySelectorAll, gi = D.getElementById, eqs = E.querySelector, eqa = E.querySelectorAll;
+    function one(orig, all) { return function (sel) { var x = orig.call(this, sel); if (!inSnap(x)) return x; var l = all.call(this, sel); for (var i = 0; i < l.length; i++) if (!inSnap(l[i])) return l[i]; return null; }; }
+    function many(all) { return function (sel) { var l = all.call(this, sel), i; for (i = 0; i < l.length; i++) if (inSnap(l[i])) break; if (i === l.length) return l; return Array.prototype.filter.call(l, function (x) { return !inSnap(x); }); }; }
+    var dq = one(qs, qa), dqa = many(qa), q1 = one(eqs, eqa), qn = many(eqa);
+    D.querySelector = dq; D.querySelectorAll = dqa;
+    D.getElementById = function (id) { var x = gi.call(this, id); if (!inSnap(x)) return x; var l = qa.call(this, '[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === id && !inSnap(l[i])) return l[i]; return null; };
+    E.querySelector = function (sel) { return this === el || inSnap(this) ? eqs.call(this, sel) : q1.call(this, sel); };
+    E.querySelectorAll = function (sel) { return this === el || inSnap(this) ? eqa.call(this, sel) : qn.call(this, sel); };
+    fix = function () { D.querySelector = qs; D.querySelectorAll = qa; D.getElementById = gi; E.querySelector = eqs; E.querySelectorAll = eqa; };
+  }
+  function done() {
+    if (!root.__fawzSnap.on) return; root.__fawzSnap.on = false;
+    if (mo) mo.disconnect(); if (mo2) mo2.disconnect();
+    if (fix) fix(); if (el && el.parentNode) el.parentNode.removeChild(el); el = null;
+    d.removeEventListener('pointerdown', done, true);
+  }
+  function ready() {  
+    if (d.readyState === 'loading') return false;
+    if (busy(d.querySelectorAll(BUSY))) return false;
+    el.style.visibility = 'hidden'; var txt = d.body.innerText || ''; el.style.visibility = '';
+    if (txt.length < Math.min(s.n * 0.6, s.n - 40)) return false;
+    if (!s.dash && /-{1,2}:-{2}/.test(txt)) return false;
+    return true;
+  }
+  function fast() { try { var f = JSON.parse(root.sessionStorage.getItem(SN + '.fast') || '{}') || {}; f[key()] = 1; root.sessionStorage.setItem(SN + '.fast', JSON.stringify(f)); } catch (e) {} }
+  function watch() {
+    var holds = false, held = false, n = 0;
+    (function tick() {
+      if (!root.__fawzSnap.on) return;
+      if (root.performance.now() - t0 > CAP) return done();
+      if (!holds && d.readyState !== 'loading') { holds = true; var h = (root.fawzHolds || []).map(function (p) { return Promise.resolve(p).catch(function () {}); }); Promise.all(h).then(function () { held = true; }); }
+      if (held && (n++ % 2 === 0) && ready()) { if (n === 1 && !(root.fawzHolds || []).length) fast(); return root.requestAnimationFrame(function () { root.requestAnimationFrame(done); }); }
+      root.requestAnimationFrame(tick);
+    })();
+  }
+  function mount() {
+    if (el || !d.body || !root.__fawzSnap.on) return;
+    if (s.look !== look()) { done(); return; }
+    var old = !!nav && nav.type === 'back_forward', y0 = old ? s.y || 0 : 0;  
+    if (y0 !== (s.y || 0) && s.y > root.innerHeight * .4) { done(); return; }  
+    el = d.createElement('div'); el.id = 'fawz-snap'; el.setAttribute('aria-hidden', 'true'); el.setAttribute('inert', '');
+    var clear = function (v) { return !v || v === 'transparent' || /,\s*0\)$/.test(v); }, bg = root.getComputedStyle(d.body).backgroundColor;  
+    if (clear(bg)) bg = root.getComputedStyle(d.documentElement).backgroundColor; if (clear(bg)) bg = 'Canvas';
+    el.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:' + bg;
+    el.innerHTML = '<div style="position:relative;box-sizing:border-box;min-height:100%;margin-left:' + s.l + 'px;width:' + s.w + 'px;padding:' + s.pad + '">' + s.h + '</div>';
+    shield();
+    d.body.appendChild(el);
+    var place = function () { try { el.scrollTop = y0; (old && s.sc || []).forEach(function (a) { var l = el.querySelectorAll('[id]'); for (var i = 0; i < l.length; i++) if (l[i].id === a[0]) { l[i].scrollTop = a[1]; l[i].scrollLeft = a[2]; break; } }); } catch (e) {} };
+    place();
+    var toEnd = function () { if (el && d.body && d.body.lastElementChild !== el) { d.body.appendChild(el); place(); } };  
+    mo2 = new MutationObserver(function () { if (d.readyState !== 'loading') toEnd(); });  
+    d.addEventListener('readystatechange', toEnd, { once: true });
+    mo2.observe(d.body, { childList: true });
+    d.addEventListener('pointerdown', done, true);
+    watch();
+  }
+  mo = new MutationObserver(function () { if (d.body) { mo.disconnect(); mount(); } });
+  mo.observe(d.documentElement, { childList: true });
+  root.addEventListener('pageshow', function (e) { if (e.persisted) done(); });
+})(window);
+</script>
+  <script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer></script>
+  <link rel="stylesheet" href="/islam/ui/jawna-ui.css?v=76cb07f5ec42">
+  <link rel="stylesheet" href="/islam/widgets/widgets.css?v=042942578a45">
+  <script src="/alarm/adhan.min.js?v=7a1a69cd4f59c04e6b41d0f0b6d51178d2c8fe18f41b82dffee1641676aa7822" defer></script>
+  <script src="/islam/ui/jawna-ui.js?v=ff70495ab2a4" defer></script>
+  
+  <script src="/islam/widgets/widgets-extra.js?v=4d02840f36d8" defer></script>
+  <link rel="stylesheet" href="/islam/widgets/widgets-extra.css?v=cb3e64bbd85a">
+  <script src="/islam/widgets/widgets.js?v=9bdbcd2149e7" defer></script>
+  <script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
+  <script src="/islam/sync.js?v=f7c108048418" defer></script>
+  <link rel="stylesheet" href="/islam/ui/fawz-defaults.css?v=908508b5f1ab" data-fawz-comfort-defaults><style data-fzscroll> html[data-text-large] :is(.wg,.mn)>.in>div[style*="grid-template-columns"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,8ch),1fr))!important}html[data-text-large] :is(.wg,.mn)>.in>div[style*="display:flex"]:not([style*="flex-direction:column"]){flex-wrap:wrap;gap:12px}html[data-text-large] :is(.wg,.mn)>.in>div[style*="display:flex"]:not([style*="flex-direction:column"])>*{min-width:0;max-width:100%;flex:1 1 10ch}html[data-text-large] :is(.wg,.mn)>.in>[style*="white-space:nowrap"]{white-space:normal!important;overflow:visible!important;text-overflow:clip;overflow-wrap:anywhere}</style><link rel="stylesheet" href="/islam/ui/fawz-ipad.css?v=ac515d5f55b9" media="(min-width:768px) and (min-height:600px)" data-fawz-ipad>
+
+</head>
+<body class="j-app">
+  <header class="j-nav">
+    <div class="j-nav__bar">
+      <div class="j-nav__lead"><a class="j-back" href="/islam/settings/"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-left"/></svg><span>الإعدادات</span></a></div>
+      <div class="j-nav__title" aria-hidden="true">الودجات</div>
+      <div class="j-nav__trail"><button class="j-info" id="w-intro" type="button" aria-label="شرح" data-i18n-aria="شرح" data-j-info="اختر الودجة وغيّر شكلها وما يظهر فيها، وشاهدها مباشرة، ثم اضغط «تطبيق»." data-j-info-en="Pick a widget, change its look and what it shows, watch it live, then tap Apply."><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-info"/></svg></button></div>
+    </div>
+  </header>
+
+  <main class="j-main wc-main" data-no-i18n>
+    <div class="j-nav-spacer"></div>
+    <div class="j-largetitle-wrap"><h1 class="j-largetitle" id="w-title">الودجات</h1></div>
+    
+
+    
+    
+    <div class="wc-kinds" id="w-pick" role="tablist" data-keep-digits data-w-static="24">
+      <button type="button" class="wc-kind" role="tab" data-k="next" aria-selected="true" style="--c:var(--j-c-emerald)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-crescent"/></svg><span class="wc-kind-label" data-w-en="Next prayer">الصلاة القادمة</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="day" aria-selected="false" style="--c:var(--j-c-teal)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-clock"/></svg><span class="wc-kind-label" data-w-en="Today&#39;s prayers">مواقيت اليوم</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="date" aria-selected="false" style="--c:var(--j-c-indigo)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-calendar-moon"/></svg><span class="wc-kind-label" data-w-en="Hijri date">التاريخ الهجري</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="ayah" aria-selected="false" style="--c:var(--j-c-green)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-quran"/></svg><span class="wc-kind-label" data-w-en="Verse of the day">آية اليوم</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="hadith" aria-selected="false" style="--c:var(--j-c-brown)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-hadith"/></svg><span class="wc-kind-label" data-w-en="Hadith of the day">حديث اليوم</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="dhikr" aria-selected="false" style="--c:var(--j-c-orange)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-adhkar"/></svg><span class="wc-kind-label" data-w-en="Dhikr of the moment">ذكر الوقت</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="tasbih" aria-selected="false" style="--c:var(--j-c-gold)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-tasbih"/></svg><span class="wc-kind-label" data-w-en="Tasbih">السبحة</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="quran" aria-selected="false" style="--c:var(--j-c-pink)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-book-open-check"/></svg><span class="wc-kind-label" data-w-en="My khatma">ختمتي</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="streak" aria-selected="false" style="--c:var(--j-c-red)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-flame"/></svg><span class="wc-kind-label" data-w-en="Streak">المواظبة</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="mday" aria-selected="false" style="--c:var(--j-c-gray)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-checklist"/></svg><span class="wc-kind-label" data-w-en="Today&#39;s prayers · minimal">مواقيت اليوم · بسيطة</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="mnext" aria-selected="false" style="--c:var(--j-c-gray)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-clock"/></svg><span class="wc-kind-label" data-w-en="Next prayer · minimal">الصلاة القادمة · بسيطة</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="mdate" aria-selected="false" style="--c:var(--j-c-gray)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-calendar"/></svg><span class="wc-kind-label" data-w-en="Hijri date · minimal">التاريخ الهجري · بسيط</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="occasion" aria-selected="false" style="--c:var(--j-c-purple)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-star8"/></svg><span class="wc-kind-label" data-w-en="Occasion countdown">العد للمناسبة</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="prayercalendar" aria-selected="false" style="--c:var(--j-c-gold)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-calendar-moon"/></svg><span class="wc-kind-label" data-w-en="Prayer + calendar">الصلاة والتقويم</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="monthcalendar" aria-selected="false" style="--c:var(--j-c-indigo)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-calendar"/></svg><span class="wc-kind-label" data-w-en="Month calendar">تقويم الشهر</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="routine" aria-selected="false" style="--c:var(--j-c-green)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-checklist"/></svg><span class="wc-kind-label" data-w-en="Daily worship">عبادات اليوم</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="wudu" aria-selected="false" style="--c:var(--j-c-teal)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-check-circle"/></svg><span class="wc-kind-label" data-w-en="Wudu reminder">تذكير الوضوء</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="personal" aria-selected="false" style="--c:var(--j-c-pink)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-quran"/></svg><span class="wc-kind-label" data-w-en="My content">محتواي</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="names" aria-selected="false" style="--c:var(--j-c-gold)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-star8"/></svg><span class="wc-kind-label" data-w-en="Names of Allah">أسماء الله الحسنى</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="ramadan" aria-selected="false" style="--c:var(--j-c-purple)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-crescent"/></svg><span class="wc-kind-label" data-w-en="Until Ramadan">إلى رمضان</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="fast" aria-selected="false" style="--c:var(--j-c-orange)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-clock"/></svg><span class="wc-kind-label" data-w-en="Fajr + Maghrib">الفجر والمغرب</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="readinggoal" aria-selected="false" style="--c:var(--j-c-blue)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-book-open-check"/></svg><span class="wc-kind-label" data-w-en="Reading goal">هدف القراءة</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="hifz" aria-selected="false" style="--c:var(--j-c-green)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-book-open-check"/></svg><span class="wc-kind-label" data-w-en="Memorization progress">تقدمي في الحفظ</span></button>
+      <button type="button" class="wc-kind" role="tab" data-k="clock" aria-selected="false" style="--c:var(--j-c-teal)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-clock"/></svg><span class="wc-kind-label" data-w-en="Clock + dhikr">الساعة والذكر</span></button>
+    </div>
+    <script id="fawz-widget-initial-language">
+       
+      (function(){if(document.documentElement.lang!=='en')return;var a=document.querySelectorAll('#w-pick [data-w-en]');for(var i=0;i<a.length;i++)a[i].textContent=a[i].getAttribute('data-w-en');})();
+    </script>
+
+    
+    <section class="wc-stage" aria-label="معاينة" data-i18n-aria="معاينة" id="w-stage" data-keep-digits>
+      <div class="wc-wall" id="w-wall"></div>
+      <p class="wc-cap" id="w-cap"></p>
+    </section>
+
+    <div id="w-opts" data-keep-digits></div>
+
+    <section class="j-section" aria-labelledby="h-add">
+      <h2 class="j-section-header" id="h-add"></h2>
+      <ul class="j-list has-icons" id="w-kinds" data-keep-digits></ul>
+      <p class="j-section-footer" id="f-add"></p>
+    </section>
+
+    <section class="j-section" aria-labelledby="h-how" id="s-how">
+      <h2 class="j-section-header" id="h-how"></h2>
+      <div class="wc-how" id="w-how"></div>
+    </section>
+    <input type="file" id="photo-file" accept="image/*" hidden>
+    <div class="wc-spacer"></div>
+  </main>
+
+  <div class="wc-apply" id="w-applybar">
+    <button type="button" class="j-btn j-btn--gray wc-reset" id="w-reset" data-w-en="Default" disabled>افتراضي</button>
+    <button type="button" class="j-btn j-btn--primary wc-go" id="w-apply" data-w-en="Apply" disabled>تطبيق</button>
+  </div>
+
+  <script id="fawz-widget-action-language">
+     
+    (function(){if(document.documentElement.lang!=='en')return;var a=document.querySelectorAll('#w-applybar [data-w-en]');for(var i=0;i<a.length;i++)a[i].textContent=a[i].getAttribute('data-w-en');})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no, viewport-fit=cover">
+<style>html{touch-action:pan-x pan-y}</style>
+<script>document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script>
+  <meta name="color-scheme" content="light dark">
+  <title>المطوع</title>
+  <style>
+    :root{--bg:#f2f2f7;--card:#fff;--ink:#000;--muted:#3c3c4399;--tint:#0d4a37}
+    @media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#fff;--muted:#ebebf599;--tint:#3fbf8f}}
+    html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Arabic","Noto Naskh Arabic",system-ui,sans-serif}
+    main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center}
+    main[hidden]{display:none}
+    img{width:84px;height:84px;border-radius:20px;box-shadow:0 8px 24px #0002}
+    h1{font-size:1.25rem;margin:4px 0 0}
+    p{margin:0;color:var(--muted);line-height:1.6;max-width:26rem}
+    a.btn{margin-top:8px;display:inline-block;padding:12px 22px;border-radius:14px;background:var(--tint);color:#fff;text-decoration:none;font-weight:600}
+  </style>
+  <script>
+     
+     
+     
+    (function () {
+      var p = location.pathname;
+      if (p === '/' || p === '/index.html' || p === '/islam' || p === '/islam/') { var dest='/islam/home/'; try{var id=localStorage.getItem('fawz.start');if(id&&/^(quran|prayer|adhkar|hadith|tasbih|today|qibla|calendar|mosques|reminders|alarm|hifz|tasmee|words|hajj|zakat|inspire|settings)$/.test(id))dest=id==='tasbih'?'/islam/adhkar/#tasbih':'/islam/'+id+'/';}catch(_){}if(/^#\d/.test(location.hash))dest='/islam/quran/';if(/[?&]ring=/.test(location.search))dest='/islam/prayer/';location.replace(dest+location.search+(dest.indexOf('#')<0?location.hash:''));  return; }    
+      window.__fawzOutside = 'https://your-server.example' + p + location.search + location.hash;
+    })();
+  </script>
+</head>
+<body>
+  <main id="away" hidden>
+    <img src="/islam/icons/icon-192.png" alt="">
+    <h1>تُفتح هذه الصفحة في المتصفح</h1>
+    <p>هذه الصفحة ليست جزءًا من تطبيق المطوع، فتحناها لك في المتصفح.</p>
+    <a class="btn" href="/islam/quran/">العودة إلى التطبيق</a>
+  </main>
+  <script>
+    if (window.__fawzOutside) {
+      document.getElementById('away').hidden = false;
+       
+      setTimeout(function () { location.href = window.__fawzOutside; }, 50);
+    }
+  </script>
+</body>
+</html>

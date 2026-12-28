@@ -1,0 +1,32 @@
+node_modules/
+.DS_Store
+.cache/
+
+# built or downloaded, never committed
+/android/www/
+/ios/www/
+/android/android/app/src/main/assets/public/
+/android/android/app/src/main/assets/capacitor.config.json
+/android/android/app/src/main/assets/capacitor.plugins.json
+/android/android/capacitor-cordova-android-plugins/
+/web/islam/tasmee/tilawa/
+/web/quran/data/tx/
+build/
+.gradle/
+.cxx/
+local.properties
+*.apk
+*.aab
+*.onnx
+xcuserdata/
+DerivedData/
+
+# never commit keys
+google-services.json
+GoogleService-Info.plist
+*.keystore
+*.jks
+*.p12
+*.p8
+*.mobileprovision
+.env
