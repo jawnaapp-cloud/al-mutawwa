@@ -12,14 +12,14 @@
   var note = $('downloads-browser-note');
   if (window.FawzNative && FawzNative.offline && FawzNative.offline.available) note.hidden = true;
   else { note.textContent = en ? 'Download whole sections in the app.' : 'تنزيل أقسام كاملة متاح داخل التطبيق.'; var gl = document.createElement('ul'); gl.className = 'j-list has-icons'; gl.style.marginTop = '12px'; gl.innerHTML = '<li><a class="j-row" href="/islam/download/"><span class="j-row__icon" style="--c:var(--j-c-green)"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-download"/></svg></span><span class="j-row__body"><span class="j-row__title"></span></span><svg class="ji j-row__chev" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-right"/></svg></a></li>'; gl.querySelector('.j-row__title').textContent = en ? 'Get the app' : 'حمّل التطبيق'; gl.setAttribute('data-no-i18n', ''); note.parentNode.insertBefore(gl, note.nextSibling); }    
-    if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(function (e) {  
+    if (!window.FawzNative && !window.Capacitor && navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(function (e) {  
       var mb = (e && e.usage || 0) / 1048576, v = mb >= 1024 ? (mb / 1024).toFixed(1) + (en ? ' GB' : ' غيغابايت') : mb >= 10 || mb < 0.05 ? Math.round(mb) + (en ? ' MB' : ' ميغابايت') : mb.toFixed(1)  + (en ? ' MB' : ' ميغابايت');
       var sec = document.createElement('section'); sec.className = 'j-section';
       sec.innerHTML = '<ul class="j-list has-icons"><li><div class="j-row"><span class="j-row__icon" style="--c:var(--j-c-gray)">' + ic('database') + '</span><span class="j-row__body"><span class="j-row__title"></span><span class="j-row__sub"></span></span><span class="j-row__value"></span></div></li></ul><p class="j-section-footer"></p>';
-      sec.querySelector('.j-row__title').textContent = en ? 'Saved on this device' : 'محفوظ على هذا الجهاز';
-      sec.querySelector('.j-row__sub').textContent = en ? 'Pages you opened' : 'الصفحات التي فتحتها';
+      sec.querySelector('.j-row__title').textContent = en ? 'Estimated site storage' : 'تقدير مساحة تخزين الموقع';
+      sec.querySelector('.j-row__sub').textContent = en ? 'All data for this site' : 'كل بيانات هذا الموقع';
       sec.querySelector('.j-row__value').textContent = v;
-      sec.querySelector('.j-section-footer').textContent = en ? 'What you open is kept automatically and works offline.' : 'ما تفتحه يُحفظ تلقائيًا للعمل دون اتصال.';
+      sec.querySelector('.j-section-footer').textContent = en ? 'This estimate can include other apps on the same site.' : 'قد يشمل التقدير تطبيقات أخرى على الموقع نفسه.';
       sec.setAttribute('data-no-i18n', '');
       note.parentNode.insertBefore(sec, note);
     }).catch(function () {});
