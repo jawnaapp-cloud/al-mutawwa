@@ -39,8 +39,9 @@
     }
     return function (k, text, quiet) {
       var s; try { s = window.localStorage; if (!s) return false; } catch (e) { return false; }
-      try { s.setItem(k, text); return true; } catch (e) {}
-      try { for (var i = s.length - 1; i >= 0; i--) { var x = s.key(i); if (x && x.indexOf('jawna.words.') === 0) s.removeItem(x); } s.setItem(k, text); return true; } catch (e2) {}
+      for (var attempt = 0; attempt < 2; attempt++) {
+        try { s.setItem(k, text); return true; } catch (e) {}
+      }
       if (!quiet) tell(); return false;
     };
   })());
@@ -145,6 +146,122 @@
     window.addEventListener('focus', readChoice);
     scheduleAdhkarDisplay();
   }
+   
+   
+   
+  var LATIN_WORDS = ('الذُّنوبَ>الذُّنُوبَ|السّمَاءِ>السَّمَاءِ|الْمُشرِكِينَ>الْمُشْرِكِينَ|شَاء>شَاءَ|أَسْتَغيثُ>أَسْتَغِيثُ|لأُوْلِي>لِأُلِي|الألْبَابِ>الأَلْبَابِ|الأبْرَارِ>الأَبْرَارِ|الأمْرَ>الأَمْرَ' +
+    '|وَعَدتَّنَا>وَعَتَّنَا|لأُكَفِّرَنَّ>لَأُكَفِّرَنَّ|وَلأُدْخِلَنَّهُمْ>وَلَأُدْخِلَنَّهُمْ|أُوْلَئِكَ>أُلَائِكَ|شَريكَ>شَرِيكَ|اغْفرْ>اغْفِرْ|لي>لِي|ما>مَا|اغْسِلْني>اغْسِلْنِي|ذُنُوبي>ذُنُوبِي|وَأَتوبُ>وَأَتُوبُ' +
+    '|مُسْتَقيمٍ>مُسْتَقِيمٍ|وَمحَمَّدٌ>وَمُحَمَّدٌ|سُبُّوُحٌ>سُبُّوحٌ|سُبوحٌ>سُبُّوحٌ|كَثيراً>كَثِيراً|أَحْسنُ>أَحْسَنُ|الْخَالِقينَ>الْخَالِقِينَ|عُقوبَتِكَ>عُقُوبَتِكَ|وَرَسولُهُ>وَرَسُولُهُ|أَعوذُ>أَعُوذُ|وَأَعوذُ>وَأَعُوذُ' +
+    '|الغَفورُ>الْغَفُورُ|الرَّحيمُ>الرَّحِيمُ|الرَّحِّيمُ>الرَّحِيمُ|يولَدْ>يُولَدْ|يَكنْ>يَكُنْ|بِأَنَّي>بِأَنِّي|أَللَّهُ>اللَّهُ|كلِّ>كُلِّ|السّلامِ>السَّلَامِ|ثمَّ>ثُمَّ|بأْسَ>بَأْسَ|وَكَبيرِنَا>وَكَبِيرِنَا|أَسْاَلُ>أَسْأَلُ' +
+    '|الْمُسْتَقدِمِينَ>الْمُسْتَقْدِمِينَ|وَالْمُسْتأْخِرِينَ>وَالْمُسْتَأْخِرِينَ|وَالْخَليفَةُ>وَالْخَلِيفَةُ|وإذا>وَإِذَا|وَنورَهُ>وَنُورَهُ|وَنورَهَا>وَنُورَهَا|الْعَزيزُ>الْعَزِيزُ|ويَقُومُ>وَيَقُومُ|نعْبُدُ>نَعْبُدُ|نَسْتَعينُكَ>نَسْتَعِينُكَ' +
+    '|يَكْفرُكَ>يَكْفُرُكَ|ربَّ>رَبَّ|وَالْمَلاَئِكةُ>وَالْمَلَائِكَةُ|بكَلِمَاتِ>بِكَلِمَاتِ|فيهَا>فِيهَا|يَظُّنُّونَ>يَظُنُّونَ|وَعَلاَنِيَّتَهُ>وَعَلَانِيَتَهُ|للَّهِ>لِلَّهِ|أَهلَ>أَهْلَ|الْخَلقِ>الْخَلْقِ|الْحَمدُ>الْحَمْدُ|اهزِمْهُمْ>اهْزِمْهُمْ' +
+    '|استَقَلَّتْ>اسْتَقَلَّتْ|تَوَكَّلتُ>تَوَكَّلْتُ|أَسْلَمتُ>أَسْلَمْتُ|أَكبَرُ>أَكْبَرُ|فارْحَمْهَا>فَارْحَمْهَا|دَاوُدَ>دَاوُودَ|السَّمَوَاتِ>السَّمَاوَاتِ|السَّمَواتِ>السَّمَاوَاتِ|هَذَا>هَاذَا|هَذا>هَاذَا|هَذِهِ>هَاذِهِ|ذَلِكَ>ذَالِكَ|وَبِذَلِكَ>وَبِذَالِكَ' +
+    '|لَكِنِ>لَاكِنِ|رَحْمَنُ>رَحْمَانُ|لاِ>لَا|مائة>مِائَةَ|مائةَ>مِائَةَ|مرَّةٍ>مَرَّةٍ|مرَّةً>مَرَّةً|مرَّاتٍ>مَرَّاتٍ|مرَّات>مَرَّاتٍ|عشرَ>عَشْرَ|واحدةً>وَاحِدَةً|عندَ>عِنْدَ|إذا>إِذَا|أصبحَ>أَصْبَحَ|أمسى>أَمْسَى|ثلاثَ>ثَلَاثَ|ثلاث>ثَلَاثَ|ثلاثاً>ثَلَاثاً|أربعَ>أَرْبَعَ')
+    .split('|').reduce(function (m, p) { p = p.split('>'); m[p[0].normalize('NFC')] = p[1]; return m; }, {});
+   
+  var LATIN_EVENING = ('' +
+    'وَبِكَ أَصْبَحْنَا نَحْيَا نَمُوتُ وَإِلَيْكَ الْمَصِيرُ عَلَى فِطْرَةِ الْإِسْلَامِ أَمْسَيْتُ بِي').split(' ').reduce(function (m, w) { m[w.replace(/[\u064b-\u0652]/g, '')] = w; return m; }, {});
+  function latinReading(source, doubts) {
+    var MARK = /[\u064b-\u0652\u0670]/;
+     
+     
+    if (!MARK.test(source)) {
+      var dua = '';
+      if (source === dua.replace(/[\u064b-\u0652]/g, '')) source = dua;
+    }
+    var letters = 'ءأإؤئبتثجحخدذرزسشصضطظعغفقكلمنهويةاٱىآ', silent = '\u06df';
+    var sounds = 'ʾ ʾ ʾ ʾ ʾ b t th j ḥ kh d dh r z s sh ṣ ḍ ṭ ẓ ʿ gh f q k l m n h w y'.split(' ');
+    var vowels = {'\u064e':'a','\u064f':'u','\u0650':'i','\u064b':'an','\u064c':'un','\u064d':'in','\u0670':'ā','\u06e5':'ū','\u06e6':'ī'};
+     
+    var input = source.replace(/^الحمد لله وحده ، والصلاة والسلام على من لا نبي بعده$/, 'الْحَمْدُ لِلَّهِ وَحْدَهُ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى مَنْ لَا نَبِيَّ بَعْدَهُ')
+      .replace(/بسم الله الرحمن الرحيم/g, 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ')
+      .replace(/صلى الله عليه وسلم|- ﷺ -|ﷺ/g, 'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ')
+      .replace(/\[\s*وإذا أمسى قال[^\]]*\]?/g, function (note) {
+        return note.replace(/[\u0621-\u0652]+/g, function (w) { return LATIN_EVENING[w.replace(/[\u064b-\u0652]/g, '')] || w; });
+      });
+    if (!MARK.test(input)) return '';
+    var uncertain = false;
+    var text = input.replace(/\u0627\u0653/g, 'ا').normalize('NFC')
+      .replace(/\u0640([\u064b-\u0652\u0670]*)\u0654/g, 'ء$1').replace(/\u0640/g, '')
+      .replace(/[\u0621-\u063a\u0641-\u065f\u0670\u0671\u06d6-\u06dc\u06df-\u06ed]+/g, function (word) {
+        word = (LATIN_WORDS[word] || word).replace(/لاَ(\u0651?)/g, 'لَ$1ا').replace(/إل/g, 'إِل');
+        var out = '', doubt = !MARK.test(word);
+        var units = word.match(/[\u0621-\u063a\u0641-\u064a\u0671][\u064b-\u065f\u0670\u06d6-\u06dc\u06df-\u06ed]*/g) || [];
+        if (!units.length) return '';
+        units.forEach(function (unit, i) {
+          var ch = unit[0], next = units[i+1] || '', prev = units[i-1] || '', v = '', c = sounds[letters.indexOf(ch)];
+          var double = i > 0 && unit.includes('\u0651'), still = /[\u0652\u06e1]/.test(unit);  
+          var tan = /\u064b/.test(prev), carrier = /^[اى].*\u064b/.test(next);
+          for (var j = 1; j < unit.length; j++) v = vowels[unit[j]] || v;
+          if (unit.includes(silent)) return;
+          if (ch === 'آ') { out = !next || /^[ءأؤئ]/.test(next) ? out.replace(/a$/, '') + 'ā' : out + 'ʾā'; return; }
+          if (ch === 'ة') c = v ? 't' : 'h';
+          if (ch === 'ى' && (double || still || (v && /\u0650/.test(prev)))) c = 'y';
+          else if (ch === 'ا' || ch === 'ٱ' || ch === 'ى') {
+            if (!i) {
+              var u = (/[\u0652\u06e1]/.test(next) || /^ن$/.test(next)) && /\u064f/.test(units[2] || '') && !/^(?:بْن|سْم)/.test(next + units[2]);
+              out += v || (/^ل/.test(next) ? 'a' : u ? 'u' : 'i');
+            } else if (ch === 'ى' && /i$/.test(out)) out = out.slice(0,-1) + 'ī';
+            else if (v === 'an') out = out.replace(/a$/, '') + 'an';
+            else if (tan || ch === 'ٱ' || /[iu]$/.test(out)) return;
+            else if (i === 1 && /^[وفبك]/.test(prev) && (/[\u0651\u0652]/.test(next) || (/^[لن]/.test(next) && !/[\u064b-\u0650]/.test(next)))) return;
+            else if (ch === 'ا' && prev[0] === 'و' && !next && !/\u064e/.test(prev)) return;
+            else out = out.replace(/a$/, '') + 'ā';
+            return;
+          }
+          if (ch === 'و' && v === 'ā' && !/\u064e/.test(unit)) { out = out.replace(/a$/, '') + 'ā'; return; }
+          if (!v && !double && !carrier && ((ch === 'و' && /u$/.test(out)) || (ch === 'ي' && /i$/.test(out)))) {
+            out = out.slice(0,-1) + (ch === 'و' ? 'ū' : 'ī'); return;
+          }
+          var article = ch === 'ل' && !v && (/^[اٱ]/.test(prev) || (i < 3 && /^ل.*\u0650/.test(prev)));
+          if (article && next.includes('\u0651')) return;
+          if (ch === 'ل' && /^ل/.test(prev) && /^ه/.test(next) && /^ه[^\u0621-\u064a]*(?:م[^\u0621-\u064a]*)?$/.test(units.slice(i+1).join('')) && (prev.includes('\u0650') || /^[اٱ]/.test(units[i-2] || ''))) {
+            v = 'ā'; double = prev.includes('\u0650') || double;
+          }
+          if (ch === 'ل' && v === 'a' && /^ه/.test(next) && /^إ/.test(prev)) v = 'ā';
+           
+          if (!v && !still && !article && !carrier && !/^[اىآ]/.test(next) && next && ch !== 'ن' && !(/[وي]/.test(ch) && /a$/.test(out))) doubt = true;
+          out += (double ? c + c : c) + v;
+        });
+        if (doubt) { uncertain = true; if (doubts) doubts.push(word); }
+        return out;
+      })
+      .replace(/﴿([\d٠-٩۰-۹]+)﴾/g, function (_, n) { return '(' + n.replace(/\D/g, function (d) { return d.charCodeAt(0) & 15; }) + ')'; })
+      .replace(/[﴿﴾]/g, ' ').replace(/،/g, ', ').replace(/؛/g, '; ').replace(/؟/g, '?').replace(/۝/g, ' · ')
+      .replace(/([:)\].])(?=[[(\u02be\u02bfa-z\u0101-\u1eff])/g, '$1 ').replace(/\s+/g, ' ').replace(/ ([,;.])/g, '$1').replace(/([[(]) | (?=[\])])/g, '$1').trim();
+    return uncertain ? '' : text;
+  }
+  var showLatin = load('latin', false) === true;
+  function latinLine(p) {
+    var old = p.parentNode.querySelector('.z-latin');
+    if (old) old.remove();
+    if (!showLatin || !p._dhikr || p.hasAttribute('data-q')) return;
+    var it = p._dhikr, text = plainText(it);
+    var latin = latinReading(it.kind === 'h' ? zCnt(text, it.n) : text);
+    if (!latin) return;
+    var line = el('p', 'z-mean z-latin', latin);
+    line.dir = 'ltr'; line.lang = 'ar-Latn'; line.setAttribute('data-no-i18n', '');
+    p.after(line);
+  }
+  function latinControl(box) {
+    var row = el('label', 'ad-tool');
+    row.appendChild(el('span', '', L('لاتيني', 'Latin script')));
+    var sw = toggle(showLatin, function (on) {
+      if (!save('latin', on)) { sw.checked = showLatin; return; }
+      refreshLatin(on);
+    });
+    sw.id = 'ad-latin'; row.appendChild(sw);
+    row.style.marginBottom = '8px'; box.prepend(row);
+  }
+  function refreshLatin(on) {
+    showLatin = on;
+    if ($('ad-latin')) $('ad-latin').checked = on;
+    document.querySelectorAll('#cat-body .zx').forEach(latinLine);
+    if (akpOn()) akpFitAll();
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY + 'latin' || !e.key) refreshLatin(load('latin', false) === true);
+  });
   function adhkarDiacriticsControl() {
     var row = el('label', 'ad-diacritics j-row'); row.setAttribute('data-no-i18n', '');
     var title = L('إظهار الحركات', 'Show diacritics');
@@ -967,12 +1084,13 @@
     $('cat-foot').hidden = empty;
     auditCategoryPanel(box);
     akpBuild(box);  
+    if (box.querySelector('.zx')) latinControl(box);
     paintToWird();
     progress(false);
   }
   function ensureQuranText() {
     getQuran().then(function () {
-      document.querySelectorAll('[data-q]').forEach(function (p) { var q = p._q; if (q) { p.innerHTML = quranHtml(q); p.removeAttribute('data-q'); p.classList.remove('is-loading'); } });
+      document.querySelectorAll('[data-q]').forEach(function (p) { var q = p._q; if (q) { p.innerHTML = quranHtml(q); p.removeAttribute('data-q'); p.classList.remove('is-loading'); latinLine(p); } });
       if (akpOn()) akpFitAll();  
     }).catch(function () {
       document.querySelectorAll('[data-q]').forEach(function (p) { p.textContent = 'تعذر تحميل نص الآية. افتح المصحف من المصدر.'; p.classList.remove('is-loading'); });
@@ -1243,6 +1361,7 @@
     else if (it.kind === 'q') { p.classList.add('zq-only'); if (quran) p.innerHTML = quranHtml(it.q); else { p._q = it.q; p.setAttribute('data-q', ''); p.classList.add('is-loading'); p.innerHTML = '<span class="j-skel j-skel--text"></span><span class="j-skel j-skel--text" style="width:70%"></span>'; } }
     else p.textContent = it.h.x;
     c.appendChild(p);
+    p._dhikr = it; latinLine(p);
     var mean = it.kind === 'v' ? L('', it.recording.en) : it.kind === 'h' && EN && EN[it.ci + ':' + it.zi];
     if (it.kind === 'q' && notAr()) { var mq = el('p', 'z-mean'); mq.dir = 'ltr'; mq.setAttribute('data-no-i18n', ''); mq.hidden = true; c.appendChild(mq); txFill(mq, it.q, true); }
     if (mean) { var mp = el('p', 'z-mean'); mp.setAttribute('dir', 'ltr'); mp.setAttribute('lang', 'en'); mp.setAttribute('data-no-i18n', ''); meanPut(mp, mp, it.kind === 'v' ? mean : zEnNotes(zCntEn(hisnPeriodMeaning(it, mean), it.n)));       c.appendChild(mp); }
@@ -2438,7 +2557,7 @@
   var EN = null;
    
    
-  var ADHKAR_DATA_URLS = {"/islam/adhkar/data/adhkar.json":"/islam/adhkar/data/adhkar.json?v=5461cc8d716c","/islam/adhkar/data/collections.json":"/islam/adhkar/data/collections.json?v=796999f390fb","/islam/adhkar/data/source-map.json":"/islam/adhkar/data/source-map.json?v=248eade03376c5251534c2a1c4aaa8c843f4cdbad9290990b16dc374ccb5c895","/islam/adhkar/data/quran-map.json":"/islam/adhkar/data/quran-map.json?v=a73cf350b1df","/islam/adhkar/data/fadl.json":"/islam/adhkar/data/fadl.json?v=37eeb62d79a0","/islam/adhkar/data/source-meta.json":"/islam/adhkar/data/source-meta.json?v=c79603ffe3d18c0cbd945d2aa4c7f91cad01c586f25b3e8acda6927a966821d6","/islam/adhkar/data/hisn-full.json":"/islam/adhkar/data/hisn-full.json?v=5133878d7b5e","/islam/adhkar/data/adhkar-en.json":"/islam/adhkar/data/adhkar-en.json?v=c02ef71ad45c"};
+  var ADHKAR_DATA_URLS = {"/islam/adhkar/data/adhkar.json":"/islam/adhkar/data/adhkar.json?v=5461cc8d716c","/islam/adhkar/data/collections.json":"/islam/adhkar/data/collections.json?v=796999f390fb","/islam/adhkar/data/source-map.json":"/islam/adhkar/data/source-map.json?v=248eade03376c5251534c2a1c4aaa8c843f4cdbad9290990b16dc374ccb5c895","/islam/adhkar/data/quran-map.json":"/islam/adhkar/data/quran-map.json?v=a73cf350b1df","/islam/adhkar/data/fadl.json":"/islam/adhkar/data/fadl.json?v=37eeb62d79a0","/islam/adhkar/data/source-meta.json":"/islam/adhkar/data/source-meta.json?v=c79603ffe3d18c0cbd945d2aa4c7f91cad01c586f25b3e8acda6927a966821d6","/islam/adhkar/data/hisn-full.json":"/islam/adhkar/data/hisn-full.json?v=5133878d7b5e","/islam/adhkar/data/adhkar-en.json":"/islam/adhkar/data/adhkar-en.json?v=61eb032de71b"};
    
      
   var FPA_KEY = 'jawna.adhkar.datac', fpaOld = null, fpaNew = {};
@@ -2473,7 +2592,7 @@
       getJSON(BASE + 'data/adhkar.json?v=5'), getJSON(BASE + 'data/collections.json' + V),
       getJSON(BASE + 'data/source-map.json' + V).catch(function () { return {}; }), getJSON(BASE + 'data/quran-map.json' + V).catch(function () { return {}; }),
       getJSON(BASE + 'data/fadl.json' + V).catch(function () { return {}; }), getJSON(BASE + 'data/source-meta.json' + V).catch(function () { return {}; }),
-      window.JawnaSettings && JawnaSettings.lang && JawnaSettings.lang() !== 'ar'   ? Promise.all([getJSON(BASE + 'data/adhkar-en.json?v=1').catch(function () { return null; }), meanLoad()]).then(function (a) { return a[0]; })   : null,
+      window.JawnaSettings && JawnaSettings.lang && JawnaSettings.lang() !== 'ar'   ? Promise.all([getJSON(BASE + 'data/adhkar-en.json?v=61eb032de71b').catch(function () { return null; }), meanLoad()]).then(function (a) { return a[0]; })   : null,
       getJSON(BASE + 'data/hisn-full.json?v=1').catch(function () { return null; })  
     ]).then(function (r) {
       EN = r[6] && r[6].m || null;

@@ -129,6 +129,10 @@
     return on;
   };
   var fav = new IdList('fav'), hidden = new IdList('hide');
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'jawna.hadith.fav') fav = new IdList('fav');
+    if (e.key === 'jawna.hadith.hide') hidden = new IdList('hide');
+  });
    
   var readMap = {}, readCount = 0, readTimer = null;
   (function () {

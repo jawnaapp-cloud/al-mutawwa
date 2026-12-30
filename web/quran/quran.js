@@ -692,7 +692,7 @@
     var url = MS_BASE + 'data/' + m.d;
     function net() { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); if (window.caches) { var c = r.clone(); caches.open(CACHE).then(function (ch) { return ch.put(url, c); }).catch(function () {}); } return r.json(); }); }
     var src = window.caches ? caches.open(CACHE).then(function (ch) { return ch.match(url); }).then(function (hit) { return hit ? hit.json() : net(); }, net) : net();
-    var fp = window.FontFace && document.fonts ? new FontFace(m.fam, 'url(' + MS_BASE + 'fonts/' + m.f + ')', { display: 'block' }).load().then(function (x) { document.fonts.add(x); }) : Promise.reject(new Error('fontface'));
+    var fp = window.FontFace && document.fonts ? fontFile(m.fam, MS_BASE + 'fonts/' + m.f, 'block') : Promise.reject(new Error('fontface'));
     m.p = Promise.all([src, fp]).then(function (r) {
       var j = r[0];
       if (!msValid(m, j)) throw new Error('count');
@@ -1345,9 +1345,12 @@
     return MQ.loading[p];
   }
   function mqFontFace(name, file, disp) {  
-    var ff = new FontFace(name, 'url(' + MQ_BASE + 'fonts/' + file + ')', { display: disp || 'block' });
-    document.fonts.add(ff);
-    return ff.load();
+    return fontFile(name, MQ_BASE + 'fonts/' + file, disp || 'block');
+  }
+   
+  function fontFile(name, url, disp) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function (b) { return new FontFace(name, b, { display: disp }).load(); }).then(function (ff) { document.fonts.add(ff); return ff; });
   }
    
   function mqFont(p) {

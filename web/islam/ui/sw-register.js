@@ -15,7 +15,7 @@
     if (e.data && e.data.t === 'fawz-fresh-page' && !used && performance.now() < 4500) location.reload();
   });
   function register() {
-    navigator.serviceWorker.register('/islam/sw.js?v=5ccdd0a7e38b', { scope: '/islam/' }).then(function (reg) {
+    navigator.serviceWorker.register('/islam/sw.js?v=052db43036f5', { scope: '/islam/' }).then(function (reg) {
        
       var last = Date.now();
       document.addEventListener('visibilitychange', function () {

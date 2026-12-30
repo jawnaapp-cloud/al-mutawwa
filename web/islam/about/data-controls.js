@@ -7,15 +7,29 @@
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   if (!$('h-data') || !S || !UI) return;
    
+   
+  var records = ('settings tabs widgets streak streak.seen streak.seen1 content.tr content.tr.auto ' +
+    'inspire.favs inspire.filter today.quiz today.read today.hadithDay tools.filter qibla.vibrate qibla.place qmap.src qmap.layer ' +
+    'mosques.radius mosques.last mosquemode.v1 fatwa.cc charity.cc adhan.options reminders ' +
+    'prayer.log prayer.qada prayer.salahMig prayer.look prayer.atMosque prayer.mute prayer.mosqueMute ' +
+    'water.v1 water.lastCustom ayahnotes.v1 ayahlists.v1 ramadan.v1 lab.water lab.athkar2 lab.fontplus lab.mosquemode ' +
+    'font fontsections textscale textsections textlegacy pinchfont custompal blackdef quick onboard home.now ' +
+    'place.area place.at place.autoUpd place.manual tasbih.session widgets.local.v1 tabs.look tabs.keep').split(' ');
+  function owned(k) {
+    return /^jawna-(adhan(-repeat|-sound)?|alarms|alarm-place|alarm-snooze|place|place-hint|adhkar-display|tafsir-selection)$/.test(k) ||
+      (k.indexOf('jawna.') === 0 && records.indexOf(k.slice(6)) >= 0) ||
+      (/^jawna\.(quran|hadith|adhkar|tasmee|hifz|zakat|books|hajj|words)\.[A-Za-z0-9_.:-]+$/.test(k) &&
+       !/\.(micOk|native|nativeSync|fired|cache|audio|recordings?|bootc|datac)$/.test(k));
+  }
   function myKeys(strict) {
     var out = [];
-    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^jawna[.-]/.test(k)) out.push(k); } } catch (e) { if (strict) throw e; }
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (owned(k)) out.push(k); } } catch (e) { if (strict) throw e; }
     return out.sort();
   }
   $('r-export').addEventListener('click', function () {
     function failed(e) { if (!e || e.name !== 'AbortError') UI.toast(S.lang() === 'en' ? 'Could not export' : 'تعذّر التصدير', {icon:'warning'}); }
     try {
-      var data = {}, keys = myKeys(true).filter(function (k) { return !/^jawna\.islam\./.test(k) && !/^jawna\.ayah(notes|lists)\.(draft|persist|v1\.bak)$/.test(k); });
+      var data = {}, keys = myKeys(true);
       if (!keys.length) return failed();
       keys.forEach(function (k) { data[k] = localStorage.getItem(k); if (data[k] == null) throw Error('missing'); });
       var file = { app: 'jawna-islam', format: 1, exportedAt: new Date().toISOString(), data: data };
@@ -38,14 +52,13 @@
     file.text().then(function (txt) {
       var j = JSON.parse(txt);
       if (!j || j.app !== 'jawna-islam' || !j.data || typeof j.data !== 'object') throw new Error('bad');
-      var keys = Object.keys(j.data).filter(function (k) { return /^jawna[.-]/.test(k) && !/^jawna\.islam\./.test(k) && typeof j.data[k] === 'string'; });
+      var keys = Object.keys(j.data).filter(function (k) { return owned(k) && typeof j.data[k] === 'string'; });
       if (!keys.length) throw new Error('empty');
       return UI.confirm({ title: 'استيراد البيانات', text: 'سيُستبدل ' + ar(keys.length) + ' عنصرًا من إعداداتك وتقدّمك بما في الملف.', ok: 'استيراد' }).then(function (ok) {
         if (!ok) return;
         var written = 0, failed = false;
         keys.forEach(function (k) {
            
-          if (/^jawna\.ayah(notes|lists)\.(draft|persist|v1\.bak)$/.test(k)) return;
           if (k === 'jawna.ayahnotes.v1' || k === 'jawna.ayahlists.v1') { try { var inc = JSON.parse(j.data[k]), cur = JSON.parse(localStorage.getItem(k) || '[]'), by = {}; if (!Array.isArray(inc)) { failed = true; return; } if (!Array.isArray(cur)) cur = [];
             cur.concat(inc).forEach(function (r) { if (r && typeof r.id === 'string' && (!by[r.id] || (r.u || 0) > (by[r.id].u || 0))) by[r.id] = r; });
             var out = Object.keys(by).map(function (id) { return by[id]; }), text = JSON.stringify(out), old = localStorage.getItem(k);
@@ -75,7 +88,13 @@
       if (!ok) return;
       var erase = window.JawnaDeviceSave ? JawnaDeviceSave.erase() : Promise.resolve();
       return erase.then(function () {  
-      myKeys().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+       
+       
+      try { localStorage.removeItem('jawna.lab.xsync'); } catch (_) {}
+      var state = []; for (var i = 0; i < localStorage.length; i++) { var sk = localStorage.key(i); if (/^jawna\.(xsync|islam)\./.test(sk)) state.push(sk); }
+      state.concat(myKeys()).forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+       
+      ['jawna.ayahnotes.draft','jawna.ayahnotes.persist','jawna.alarm.nativeSrc','jawna.today.cache','jawna.place.fail','jawna.home.nomore','jawna.ayahnotes.v1.bak','jawna.ayahlists.v1.bak','jawna.alarm.newDraft','jawna.rem.newDraft','jawna.qmap.last','jawna.qmap.me','jawna.mosques.near'].forEach(function (k) { try { localStorage.removeItem(k); } catch (_) {} });
       var after = function () { location.href = '/islam/prayer/'; };
       if (window.JawnaSW) window.JawnaSW.clearCaches().then(after, after); else after();
       }, function () { UI.toast(window.JawnaSettings && JawnaSettings.lang() === 'en' ? 'Connect to delete the saved account first.' : 'اتصل بالإنترنت لحذف الحساب المحفوظ أولًا.'); });

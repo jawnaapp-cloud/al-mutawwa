@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script>
+<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script src="/islam/ui/jawna-lab.js?v=6faf0498a69e"></script>
   <meta charset="utf-8">
 <script id="fawz-early-appearance"> 
 (function () {
@@ -41,7 +41,7 @@
     setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
   }
   if (lang === 'en') {
-    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=26e778b26cb2', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
     try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
     if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
   }
@@ -176,23 +176,23 @@
 </script>
 
 <script id="adhkar-data-early"> 
-(function(){var u=["/islam/adhkar/data/adhkar.json?v=5461cc8d716c","/islam/adhkar/data/collections.json?v=796999f390fb","/islam/adhkar/data/source-map.json?v=248eade03376c5251534c2a1c4aaa8c843f4cdbad9290990b16dc374ccb5c895","/islam/adhkar/data/quran-map.json?v=a73cf350b1df","/islam/adhkar/data/fadl.json?v=37eeb62d79a0","/islam/adhkar/data/source-meta.json?v=c79603ffe3d18c0cbd945d2aa4c7f91cad01c586f25b3e8acda6927a966821d6","/islam/adhkar/data/hisn-full.json?v=5133878d7b5e"];if(document.documentElement.lang!=="ar")u.push("/islam/adhkar/data/adhkar-en.json?v=c02ef71ad45c");var old={};try{old=JSON.parse(localStorage.getItem("jawna.adhkar.datac")||"{}")||{}}catch(e){}var P=window.__adhkarEarly={};u.forEach(function(x){if(typeof old[x]==="string")return;P[x]=fetch(x).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()});P[x].catch(function(){})})})();</script>
+(function(){var u=["/islam/adhkar/data/adhkar.json?v=5461cc8d716c","/islam/adhkar/data/collections.json?v=796999f390fb","/islam/adhkar/data/source-map.json?v=248eade03376c5251534c2a1c4aaa8c843f4cdbad9290990b16dc374ccb5c895","/islam/adhkar/data/quran-map.json?v=a73cf350b1df","/islam/adhkar/data/fadl.json?v=37eeb62d79a0","/islam/adhkar/data/source-meta.json?v=c79603ffe3d18c0cbd945d2aa4c7f91cad01c586f25b3e8acda6927a966821d6","/islam/adhkar/data/hisn-full.json?v=5133878d7b5e"];if(document.documentElement.lang!=="ar")u.push("/islam/adhkar/data/adhkar-en.json?v=61eb032de71b");var old={};try{old=JSON.parse(localStorage.getItem("jawna.adhkar.datac")||"{}")||{}}catch(e){}var P=window.__adhkarEarly={};u.forEach(function(x){if(typeof old[x]==="string")return;P[x]=fetch(x).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()});P[x].catch(function(){})})})();</script>
 
-  <script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer></script>
+  <script src="/islam/ui/jawna-settings.js?v=801271c0037f" defer></script>
   <link rel="stylesheet" href="/islam/ui/jawna-ui.css?v=76cb07f5ec42">
   <link rel="stylesheet" href="/islam/adhkar/adhkar.css?v=ab4c7466364a">
   <script src="/islam/ui/jawna-ui.js?v=ff70495ab2a4" defer></script>
   <script src="/islam/quran-media/art.js?v=0d0348bec66e" defer></script>
   <script src="/islam/ui/jawna-quran-meta.js?v=7aae95ca7e4d" defer></script>
-  <script src="/islam/today/streak.js?v=a0932e8f1a8e" defer></script>
+  <script src="/islam/today/streak.js?v=5b9960cd8ad5" defer></script>
   <link rel="stylesheet" href="/islam/adhkar/readers.css?v=600a65276240">
   <script src="/islam/adhkar/media.js?v=0d2d3c57eda9" defer></script>
   <script src="/islam/adhkar/readers.js?v=b07f2c2fa417" defer></script>
-  <script src="/islam/adhkar/streak-plus.js?v=0a98623cbb01" defer></script>
+  <script src="/islam/adhkar/streak-plus.js?v=9fe0ee886836" defer></script>
   <script src="/islam/search/fzfind.js?v=b9562616a33b" defer></script>
-  <script src="/islam/adhkar/adhkar.js?v=3b66d7e22f44" defer></script>
+  <script src="/islam/adhkar/adhkar.js?v=1b0e0d2cc549" defer></script>
   <script src="/islam/adhkar/adhkar-voice.js?v=19dabecea396" defer></script>
-  <script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
+  <script src="/islam/ui/sw-register.js?v=11eac617f774" defer></script>
 
 <style id="jawna-nozoom-css">
 html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -203,7 +203,7 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
 <script id="jawna-nozoom-js">document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script>
 
   
-  <script src="/islam/sync.js?v=f7c108048418" defer></script>
+  <script src="/islam/sync.js?v=5375c40aa387" defer></script>
 
   <link rel="stylesheet" href="/islam/ui/fawz-defaults.css?v=908508b5f1ab" data-fawz-comfort-defaults><link rel="stylesheet" href="/islam/ui/fawz-ipad.css?v=ac515d5f55b9" media="(min-width:768px) and (min-height:600px)" data-fawz-ipad>
 

@@ -180,8 +180,8 @@
     if(!syncEnabled())return;
     if(w.JawnaXSync){w.JawnaXSync.start();w.dispatchEvent(new CustomEvent('jawna-xsync-ready'));return;}
     if(d.getElementById('xsync-core'))return;
-    var s=d.createElement('script');s.id='xsync-core';s.src='/islam/xsync.js?v=0bb1145cad51';
-    s.onload=function(){w.dispatchEvent(new CustomEvent('jawna-xsync-ready'));var r=d.createElement('script');r.src='/islam/xsync-reminders.js?v=07200a981bcc';r.onload=function(){var u=d.createElement('script');u.src='/islam/xsync-ui.js?v=f36ab4b7ac89';d.head.appendChild(u);};d.head.appendChild(r);};d.head.appendChild(s);
+    var s=d.createElement('script');s.id='xsync-core';s.src='/islam/xsync.js?v=35e62c09b715';
+    s.onload=function(){w.dispatchEvent(new CustomEvent('jawna-xsync-ready'));var r=d.createElement('script');r.src='/islam/xsync-reminders.js?v=ac328bfbf097';r.onload=function(){var u=d.createElement('script');u.src='/islam/xsync-ui.js?v=f36ab4b7ac89';d.head.appendChild(u);};d.head.appendChild(r);};d.head.appendChild(s);
   };
   w.addEventListener('storage',function(e){
     if (e.key === preferenceKey || e.key === null) refreshSync();

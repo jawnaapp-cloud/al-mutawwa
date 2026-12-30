@@ -17,7 +17,7 @@
     day = key(new Date()); var cutoff = new Date(); cutoff.setDate(cutoff.getDate()-29); var oldest = key(cutoff);
     Object.keys(state.days).forEach(function (k) { if (k < oldest || k > day) delete state.days[k]; });
     if (!Array.isArray(state.days[day])) state.days[day] = [];
-    clearTimeout(midnight); var next = new Date(); next.setHours(24,0,0,30); midnight = setTimeout(render, Math.max(1,+next-Date.now()));
+    clearTimeout(midnight); var next = new Date(); next.setHours(24,0,0,30); midnight = setTimeout(function(){read();render();}, Math.max(1,+next-Date.now()));
   }
   function goal() { return (Number(state.manual) || (Number(state.weight) ? Math.round(Number(state.weight)*33/50)*50 : 2000)) + (state.summer ? 500 : 0); }  
   function total(k) { if(window.JawnaXSync&&JawnaXSync.enabled())return Math.max(0,JawnaXSync.total('water:'+k));   return (state.days[k] || []).reduce(function (n,e) { return n + (Number(e.ml) || 0); },0); }
@@ -27,12 +27,12 @@
     render(); return true;
   }
    
-  function removeEntry(e){var list=state.days[day],i=list.findIndex(function(x){return x.id===e.id;});if(i<0)return;list.splice(i,1);
+  function removeEntry(e){var removedDay=day;read();var list=state.days[removedDay]||[],i=list.findIndex(function(x){return x.id===e.id;});if(i<0)return;list.splice(i,1);
     if (!persist()) { list.splice(i,0,e); return; }
-    if(window.JawnaXSyncTap)JawnaXSyncTap('waterEntry',[e,day,true]);
-    render();var U=window.JawnaUI;if(U&&U.toast)U.toast(T('حُذف','Removed')+' '+num(e.ml)+' '+T('مل','ml'),{icon:'trash',action:{label:T('تراجع','Undo'),fn:function(){var l=state.days[day];if(!l||l.some(function(x){return x.id===e.id;}))return;l.splice(Math.min(i,l.length),0,e);
+    if(window.JawnaXSyncTap)JawnaXSyncTap('waterEntry',[e,removedDay,true]);
+    render();var U=window.JawnaUI;if(U&&U.toast)U.toast(T('حُذف','Removed')+' '+num(e.ml)+' '+T('مل','ml'),{icon:'trash',action:{label:T('تراجع','Undo'),fn:function(){read();var l=state.days[removedDay];if(!l||l.some(function(x){return x.id===e.id;}))return;l.splice(Math.min(i,l.length),0,e);
       if (!persist()) { l.splice(l.indexOf(e),1); return; }
-      if(window.JawnaXSyncTap)JawnaXSyncTap('waterEntry',[e,day,false]);
+      if(window.JawnaXSyncTap)JawnaXSyncTap('waterEntry',[e,removedDay,false]);
       render();}}});}
   function render() {
     if (!JawnaLab.on('water')) { location.replace('/islam/home/'); return; }

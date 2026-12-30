@@ -1526,7 +1526,7 @@
       if (s >= 1 && s <= 114 && (quickEntry || !(q.get('embed') && q.get('fromReader') !== '1' && last && last.s >= 1 && last.s <= 114))) { var a = +q.get('a') || 1; setRange(s, a, +q.get('to') || a); }
     } catch (_) {}
     try { if (new URLSearchParams(location.search).get('tab') === 'last') { var lastRec = load('sessions', []).pop(); if (lastRec && lastRec.s >= 1 && lastRec.s <= 114) { showTab('history'); loadAudioKeys().then(function () { showSummary(lastRec); }); } } } catch (_) {}  
-    if (quickEntry) entryReady.then(function () {
+    if (quickEntry) Promise.race([entryReady, new Promise(function (r) { setTimeout(r, 3000); })]).then(function () {  
       if (document.hidden) { tapToStart(); return; }
       autoAttempt = true; begin();
       if (!active) tapToStart();

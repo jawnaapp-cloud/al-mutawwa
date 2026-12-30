@@ -1273,7 +1273,7 @@
           var parts = C.quranParts(s.preset);
           sound = { kind: 'quran', reciter: a.reciter || 7, surah: parts[0].surah, from: parts[0].from, to: parts[0].to };
           if (parts.length > 1) sound.parts = parts;
-        } else { sound = { kind: s.id }; if (s.id === 'adhan') { var ao = window.JawnaAdhan && window.JawnaAdhan.get ? window.JawnaAdhan.get() : {}; sound.voice = ao.voice === 'madinah' ? 'madinah' : 'adam'; sound.length = ao.length === 'short' ? 'short' : 'full'; } }  
+        } else { sound = { kind: s.id }; if (s.id === 'adhan') { var ao = window.JawnaAdhan && window.JawnaAdhan.get ? window.JawnaAdhan.get() : {}; sound.voice = C.adhanVoice(ao.voice); sound.length = ao.length === 'short' ? 'short' : 'full'; } }  
         var o = {
           id: a.id, time: at ? timeText(at) : a.time, days: a.days, prayer: a.prayer || null, offset: a.offset || 0, enabled: !!a.enabled, title: a.label || (alarmEnglish() ? 'Time to wake up' : 'حان وقت الاستيقاظ'), nextAt: at ? at.getTime() : null,
           mission: a.mission || 'none', loud: C.loudOn ? C.loudOn(a) : false  , lang: alarmEnglish() ? 'en' : 'ar', snoozeMinutes: a.snooze, ramp: a.ramp !== false, sound: sound

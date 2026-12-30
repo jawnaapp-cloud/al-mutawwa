@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html{touch-action:pan-x pan-y}</style>
 <script>document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script><meta name="robots" content="noindex,follow"><title>الماء · Water</title>
-<script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script><script>if(!JawnaLab.on('water'))location.replace('/islam/home/');</script>
+<script src="/islam/ui/jawna-lab.js?v=6faf0498a69e"></script><script>if(!JawnaLab.on('water'))location.replace('/islam/home/');</script>
 <script id="fawz-early-appearance"> 
 (function () {
   'use strict';
@@ -42,7 +42,7 @@
     setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
   }
   if (lang === 'en') {
-    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=26e778b26cb2', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
     try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
     if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
   }
@@ -66,8 +66,8 @@
 })();
 </script>
 <link rel="stylesheet" href="/islam/ui/jawna-ui.css?v=76cb07f5ec42"><link rel="stylesheet" href="/islam/water/water.css?v=7638f81964a9">
-<script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer></script><script src="/islam/ui/jawna-ui.js?v=ff70495ab2a4" defer></script><script src="/alarm/adhan.min.js?v=7a1a69cd4f59c04e6b41d0f0b6d51178d2c8fe18f41b82dffee1641676aa7822" defer></script><script src="/islam/reminders/reminders-runtime.js?v=28de5caa27b1" defer></script><script src="/islam/water/water.js?v=72eb369435fc" defer></script><script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
-<script src="/islam/sync.js?v=f7c108048418" defer></script>
+<script src="/islam/ui/jawna-settings.js?v=801271c0037f" defer></script><script src="/islam/ui/jawna-ui.js?v=ff70495ab2a4" defer></script><script src="/alarm/adhan.min.js?v=7a1a69cd4f59c04e6b41d0f0b6d51178d2c8fe18f41b82dffee1641676aa7822" defer></script><script src="/islam/reminders/reminders-runtime.js?v=2785ff32cdd0" defer></script><script src="/islam/water/water.js?v=08d77f76282d" defer></script><script src="/islam/ui/sw-register.js?v=11eac617f774" defer></script>
+<script src="/islam/sync.js?v=5375c40aa387" defer></script>
 </head><body><main id="water" hidden><header class="w-head"><a class="j-back" href="/islam/home/"><svg class="ji" aria-hidden="true"><use href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21#i-chevron-left"/></svg><span data-ar="القائمة" data-en="Menu">القائمة</span></a><h1 data-ar="الماء" data-en="Water">الماء</h1><span aria-hidden="true">💧</span></header>
 <section class="j-card progress" aria-live="polite"><div id="ring" role="img"><div><strong id="total"></strong><span id="goal-text"></span></div></div><p data-ar="كوب صغير، عادة طيبة" data-en="A small glass, a good habit">كوب صغير، عادة طيبة</p></section>
 <section><h2 data-ar="مع الصلوات" data-en="With your prayers">مع الصلوات</h2><div id="cups" class="cups"></div><p data-ar="كل كوب 250 مل · اضغط مرة أخرى للتراجع" data-en="250 ml per glass · tap again to undo">كل كوب 250 مل · اضغط مرة أخرى للتراجع</p></section>

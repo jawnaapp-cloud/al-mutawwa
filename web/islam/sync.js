@@ -160,7 +160,7 @@
       if(modeOff())return;
       if(get(TOKEN)!==token){ready=false;refresh=true;return;}
       var local=localPrefs(), remote=j.prefs||{},changed=false;
-      Object.keys(remote).forEach(function(k){if(safe(k)&&safeDeviceSettingsValue(k,remote[k])&&typeof remote[k]==='string'&&local[k]===undefined&&(k!=='jawna.widgets'&&k!=='jawna.tabs'&&k!=='jawna.adhkar.tashkeel'||get(k)===null)&&deleted.indexOf(k)<0&&dirty[k]===undefined){if(put(k,remote[k]))changed=true;}});
+      Object.keys(remote).forEach(function(k){if(safe(k)&&!readerManaged(k)&&safeDeviceSettingsValue(k,remote[k])&&typeof remote[k]==='string'&&local[k]===undefined&&(k!=='jawna.widgets'&&k!=='jawna.tabs'&&k!=='jawna.adhkar.tashkeel'||get(k)===null)&&deleted.indexOf(k)<0&&dirty[k]===undefined){if(put(k,remote[k]))changed=true;}});
        
       Object.keys(local).forEach(function(k){if(local[k]!==remote[k]&&dirty[k]===undefined)dirty[k]=local[k];});
       deleted.forEach(function(k){if(remote[k]!==undefined&&dirty[k]===undefined)dirty[k]=null;});
@@ -194,6 +194,14 @@
     if(!acctAsk){acctAsk=rawFetch(ACCOUNT,{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;}).then(function(j){fawzAccount(j);return j;});acctAsk.catch(function(){});}
     return acctAsk;
   }
+   
+  function readerManaged(k) {
+    if(get('jawna.lab.xsync')!=='1'||!/^jawna\.(quran\.bookmarks|hadith\.(fav|hide))$/.test(k))return false;
+    if(get(k)!==null)return true;
+    var ns=k==='jawna.quran.bookmarks'?'bmark:':k==='jawna.hadith.fav'?'hfav:':'hhide:';
+    try{return Object.keys(JSON.parse(get('jawna.xsync.doc')||'{}').items||{}).some(function(id){return id.indexOf(ns)===0;});}
+    catch(_){return true;}
+  }
   function accountBoot(){
     var ao=sget(ACCT);if(ao&&Date.now()-ao<300000){account={signedIn:false};return Promise.resolve();}  
     var ask=askAccount();acctAsk=null;
@@ -204,7 +212,7 @@
        
       var stamp=Number(get('jawna.islam.syncedAt'))||0,localAt=Number(get('jawna.islam.localChangedAt'))||0;
       var newer=stamp>0&&account.updatedAt>Math.max(stamp,localAt);
-      Object.keys(remote).forEach(function(k){if(/^jawna\.(?:quran|hadith)\./.test(k)&&safe(k)&&!observed[k]&&deleted.indexOf(k)<0&&(local[k]===undefined||newer)&&local[k]!==remote[k]){put(k,remote[k]);dirty[k]=remote[k];changed=true;}});
+      Object.keys(remote).forEach(function(k){if(/^jawna\.(?:quran|hadith)\./.test(k)&&safe(k)&&!readerManaged(k)&&!observed[k]&&deleted.indexOf(k)<0&&(local[k]===undefined||newer)&&local[k]!==remote[k]){put(k,remote[k]);dirty[k]=remote[k];changed=true;}});
       if(account.updatedAt)put('jawna.islam.syncedAt',String(account.updatedAt));
       if(changed&&get('jawna.lab.xsync')!=='1' ){window.dispatchEvent(new CustomEvent('jawna:device-restored'));try{var once='jawna.islam.pulled';if(!window.__fwTouched&&!sessionStorage.getItem(once)){sessionStorage.setItem(once,'1');location.reload();}}catch(_){}}
       accountLater('jawna.quran.surah');later();

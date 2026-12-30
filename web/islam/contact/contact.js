@@ -23,11 +23,11 @@
   }
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) {} }
   function load(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+  var draftRevision = 0;
   function count() {
     var input = $('contact-message'), n = Array.from(input.value).length;
     $('contact-count').textContent = n + ' / 1000'; $('contact-count').style.visibility = n >= 800 ? '' : 'hidden';   $('contact-send').disabled = busy || !input.value.trim() || n > 1000;
     input.style.height = 'auto'; input.style.height = Math.min(140, input.scrollHeight) + 'px';
-    store('fawz.support.draft', input.value);
   }
   function render(messages, prepend) {
     var chat = $('contact-chat'), bottom = chat.scrollHeight - chat.clientHeight - chat.scrollTop < 90, oldHeight = chat.scrollHeight;
@@ -69,17 +69,25 @@
   $('contact-message').value = load('fawz.support.draft') || '';
   try { pending = JSON.parse(load('fawz.support.pending') || 'null'); } catch (_) {}
   count();
-  $('contact-message').addEventListener('input', count);
+  $('contact-message').addEventListener('input', function () {
+    draftRevision++; store('fawz.support.draft', this.value); count();
+  });
   $('contact-form').addEventListener('submit', async function (event) {
     event.preventDefault(); if (busy || !$('contact-message').value.trim()) return;
     if (!service) return; busy = true; count();
-    var body = $('contact-message').value.trim();
+    var revision = draftRevision, draft = $('contact-message').value, body = draft.trim();
     if (!pending || pending.body !== body) pending = { body: body, clientId: crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, function (c) { return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); }) };
     store('fawz.support.pending', JSON.stringify(pending));
     try {
       if (!ready) { await start(); if (!ready) return; }
       var sent = await service.request('messages', pending);
-      render([sent.message]); $('contact-message').value = ''; pending = null; store('fawz.support.pending', null); status('');
+      render([sent.message]);
+      if (revision === draftRevision && $('contact-message').value === draft) {
+        $('contact-message').value = '';
+        if (load('fawz.support.draft') === draft) store('fawz.support.draft', null);
+      }
+      if (load('fawz.support.pending') === JSON.stringify(pending)) store('fawz.support.pending', null);
+      pending = null; status('');
       $('contact-chat').scrollTop = $('contact-chat').scrollHeight; await refresh(false);
     } catch (e) { status(failure(e)); }
     finally { busy = false; count(); }

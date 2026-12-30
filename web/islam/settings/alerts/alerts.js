@@ -40,7 +40,7 @@
       });
       return li;
     }
-    var fullRow;
+    var fullRow, showLast;
     if (panel) {
       panel.hidden = false;
       document.querySelectorAll('[data-alert-title]').forEach(function (e) { e.textContent = t('إعداد التنبيهات', 'Alert setup'); });
@@ -53,6 +53,10 @@
       row('enabled', t('شاشة الأذان الكاملة', 'Full-screen adhan'), t('اختياري، متوقف افتراضيًا. إيقاف وكتم على شاشة القفل.', 'Optional, off by default. Stop and Mute on the lock screen.'), 'setFullScreenAdhan', true);
       var link = document.getElementById('alert-lock-link');
       link.textContent = t('إشعار الصلاة القادمة على شاشة القفل ←', 'Next-prayer lock-screen notice →');
+       
+      var lastLi = document.createElement('li'); lastLi.hidden = true; lastLi.innerHTML = '<div class="j-row"><span class="j-row__body" id="alert-last"></span></div>';
+      link.closest('ul').appendChild(lastLi);
+      showLast = function () { var A = window.JawnaAlarmCore; if (A && A.showLastAdhan) A.showLastAdhan(document.getElementById('alert-last'), lastLi); };
       document.getElementById('alert-test').textContent = t('اختبار التنبيه بعد ١٠ ثوانٍ', 'Test alert in 10 seconds');
       document.getElementById('alert-test').onclick = function () {
         var button = this; button.disabled = true;
@@ -62,6 +66,7 @@
       };
     }
     function refresh() {
+      if (showLast) showLast();
       if (typeof P.getAlertStatus !== 'function') { if (banner) banner.hidden = true; message('حدّث التطبيق لإعداد التنبيهات', 'Update the app to configure alerts'); return; }
       Promise.resolve().then(function () { return P.getAlertStatus(); }).then(function (s) {
         if (entry) entry.hidden = false;

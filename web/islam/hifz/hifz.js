@@ -44,7 +44,7 @@
     toast('تعذر الحفظ على هذا الجهاز');
     return false;
   }
-  function bump() { var d = today(); state.act[d] = (state.act[d] || 0) + 1; }
+  function bump() { var d = today(); state.act[d] = (state.act[d] || 0) + 1; return d; }
 
   function toast(msg, ic) { if (window.JawnaUI) JawnaUI.toast(msg, { icon: ic || 'check-circle', ms: 2200 }); }
    
@@ -171,7 +171,7 @@
       state.plan = { start: start, dir: dir, amount: form.amount, days: form.days.slice(), near: form.near, cycle: form.cycle, created: (state.plan && state.plan.created) || today() };
       var qsKeep = state.today && state.today.day === today() ? state.today : null;  
       state.today = null; editing = false; gradeOpen = {};
-      ensureToday(true); if (qsKeep && qsKeep.done && state.today) { state.today.done = qsKeep.done; if (qsKeep.done.nw && qsKeep.nw) state.today.nw = qsKeep.nw; } if (!save()) { state.plan = oldPlan; state.today = oldToday; gradeOpen = oldGrades; editing = true; return; } renderPlan(); window.scrollTo(0, 0);
+      ensureToday(true); if (qsKeep && qsKeep.done && state.today) { state.today.done = qsKeep.done; if (qsKeep.done.nw && qsKeep.nw) { state.today.nw = qsKeep.nw; state.today.lessonDay = qsKeep.lessonDay; state.today.lessonId = qsKeep.lessonId; } } if (!save()) { state.plan = oldPlan; state.today = oldToday; gradeOpen = oldGrades; editing = true; return; } renderPlan(); window.scrollTo(0, 0);
       toast('حُفظت الخطة');
     });
     $('pf-cancel').addEventListener('click', function () { editing = false; renderPlan(); window.scrollTo(0, 0); });
@@ -312,6 +312,16 @@
     if (t.done.nw) {
       btn.textContent = 'تراجع';
       btn.addEventListener('click', function () {
+         
+        var current = C.normalize(readJSON(KEY)), cardDay = current && current.today;
+        if (!cardDay || !cardDay.done || !cardDay.done.nw || cardDay.day !== t.day ||
+            !cardDay.nw || cardDay.nw[0] !== r[0] || cardDay.nw[1] !== r[1] ||
+            cardDay.lessonId !== t.lessonId) return;
+        state = current; t = cardDay; mem = C.setFromRanges(state.mem);
+        var credited = t.lessonDay == null ? t.day : t.lessonDay;
+        if (state.act[credited] > 1) state.act[credited]--;
+        else delete state.act[credited];
+        delete t.lessonDay; delete t.lessonId;
         for (var g = r[0]; g <= r[1]; g++) mem[g] = 0;
         state.lessons = state.lessons.filter(function (l) { return !(l[0] === r[0] && l[1] === r[1] && l[2] === t.day); });
         t.done.nw = false; save(); renderPlan();
@@ -320,7 +330,7 @@
       btn.appendChild(icon('i-check')); btn.appendChild(document.createTextNode('حفظتها'));
       btn.addEventListener('click', function () {
         for (var g = r[0]; g <= r[1]; g++) mem[g] = 1;
-        state.lessons.push([r[0], r[1], t.day]); if (C.touch) C.touch(state, [r], t.day, mem); t.done.nw = true; showVerses = false; bump(); save(); renderPlan(); toast('بارك الله لك');
+        state.lessons.push([r[0], r[1], t.day]); if (C.touch) C.touch(state, [r], t.day, mem); t.done.nw = true; showVerses = false; t.lessonDay = bump(); t.lessonId = Date.now().toString(36) + Math.random().toString(36).slice(2); save(); renderPlan(); toast('بارك الله لك');
       });
     }
     row.appendChild(btn); card.appendChild(row);

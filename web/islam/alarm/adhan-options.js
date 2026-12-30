@@ -5,6 +5,16 @@
   var voices = [
     { id: 'adam', ar: 'الأذان · تسجيل آدم', en: 'Adhan · Adam recording', src: '/alarm/adhan.mp3', short: 30, credit: 'Adam-synagda · CC0', url: 'https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg' },
   ];
+   
+  function field(id, ar, en, author, number, title, version) {
+    voices.push({ id: id, ar: ar, en: en, src: '/islam/alarm/audio/' + id + '.mp3', short: 30,
+      credit: author + ' · ' + title, url: 'https://freesound.org/people/' + author + '/sounds/' + number + '/',
+      license: version ? 'CC BY ' + version : 'CC0',
+      terms: 'https://creativecommons.org/' + (version ? 'licenses/by/' + version : 'publicdomain/zero/1.0') + '/' });
+  }
+  field('kaga', 'كاغا · اليابان', 'Kaga · Japan', 'bagustris', 508441, 'adzan-forest.mp3');
+  field('colombo', 'كولومبو · سريلانكا', 'Colombo · Sri Lanka', '3bagbrew', 345029, 'evening call to prayer');
+  field('hamtramck', 'هامترامك · أمريكا', 'Hamtramck · USA', 'RJStefanski', 255231, 'Islamic Call to Prayer (Dhuhr Adhan Audiophile Field Recording from Hamtramck, MI 96 kHz 24 Bit Stereo).wav', '3.0');
   function en() { return root.JawnaSettings && root.JawnaSettings.lang() === 'en'; }
   function T(ar, eng) { return en() ? eng : ar; }
   function get() {
@@ -55,11 +65,27 @@
       '<details class="j-section-footer"><summary>' + T('مصادر التسجيلات', 'Recording credits') + '</summary><p><a href="' + voices[0].url + '">Adam-synagda · Beautiful adhan</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p><p>' + T('حُوّلت التسجيلات إلى MP3 أحادي القناة. الخيار القصير يوقفها عند 30 ثانية.', 'Converted to mono MP3. The Short option stops at 30 seconds.') + '</p></details>';
     var voice = document.getElementById('adhan-voice'), length = document.getElementById('adhan-length'), vib = document.getElementById('adhan-vibration'), button = document.getElementById('adhan-preview');
     voices.forEach(function (v) { var option = document.createElement('option'); option.value = v.id; option.textContent = en() ? v.en : v.ar; voice.appendChild(option); });
+    var credits = host.querySelector('details');
+    voices.slice(2).forEach(function (v) {
+      var row = document.createElement('p'), link = document.createElement('a'), license = document.createElement('a');
+      row.dir = 'ltr'; link.href = v.url; link.textContent = v.credit;
+      license.href = v.terms; license.textContent = v.license;
+      row.append(link, ' · ', license); credits.appendChild(row);
+    });
+    var edit = document.createElement('p');
+    edit.textContent = T('تسجيلات ميدانية مع أصوات المحيط. عُدّل مستوى الصوت ورُشّحت الترددات المنخفضة وقُصّت بداية تسجيل هامترامك.', 'Field recordings include ambient sounds. Levels adjusted and bass filtered. Opening ambience trimmed in Hamtramck.');
+    credits.appendChild(edit);
     voice.value = s.voice; length.value = s.length; vib.checked = s.vibrate;
     function changed(e) {
-      if (!save({ voice: voice.value, length: length.value, vibrate: vib.checked })) {
+      var fresh = get();
+      if (e.target === voice) fresh.voice = voice.value;
+      if (e.target === length) fresh.length = length.value;
+      if (e.target === vib) fresh.vibrate = vib.checked;
+      if (!save(fresh)) {
         var old = get(); voice.value = old.voice; length.value = old.length; vib.checked = old.vibrate;
         e.stopPropagation();
+      } else {
+        voice.value = fresh.voice; length.value = fresh.length; vib.checked = fresh.vibrate;
       }
       button.textContent = T('تجربة الصوت', 'Preview sound'); }
     voice.addEventListener('change', changed); length.addEventListener('change', changed); vib.addEventListener('change', changed); button.addEventListener('click', function () { preview(button); });

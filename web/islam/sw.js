@@ -14,18 +14,18 @@ const MAX_BYTES = 25 * 1024 * 1024;
 
 const SHELL_URLS = [
   '/islam/cards/source-signs-697434ab7933.woff2',
-  '/islam/contact/', '/islam/contact/contact.css?v=d4131f58a140', '/islam/contact/contact.js?v=dff6688596f3', '/islam/contact/client.js?v=486f53eac3fc',
+  '/islam/contact/', '/islam/contact/contact.css?v=d4131f58a140', '/islam/contact/contact.js?v=19d3f6a78f4b', '/islam/contact/client.js?v=486f53eac3fc',
   '/islam/adhkar/media.js?v=0d2d3c57eda9', '/islam/adhkar/readers.js?v=b07f2c2fa417', '/islam/adhkar/readers.css?v=600a65276240',
   '/islam/water/',  
-  '/islam/ui/jawna-lab.js?v=40fe51d6b138',
+  '/islam/ui/jawna-lab.js?v=6faf0498a69e',
   '/islam/', '/islam/home/', '/islam/today/',   '/islam/settings/', '/islam/about/',  
   '/islam/quran/', '/islam/adhkar/', '/islam/hadith/', '/islam/search/', '/islam/prayer/', '/islam/alarm/', '/islam/qibla/', '/islam/reminders/',    
   '/islam/manifest.webmanifest',
-  '/islam/ui/jawna-ui.css?v=76cb07f5ec42', '/islam/ui/jawna-ui.js?v=ff70495ab2a4', '/islam/ui/jawna-settings.js?v=8ae915061b5d', '/islam/i18n/ui-en.json?v=3be958f4c5b6', '/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21',
+  '/islam/ui/jawna-ui.css?v=76cb07f5ec42', '/islam/ui/jawna-ui.js?v=ff70495ab2a4', '/islam/ui/jawna-settings.js?v=801271c0037f', '/islam/i18n/ui-en.json?v=26e778b26cb2', '/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21',
   '/islam/ui/jawna-quran-meta.js?v=7aae95ca7e4d',
   '/islam/settings/settings.css?v=a05785f1cd77', '/islam/settings/settings.js?v=79088e447a7a',
   '/islam/about/about.css?v=f41011260285',
-  '/islam/today/streak.js?v=a0932e8f1a8e', '/islam/today/today.css?v=ba9811f67ca0', '/islam/today/today.js?v=2090850b7349', '/islam/today/jawna-refs.js?v=c37733c1db49', '/islam/reminders/reminders-runtime.js?v=28de5caa27b1', '/islam/reminders/group-share.js?v=e86c6405d7bf',
+  '/islam/today/streak.js?v=5b9960cd8ad5', '/islam/today/today.css?v=ba9811f67ca0', '/islam/today/today.js?v=d37bd5baee4d', '/islam/today/jawna-refs.js?v=c37733c1db49', '/islam/reminders/reminders-runtime.js?v=2785ff32cdd0', '/islam/reminders/group-share.js?v=e86c6405d7bf',
    
   '/islam/icons/icon-192.png?v=4b9052374928eaad727b3be5b24a75bb0b14d1098a2e2e6db9ec97ba56b0798d', '/islam/icons/apple-touch-icon.png?v=86f634649e3b32ed1297569aa7bf03b66ea1b8f09a3c74765e8c9b25f4739ad7', '/islam/icons/favicon.svg?v=f529e70fe71e08e3dc7bda7cc20dd6757f47198419a5d7712944d00da41d063b',
   '/quran/fonts/amiri-quran.woff2', '/quran/text/quran-uthmani.txt', '/quran/text/quran-simple.txt', '/islam/open-config.js', '/islam/ui/open-content.js'
@@ -198,11 +198,14 @@ async function swr(event, name, max) {
   const hit = (await cache.match(req)) || (await fromShell(req));
   const isStamped = stamped(req.url);
   if (hit && isStamped) return hit;  
-  const update = fetch(req).then(res => {
+  const previous = isStamped ? cache.keys(req, { ignoreSearch: true }).catch(() => []) : null;
+  const update = fetch(req).then(async res => {
     if (cacheable(res)) {
-      const copy = res.clone();
-      const save = isStamped ? cache.delete(req, { ignoreSearch: true }).then(() => cache.put(req, copy)) : cache.put(req, copy);
-      return save.then(() => trim(name, max)).then(() => res);
+      await cache.put(req, res.clone());
+      if (previous) {
+        for (const key of await previous) if (key.url !== req.url) await cache.delete(key);
+      }
+      await trim(name, max);
     }
     return res;
   });

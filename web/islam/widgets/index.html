@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script>
+<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script src="/islam/ui/jawna-lab.js?v=6faf0498a69e"></script>
   
   
   <meta charset="utf-8">
@@ -43,7 +43,7 @@
     setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
   }
   if (lang === 'en') {
-    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=26e778b26cb2', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
     try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
     if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
   }
@@ -161,7 +161,7 @@
   root.addEventListener('pageshow', function (e) { if (e.persisted) done(); });
 })(window);
 </script>
-  <script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer></script>
+  <script src="/islam/ui/jawna-settings.js?v=801271c0037f" defer></script>
   <link rel="stylesheet" href="/islam/ui/jawna-ui.css?v=76cb07f5ec42">
   <link rel="stylesheet" href="/islam/widgets/widgets.css?v=042942578a45">
   <script src="/alarm/adhan.min.js?v=7a1a69cd4f59c04e6b41d0f0b6d51178d2c8fe18f41b82dffee1641676aa7822" defer></script>
@@ -170,8 +170,8 @@
   <script src="/islam/widgets/widgets-extra.js?v=4d02840f36d8" defer></script>
   <link rel="stylesheet" href="/islam/widgets/widgets-extra.css?v=cb3e64bbd85a">
   <script src="/islam/widgets/widgets.js?v=9bdbcd2149e7" defer></script>
-  <script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
-  <script src="/islam/sync.js?v=f7c108048418" defer></script>
+  <script src="/islam/ui/sw-register.js?v=11eac617f774" defer></script>
+  <script src="/islam/sync.js?v=5375c40aa387" defer></script>
   <link rel="stylesheet" href="/islam/ui/fawz-defaults.css?v=908508b5f1ab" data-fawz-comfort-defaults><style data-fzscroll> html[data-text-large] :is(.wg,.mn)>.in>div[style*="grid-template-columns"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,8ch),1fr))!important}html[data-text-large] :is(.wg,.mn)>.in>div[style*="display:flex"]:not([style*="flex-direction:column"]){flex-wrap:wrap;gap:12px}html[data-text-large] :is(.wg,.mn)>.in>div[style*="display:flex"]:not([style*="flex-direction:column"])>*{min-width:0;max-width:100%;flex:1 1 10ch}html[data-text-large] :is(.wg,.mn)>.in>[style*="white-space:nowrap"]{white-space:normal!important;overflow:visible!important;text-overflow:clip;overflow-wrap:anywhere}</style><link rel="stylesheet" href="/islam/ui/fawz-ipad.css?v=ac515d5f55b9" media="(min-width:768px) and (min-height:600px)" data-fawz-ipad>
 
 </head>

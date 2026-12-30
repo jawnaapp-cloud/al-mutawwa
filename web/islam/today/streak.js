@@ -21,8 +21,9 @@
     }
     return function (k, text, quiet) {
       var s; try { s = root.localStorage; if (!s) return false; } catch (e) { return false; }
-      try { s.setItem(k, text); return true; } catch (e) {}
-      try { for (var i = s.length - 1; i >= 0; i--) { var x = s.key(i); if (x && x.indexOf('jawna.words.') === 0) s.removeItem(x); } s.setItem(k, text); return true; } catch (e2) {}
+      for (var attempt = 0; attempt < 2; attempt++) {
+        try { s.setItem(k, text); return true; } catch (e) {}
+      }
       if (!quiet) tell(); return false;
     };
   })());

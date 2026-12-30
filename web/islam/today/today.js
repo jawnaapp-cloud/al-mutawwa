@@ -38,8 +38,9 @@
     }
     return function (k, text, quiet) {
       var s; try { s = window.localStorage; if (!s) return false; } catch (e) { return false; }
-      try { s.setItem(k, text); return true; } catch (e) {}
-      try { for (var i = s.length - 1; i >= 0; i--) { var x = s.key(i); if (x && x.indexOf('jawna.words.') === 0) s.removeItem(x); } s.setItem(k, text); return true; } catch (e2) {}
+      for (var attempt = 0; attempt < 2; attempt++) {
+        try { s.setItem(k, text); return true; } catch (e) {}
+      }
       if (!quiet) tell(); return false;
     };
   })());
@@ -261,7 +262,7 @@
   function plGet() { var l = readJSON(PLOG, {}); return l && typeof l === 'object' && !Array.isArray(l) ? l : {}; }
   function plMarks(l, k) { var s = String(l[k] || ''), o = []; for (var i = 0; i < 5; i++) { var v = +s.charAt(i); o.push(v >= 1 && v <= 5 ? v : 0); } return o; }
   function plBits(l, k) { var m = plMarks(l, k), b = 0; for (var i = 0; i < 5; i++) if (m[i] >= 1 && m[i] <= 3) b |= 1 << i; return b; }
-  function plSet(k, i, v) { var l = plGet(), m = plMarks(l, k); m[i] = v; if (m.join('') === '00000') delete l[k]; else l[k] = m.join(''); var ks = Object.keys(l).sort(); while (ks.length > 400) delete l[ks.shift()]; writeJSON(PLOG, l); }
+  function plSet(k, i, v) { var l = plGet(), m = plMarks(l, k); m[i] = v; if (m.join('') === '00000') delete l[k]; else l[k] = m.join(''); var ks = Object.keys(l).sort(); while (ks.length > 400) delete l[ks.shift()]; return writeJSON(PLOG, l); }
   function plQada(p, d) { var q = readJSON(PQADA, {}); if (!q || typeof q !== 'object') q = {}; q[p] = Math.max(0, (Math.round(+q[p]) || 0) + d); writeJSON(PQADA, q); }
   (function plMigrate() {
     try { if (localStorage.getItem('jawna.prayer.salahMig') === '1') return; } catch (e) { return; }
@@ -281,7 +282,7 @@
     if (logLoading || (logSheet && logSheet.updateDay)) return;
     if (!root.FawzPrayerLog) {
       logLoading = true;
-      var sc = document.createElement('script'); sc.src = '/islam/ui/prayer-log.js?v=2b82caf34f80';
+      var sc = document.createElement('script'); sc.src = '/islam/ui/prayer-log.js?v=59448b18e5ab';
       sc.onload = function () { logLoading = false; if (root.FawzPrayerLog) openLog(); };
       sc.onerror = function () { logLoading = false; };
       document.head.appendChild(sc);
@@ -338,8 +339,9 @@
          
         var tap = new Date(), current = salDay(tap);
         if (!current || current.key !== k || (!was && !(current.t[p] && current.t[p] <= tap))) { drawSalah(true, tap, current); return; }
+        if (!plSet(k, i, was ? 0 : 1)) return;
         if (cur === 5) plQada(p, -1);  
-        plSet(k, i, was ? 0 : 1); var v = plBits(plGet(), k);
+        var v = plBits(plGet(), k);
         if (v === 31) S.mark('salah');
         try { if ((v & (1 << i)) && navigator.vibrate) navigator.vibrate(12); } catch (_) {}
         drawSalah(true, tap, current); if (v === 31) refresh();

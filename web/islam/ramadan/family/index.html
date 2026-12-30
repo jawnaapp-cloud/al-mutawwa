@@ -54,7 +54,7 @@
     setTimeout(function () { d.removeAttribute('data-i18n-wait'); }, 1500);
   }
   if (lang === 'en') {
-    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=26e778b26cb2', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
     try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
     if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
   }
@@ -82,7 +82,7 @@
 <link rel="stylesheet" href="/islam/ramadan/ramadan.css?v=c046be525dad">
 <link rel="stylesheet" href="/islam/ui/fawz-defaults.css?v=908508b5f1ab" data-fawz-comfort-defaults><link rel="stylesheet" href="/islam/ui/fawz-ipad.css?v=ac515d5f55b9" media="(min-width:768px) and (min-height:600px)" data-fawz-ipad>
 <link rel="stylesheet" href="/islam/ramadan/family/family.css?v=70776bca382e">
-<script defer src="/islam/today/streak.js?v=a0932e8f1a8e"></script>
+<script defer src="/islam/today/streak.js?v=5b9960cd8ad5"></script>
 <script defer src="/islam/ramadan/family/family-core.js?v=b5556fc646db"></script>
 <script defer src="/islam/ramadan/family/family-view.js?v=69e388aa42c8"></script>
 </head><body>

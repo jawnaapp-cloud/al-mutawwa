@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script> (function(){var d=/^#\d/.test(location.hash)?'/islam/quran/':/[?&]ring=/.test(location.search)?'/islam/prayer/':'';if(d)location.replace(d+location.search+location.hash);})();</script><script src="/islam/ui/jawna-lab.js?v=40fe51d6b138"></script><script> (function(){return; var dest='/islam/quran/';try{var t=JSON.parse(localStorage.getItem('jawna.tabs')||'null'),id=t&&t.start;if(id==='home'||id==='tools')id='prayer'; if(id&&/^(quran|prayer|adhkar|hadith|tasbih|tools|today|qibla|calendar|mosques|reminders|alarm|hifz|tasmee|words|hajj|zakat|inspire|settings)$/.test(id)&&Array.isArray(t.list)&&t.list.some(function(x){return(x==='home'?'prayer':x)===id;}))dest=id==='tasbih'?'/islam/adhkar/#tasbih':'/islam/'+id+'/';}catch(_){}if(/^#\d/.test(location.hash))dest='/islam/quran/';if(/[?&]ring=/.test(location.search))dest='/islam/prayer/';location.replace(dest+location.search+location.hash);})();  </script>
+<head><script src="/islam/open-config.js"></script><script src="/islam/ui/open-content.js"></script><script> (function(){var d=/^#\d/.test(location.hash)?'/islam/quran/':/[?&]ring=/.test(location.search)?'/islam/prayer/':'';if(d)location.replace(d+location.search+location.hash);})();</script><script src="/islam/ui/jawna-lab.js?v=6faf0498a69e"></script><script> (function(){return; var dest='/islam/quran/';try{var t=JSON.parse(localStorage.getItem('jawna.tabs')||'null'),id=t&&t.start;if(id==='home'||id==='tools')id='prayer'; if(id&&/^(quran|prayer|adhkar|hadith|tasbih|tools|today|qibla|calendar|mosques|reminders|alarm|hifz|tasmee|words|hajj|zakat|inspire|settings)$/.test(id)&&Array.isArray(t.list)&&t.list.some(function(x){return(x==='home'?'prayer':x)===id;}))dest=id==='tasbih'?'/islam/adhkar/#tasbih':'/islam/'+id+'/';}catch(_){}if(/^#\d/.test(location.hash))dest='/islam/quran/';if(/[?&]ring=/.test(location.search))dest='/islam/prayer/';location.replace(dest+location.search+location.hash);})();  </script>
   <meta charset="utf-8"><link rel="canonical" href="https://jawna.app/islam/">
 <script id="fawz-early-appearance"> 
 (function () {
@@ -44,7 +44,7 @@
   d.setAttribute('data-p-wait', ''); try { var pw = document.createElement('style'); pw.textContent = 'html[data-p-wait] body>:not(#fawz-snap){visibility:hidden}'; document.head.appendChild(pw); } catch (_) {}
   document.addEventListener('DOMContentLoaded', function () { d.removeAttribute('data-p-wait'); }); setTimeout(function () { d.removeAttribute('data-p-wait'); }, 3000);
   if (lang === 'en') {
-    var cached = false, dhref = '/islam/i18n/ui-en.json?v=3be958f4c5b6', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
+    var cached = false, dhref = '/islam/i18n/ui-en.json?v=26e778b26cb2', dv = dhref.slice(dhref.indexOf('?v=') + 3);  
     try { var dict = JSON.parse(st && st.getItem('jawna.i18n.en') || 'null'); cached = !!(dict && typeof dict.v === 'string' && dict.v.indexOf(dv) === 0 && dict.d && typeof dict.d === 'object' && !Array.isArray(dict.d)); } catch (_) {}
     if (!cached) { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = dhref; document.head.appendChild(link); }
   }
@@ -177,18 +177,18 @@
   root.addEventListener('pageshow', function (e) { if (e.persisted) done(); });
 })(window);
 </script>
-  <script src="/islam/ui/jawna-settings.js?v=8ae915061b5d" defer></script>
+  <script src="/islam/ui/jawna-settings.js?v=801271c0037f" defer></script>
   <link rel="preload" href="/islam/ui/icons.svg?v=f6a8cc699251f1445543bf420b7124055c4312e7339462d5cd797c8ca654ce21" as="image" type="image/svg+xml">
   <link rel="stylesheet" href="/islam/ui/jawna-ui.css?v=76cb07f5ec42">
   <link rel="stylesheet" href="/islam/home/home.css?v=e758da2f9e03">
   <script src="/islam/ui/jawna-ui.js?v=ff70495ab2a4" defer></script>
   <script src="/islam/ui/jawna-quran-meta.js?v=7aae95ca7e4d" defer></script>
   <script src="/alarm/adhan.min.js?v=7a1a69cd4f59c04e6b41d0f0b6d51178d2c8fe18f41b82dffee1641676aa7822" defer></script>
-  <script src="/islam/today/streak.js?v=a0932e8f1a8e" defer></script>
+  <script src="/islam/today/streak.js?v=5b9960cd8ad5" defer></script>
   <script src="/islam/ui/khatma.js?v=afe61a3a2ca7" defer></script>
   <script src="/islam/home/home.js?v=1a2c7ea77a2e" defer></script>
-  <script src="/islam/reminders/reminders-runtime.js?v=28de5caa27b1" defer></script>
-  <script src="/islam/ui/sw-register.js?v=f6572541d235" defer></script>
+  <script src="/islam/reminders/reminders-runtime.js?v=2785ff32cdd0" defer></script>
+  <script src="/islam/ui/sw-register.js?v=11eac617f774" defer></script>
 
 <style id="jawna-nozoom-css">
 html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -199,7 +199,7 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
 <script id="jawna-nozoom-js">document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});</script>
 
   
-  <script src="/islam/sync.js?v=f7c108048418" defer></script>
+  <script src="/islam/sync.js?v=5375c40aa387" defer></script>
   <link rel="stylesheet" href="/islam/ui/fawz-defaults.css?v=908508b5f1ab" data-fawz-comfort-defaults><link rel="stylesheet" href="/islam/ui/fawz-ipad.css?v=ac515d5f55b9" media="(min-width:768px) and (min-height:600px)" data-fawz-ipad>
 
 

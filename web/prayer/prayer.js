@@ -439,6 +439,7 @@
     var html = '<div class="p-rs">' +
       '<div class="p-trio" role="group" aria-label="' + T9('التنبيه عند الأذان', 'Alert at adhan') + '">' + ['adhan', 'note', 'off'].map(function (v) { return '<button type="button" data-v="' + v + '" aria-pressed="' + (k === v) + '">' + kindIcon(v) + '<span>' + kindWord(v) + '</span></button>'; }).join('') + '</div>' +
       '<button type="button" class="p-hear" id="rs-hear"' + (k === 'off' ? ' disabled' : '') + '></button>' +
+      '<p class="p-rs__note" id="rs-last" data-no-i18n hidden></p>' +  
       (!inApp() ? '<p class="p-rs__note">' + T9('يعمل الأذان والصفحة مفتوحة، وفي التطبيق يعمل دائمًا.', 'The adhan plays while the page is open, and always plays in the app.') + '</p>' : '') +
       sec(T9('خيارات أخرى', 'More options')) +
       '<label class="j-row p-rs__row" for="rs-beeps" style="padding:0"><span class="j-row__body">' + T9('تنبيه متكرر بدل الأذان', 'Beeps instead of the adhan') + '</span><input type="checkbox" class="j-switch is-tinted" role="switch" id="rs-beeps"' + (k === 'beeps' ? ' checked' : '') + '></label>' +
@@ -461,6 +462,7 @@
     if (UI.wire) UI.wire(body);
     var hb = body.querySelector('#rs-hear'), bz = body.querySelector('#rs-beeps');
     hearLabel(hb, false);
+    if (C.showLastAdhan) C.showLastAdhan(body.querySelector('#rs-last'));  
     function show() {
       var kk = soundOf(p);
       Array.prototype.forEach.call(body.querySelectorAll('.p-trio button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === kk)); });

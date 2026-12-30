@@ -84,8 +84,9 @@
   function writeJSON(key, value) {
     var s = storage(), text = JSON.stringify(value);
     if (!s) return false;
-    try { s.setItem(key, text); return true; } catch (e) {}
-    try { for (var i = s.length - 1; i >= 0; i--) { var k = s.key(i); if (k && k.indexOf('jawna.words.') === 0) s.removeItem(k); } s.setItem(key, text); return true; } catch (e2) {}
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try { s.setItem(key, text); return true; } catch (e) {}
+    }
     return false;
   }
   var fullSaid = 0;

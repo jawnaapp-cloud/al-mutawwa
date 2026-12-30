@@ -167,8 +167,9 @@
       var k = sel, cur = marks(logGet(), k)[i];
       if (!canEdit(k, i)) return;
       if (v === cur || (v === 4 && cur === 5)) v = 0;  
+      if (!setMark(k, i, v)) return;
       if (cur === 5) qadaAdd(FIVE[i], -1);  
-      setMark(k, i, v); changed = true; fullMark(k);
+      changed = true; fullMark(k);
       if (prayed(v) && UI.haptic) UI.haptic();
     }
     wrap.addEventListener('click', function (e) {
@@ -193,8 +194,8 @@
       }
       if (ds.all) { FIVE.forEach(function (p, i) { if (!canEdit(sel, i) || (shown && !shown[i]) || marks(logGet(), sel)[i]) return; setMark(sel, i, 1); });   changed = true; fullMark(sel); if (UI.haptic) UI.haptic(); draw(); return; }
       if (ds.v) { put(+ds.i, +ds.v); draw(); return; }
-      if (ds.q) { var qi = +ds.q; if (marks(logGet(), sel)[qi] === 4 && canEdit(sel, qi)) { setMark(sel, qi, 5); qadaAdd(FIVE[qi], 1); changed = true; } draw(); return; }
-      if (ds.uq) { var ui = +ds.uq; if (marks(logGet(), sel)[ui] === 5 && canEdit(sel, ui)) { setMark(sel, ui, 4); qadaAdd(FIVE[ui], -1); changed = true; } draw(); return; }
+      if (ds.q) { var qi = +ds.q; if (marks(logGet(), sel)[qi] === 4 && canEdit(sel, qi) && setMark(sel, qi, 5)) { qadaAdd(FIVE[qi], 1); changed = true; } draw(); return; }
+      if (ds.uq) { var ui = +ds.uq; if (marks(logGet(), sel)[ui] === 5 && canEdit(sel, ui) && setMark(sel, ui, 4)) { qadaAdd(FIVE[ui], -1); changed = true; } draw(); return; }
     });
     wrap.addEventListener('change', function (e) {
       var t = e.target.closest ? e.target.closest('.j-stepper') : null; if (!t || !t.dataset.p) return;

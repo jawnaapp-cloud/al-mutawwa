@@ -61,10 +61,17 @@
     var base = url.split('?')[0];
     var opened = root.caches ? root.caches.open(CACHE).catch(function () { return null; }) : Promise.resolve(null);
     function net(c) {
+      var previous = c && c.keys(url, { ignoreSearch: true }).catch(function () { return []; });
       return fetch(url, mode === 'swr' ? { cache: 'no-cache' } : undefined).then(function (r) {
         if (!r.ok) throw new Error(String(r.status));
-        if (c) { var copy = r.clone(); c.delete(base, { ignoreSearch: true }).then(function () { return c.put(url, copy); }).catch(function () {}); }
-        return r.json();
+        var copy = c && r.clone();
+        return r.json().then(function (data) {
+          if (c) c.put(url, copy).then(function () { return previous; }).then(function (keys) {
+            var saved = new URL(url, location.href).href;
+            return Promise.all(keys.map(function (key) { if (key.url !== saved) return c.delete(key); }));
+          }).catch(function () {});
+          return data;
+        });
       });
     }
     return opened.then(function (c) {

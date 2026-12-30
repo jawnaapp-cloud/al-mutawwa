@@ -506,12 +506,13 @@
     try { return storage().getItem('fawz.native.gentle') === '1'; } catch (e) { return false; }
   };
   api.noteGentle = function (r) { try { if (r && r.gentle) storage().setItem('fawz.native.gentle', '1'); } catch (e) {} };
+  api.adhanVoice = function (id) { return ['madinah', 'kaga', 'colombo', 'hamtramck'].indexOf(id) >= 0 ? id : 'adam'; };
   api.adhanSound = function (p) {
     var k = api.prayerSound(p), ao = {};
     try { ao = JSON.parse(storage().getItem('jawna.adhan.options')) || {}; } catch (e) {}
     if (k === 'beeps') return { kind: 'beeps' };
     if (k === 'note' && api.nativeGentle()) return { kind: 'note' };
-    return { kind: 'adhan', voice: ao.voice === 'madinah' ? 'madinah' : 'adam', length: k === 'note' || ao.length === 'short' ? 'short' : 'full' };
+    return { kind: 'adhan', voice: api.adhanVoice(ao.voice), length: k === 'note' || ao.length === 'short' ? 'short' : 'full' };
   };
    
   api.loudOn = function (a) { return !!(a && !a.adhan && !/^adhan-/.test(a.id || '') && a.mission && a.mission !== 'none'); };
@@ -607,7 +608,7 @@
     }
     var list = src.map(function (e) {
       var a = e.a || {}, o = JSON.parse(JSON.stringify(e.o || {}));
-      if (o.sound && o.sound.kind === 'adhan') { var ao = rj('jawna.adhan.options', {}) || {}; o.sound.voice = ao.voice === 'madinah' ? 'madinah' : 'adam'; o.sound.length = ao.length === 'short' ? 'short' : 'full'; }  
+      if (o.sound && o.sound.kind === 'adhan') { var ao = rj('jawna.adhan.options', {}) || {}; o.sound.voice = api.adhanVoice(ao.voice); o.sound.length = ao.length === 'short' ? 'short' : 'full'; }  
       if (a.adhan) { a.enabled = !!on[a.adhan]; o.enabled = a.enabled; }
       o.loud = api.loudOn({ id: o.id, adhan: a.adhan, mission: o.mission });  
       if (!a.prayer && !(a.days && a.days.length)) return o;  
@@ -722,6 +723,74 @@
       if (root.FawzSave) root.FawzSave(K, t); else try { s.setItem(K, t); } catch (e) {}
       try { root.dispatchEvent(new StorageEvent('storage', { key: K })); } catch (e) {}
     }, function () {});
+    return true;
+  };
+  
+
+  function lastL(ar, en) {
+    var J = root.JawnaSettings, l = J && J.lang ? J.lang() : 'ar';
+    if (l === 'ar') return ar;
+    if (l === 'en') return en;
+    try { if (J.i18nOk && J.i18nOk()) { var o = J.t(ar); if (o && (o !== ar || (J.known && J.known(ar)))) return o; } } catch (e) {}
+    return en;
+  }
+  api.lastAdhanView = function (rec, playing) {
+    var names = { fajr: lastL('الفجر', 'Fajr'), dhuhr: lastL('الظهر', 'Dhuhr'), asr: lastL('العصر', 'Asr'), maghrib: lastL('المغرب', 'Maghrib'), isha: lastL('العشاء', 'Isha') };
+    var why = rec.why || (playing ? 'playing' : 'cut');
+    var words = {
+      full: lastL('اكتمل حتى النهاية', 'Played to the end'),
+      note: lastL('نغمة', 'Chime') + ' · ' + lastL('اكتمل حتى النهاية', 'Played to the end'),
+      short: lastL('اكتمل المقطع القصير', 'The short version finished'),
+      playing: lastL('يعمل الآن', 'Playing now'),
+      stopped: lastL('توقف لأنك أوقفته', 'Stopped by you'),
+      call: lastL('توقف بسبب مكالمة', 'Stopped by a call'),
+      focus: lastL('توقف لأن تطبيقًا آخر شغّل صوتًا', 'Stopped: another app started playing sound'),
+      replaced: lastL('توقف لأن تنبيهًا آخر حلّ محله', 'Stopped: another alarm took its place'),
+      limit: lastL('توقف عند الحد الأقصى للمدة', 'Stopped at the time limit'),
+      system: lastL('أوقفه الهاتف قبل نهايته', 'The phone stopped it before the end'),
+      cut: lastL('أوقفه الهاتف قبل نهايته', 'The phone stopped it before the end'),
+      file: lastL('لم يعمل: تعذّر تشغيل التسجيل', 'Not played: the recording could not be played'),
+      tone: lastL('لم يعمل: اختيرت نغمة أخرى من إعدادات الهاتف', 'Not played: another tone is set in phone settings'),
+      silent: lastL('لم يعمل: الهاتف على الصامت', 'Not played: the phone was on silent'),
+      dnd: lastL('لم يعمل: وضع عدم الإزعاج مفعّل', 'Not played: Do Not Disturb was on'),
+      muted: lastL('لم يعمل: الصوت مكتوم في التطبيق', 'Not played: muted in the app'),
+      mosque: lastL('لم يعمل: كنت قرب مسجد', 'Not played: you were near a mosque'),
+      missed: lastL('لم يعمل: كان الهاتف مطفأ أو التطبيق موقوفًا', 'Not played: the phone was off or the app was force-stopped')
+    };
+    return { prayer: names[rec.prayer] || '', result: words[why] || words.cut, ok: why === 'full' || why === 'short' || why === 'note' || why === 'playing', why: why };
+  };
+  api.showLastAdhan = function (el, wrap) {
+    var C0 = root.Capacitor, has = false;
+    try { var H = C0.PluginHeaders; for (var i = 0; i < H.length; i++) if (H[i].name === 'JawnaAlarm') has = (H[i].methods || []).some(function (m) { return m && m.name === 'lastAdhan'; }); } catch (e) {}
+    if (!el || !has || C0.getPlatform() !== 'android') return false;
+    function draw(r) {
+      var rec = r && r.record, J = root.JawnaSettings, lang = J && J.lang ? J.lang() : 'ar';
+      function line(text, strong) { var s = root.document.createElement(strong ? 'b' : 'span'); s.textContent = text; s.style.display = 'block'; el.appendChild(s); }
+      el.textContent = '';
+      if (!rec) line(lastL('آخر أذان: لم يُسجَّل أذان على هذا الهاتف بعد', 'Last adhan: none recorded on this phone yet'));
+      else {
+        var v = api.lastAdhanView(rec, r.playing), place = loadPlace();
+        var time = function (ms) { var t = placeClock(new Date(ms), place); return lang === 'ar' ? String(t).replace(/\s?AM$/, ' \u0635').replace(/\s?PM$/, ' \u0645') : t; };
+        var day = '';
+        if (new Date(rec.planned).toDateString() !== new Date().toDateString()) {
+          try { day = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, { weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(rec.planned)); } catch (e) {}
+        }
+        line(lastL('آخر أذان', 'Last adhan') + ': ' + v.prayer + (day ? ' · ' + day : ''), true);
+        var late = rec.start ? Math.round((rec.start - rec.planned) / 1000) : 0;
+        line(lastL('الموعد', 'Planned') + ' ' + time(rec.planned) + (rec.start ? ' · ' + lastL('بدأ', 'Started') + ' ' + time(rec.start) : '') +
+          (late >= 10 ? ' (' + lastL('تأخر بالثواني', 'seconds late') + ': ' + late + ')' : ''));
+        line(v.result);
+        el.setAttribute('data-why', v.why);
+      }
+      el.hidden = false; if (wrap) wrap.hidden = false;
+    }
+     
+    var first = !el.fawzLast; el.fawzLast = el.fawzLast || {};
+    if (first) root.addEventListener('jawna:i18n-ready', function again() {
+      if (!el.isConnected) { root.removeEventListener('jawna:i18n-ready', again); return; }
+      if (el.fawzLast.r) draw(el.fawzLast.r);
+    });
+    Promise.resolve(C0.nativePromise('JawnaAlarm', 'lastAdhan', {})).then(function (r) { el.fawzLast.r = r || {}; draw(r); }).catch(function () {});
     return true;
   };
   root.JawnaAlarmCore = api;
